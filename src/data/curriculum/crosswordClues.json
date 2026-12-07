@@ -1,0 +1,470 @@
+{"modules":{
+  "g7-q1-m8":[8, "A clause contains both a subject and a predicate.", 0],
+  "g7-q1-m9":[9, "It contains the subject and any words related to it.", 1],
+  "g7-q1-m10":[9, "When you look through a text very quickly to find specific details, it is called SCANNING.", 2],
+  "g7-q2-m2":[19, "Combine keywords to focus your search.", 3],
+  "g7-q2-m4":[9, "Summary is a shortened version of a text that highlights its key points.", 4],
+  "g7-q2-m7":[9, "Linear text refers to traditional text that needs to be read from beginning to end.", 5],
+  "g7-q3-m4":[11, "Basic Signal Phrases in Expressing Beliefs or Convictions", 6],
+  "g7-q3-m5":[18, "CITE IT-give the source where you found your information.", 7],
+  "g7-q3-m6":[10, "A fact is a specific detail that can be proven as true based on objective evidence.", 8],
+  "g7-q4-m1":[8, "evidence-based claims, precise word use, consistent logical organization, and formal tone and style", 9],
+  "g7-q4-m3":[10, "You decide, from among everything that you are listening to, what is most important to attend to and remember.", 10],
+  "g7-q4-m4":[10, "False Connection- This is when headlines, visuals, or captions don’t support the content.", 11],
+  "g7-q4-m8":[11, "The thesis statement is one-sentence statement that expresses the main idea of an essay or text.", 12],
+  "g10-q3-m2a":[9, "Just like any type of writing, informative texts follow a structure", 12],
+  "g8-q1-m2":[11, "Whenever you take specific facts, ideas, or quotations from a book, magazine, newspaper, or other sources, you make sure to cite the source.", 13],
+  "g8-q2-m3":[10, "How were the information presented in the infographic and the print text?", 14],
+  "g8-q2-m4":[11, "Comparing is the process of looking at the similarities of two things or ideas", 15],
+  "g8-q2-m5":[13, "Positive and negative messages in a text can be identified through explicit markers", 16],
+  "g8-q3-m1":[10, "To determine the author’s biases and to understand his/her underlying purpose, you must look at the use of evidence and diction.", 17],
+  "g9-q3-w1":[5, "Prejudice is an irrational or incorrect attitude towards an individual or a person based solely on their social group membership.", 17],
+  "g9-q4-m7":[7, "means a tendency to favor a person, group or thing or point of view over another", 17],
+  "g8-q3-m3":[12, "It could be a social, moral, or economic issue.", 18],
+  "g8-q4-m2":[11, "An outline is a tool used in improving and organizing written ideas about a topic into a logical order.", 19],
+  "g8-q4-m3":[12, "Synthesize by combining notes with what you already know about the topic.", 20],
+  "g8-q4-m4":[11, "This is where you elaborate your topic by including specific details or evidences.", 21],
+  "g8-q4-m5":[11, "Text types are distinguished from one another based on their purpose, their structure, and recurrent language features.", 22],
+  "g9-q1-w1":[4, "'Can' is most often used to ask for or give permission", 23],
+  "g9-q1-w7":[4, "Also known as fixed speech, it is the highest form of communicative style", 24],
+  "g9-q1-w8":[4, "the speaker uses the participation and feedback of the listener.", 25],
+  "g9-q3-w2":[4, "it is the essential piece of information the author wants you to know.", 26],
+  "g9-q3-w3":[4, "It requires that you carefully consider arguments/evidence for and against the particular position or viewpoint raised in the material.", 27],
+  "g9-q3-w4-5":[4, "the information's level of importance to a particular viewing purpose", 28],
+  "g9-q3-w6":[5, "In what ways does this evidence support the assertion?", 28],
+  "g9-q3-w7":[4, "Note inferences and quotations from the passage that support the point or claim.", 28],
+  "g9-q3-w8":[5, "Is the evidence really about the claim the author wants to prove.", 28],
+  "g9-q4-m4":[9, "a visual representation of information or data", 29],
+  "g9-q4-m8":[9, "Often, generalizations are not completely true, because there are examples of situations wherein the generalization does not apply.", 30],
+  "g9-q4-m9":[9, "it could be positive one in favor of a certain person and negative for the other one.", 31],
+  "g9-q4-m13":[10, "Voiced consonants are consonant sounds that are made by vibrating the vocal cords.", 32],
+  "g9-q4-m14":[8, "Such acoustic variants include pitch, stress, juncture and intonation.", 33],
+  "g10-q1-m3":[10, "Generally, a film has the purposes of to entertain and to inform.", 34],
+  "g10-q1-m4":[12, "it gives us a view of the scenes used in the story.", 35],
+  "g10-q1-m5":[11, "Determining the knowledge and expertise of the author of information is an important aspect of evaluating the reliability of information.", 36],
+  "g10-q1-m7":[12, "remember the acronym TELLS", 37],
+  "g10-q1-m8":[10, "whether the text heard conveys fluency, tone, cohesion, and correctness.", 38],
+  "g10-q2-m1":[7, "Data – these are collected facts or information.", 39],
+  "g10-q2-m3":[10, "An opinion statement is composed mainly of a debatable topic and a focus", 40],
+  "g10-q2-m5":[8, "A claim that reports, describes, predicts and shows cause and effect.", 41],
+  "g10-q2-m6":[10, "an answer is usually not expected.", 42],
+  "g10-q3-m1":[12, "Evidence can be FACTS, STATISTICS, and EXAMPLES", 43],
+  "g10-q3-m2b":[13, "taking side or making a stand, which he will have to support by giving proof or evidence.", 43],
+  "g10-q4-m2":[10, "A technical definition is a definition in the technical sense, while an operational definition includes information from the real world.", 44],
+  "g10-q4-m3":[8, "Expanded definition is used to define technical terms with a very detailed explanation, sometimes, with the use of examples and visuals.", 45]
+},"clues":[
+  [
+    ["clause", "Word group with a subject and a verb.", "In “when the doors opened,” the doors perform an action. Even though it needs a main sentence, this entire group has a grammatical name."],
+    ["subject", "Person or thing that a clause is about.", "In “the windows rattled,” identify the role of “the windows.”"],
+    ["predicate", "Part that tells what the subject does or is.", "In “the lantern glowed softly,” name the grammatical role of “glowed softly.”"],
+    ["dependent", "Type of clause that needs a main clause to complete the thought.", "Classify “because the bus was full.” It has a subject and verb, but cannot stand alone here. Enter one adjective."],
+    ["independent", "Type of clause that can stand as a complete sentence.", "In “She waited while the bus turned,” classify “She waited.” Enter one adjective."],
+    ["phrase", "Word group working as a unit without a subject and verb together.", "Compare “after lunch” with “after we ate.” Name the kind of group the shorter example is."],
+    ["conjunction", "Word that connects two clauses.", "In “I waited, but the bus left,” identify the job word “but” by its part of speech."]
+  ],
+  [
+    ["subject", "The part naming who or what a sentence is about.", "In “The clock above the desk stopped,” name the job of the full group before “stopped.”"],
+    ["predicate", "Part that tells what the subject does or is.", "“Packed the boxes and called the driver” gives two actions performed by Ana. Name the sentence part these actions form."],
+    ["modifier", "Word or phrase that describes or limits another word.", "In “two red flags,” both “two” and “red” give extra information about “flags.” Name their shared grammatical role in singular form."],
+    ["compound", "Type of subject or predicate with coordinated members.", "“Ari and Lila” share one verb in a sentence. Which adjective describes this kind of subject?"],
+    ["complete", "Type of subject that includes its head and all its modifiers.", "Contrast “lamp” with “the bright desk lamp.” Which type of subject includes the full second group?"],
+    ["simple", "Type of subject or predicate that names only the key noun or verb.", "The learner underlines “clock,” leaving out “the old.” Which adjective labels that kind of subject?"],
+    ["fragment", "Incomplete group written as if it were a sentence.", "“When the evening bus finally arrived.” If this stands alone, what is the grammatical error called?"]
+  ],
+  [
+    ["scanning", "Reading quickly to locate one specific detail.", "You need just the room number for the 10 a.m. rehearsal on a crowded schedule. Which reading method fits?"],
+    ["skimming", "Reading quickly to get the overall idea.", "You have thirty seconds to decide whether a magazine feature is about how a bicycle works or how to buy one. Name the method."],
+    ["heading", "Label that announces what a section is about.", "In a handbook, “Returning equipment” is printed above the checkout rules. What is that short section label called?"],
+    ["keyword", "Specific word a reader looks for to find information quickly.", "On an event notice, you look for “admission” instead of reading each line. What does that search word function as?"],
+    ["detail", "Specific piece of information that develops a larger idea.", "A shop notice explains its return policy and says “within seven days.” What kind of information is that exact limit?"],
+    ["main idea", "The central point of a passage.", "After reading the headings and opening sentences, you can explain in one sentence what the whole passage is saying. What have you identified?"],
+    ["directory", "Organized list used for looking up names or contact details.", "You need just one phone number from a book arranged alphabetically by surname. What kind of reference are you consulting?"]
+  ],
+  [
+    ["keywords", "Terms entered to focus a search.", "A student replaces “school” with “school library Saturday hours.” What are the targeted terms called?"],
+    ["query", "Request typed into a search field.", "“Town ferry Saturday departure time” is sent to a search engine. Name the request itself."],
+    ["results", "The matching pages a search engine lists.", "The engine shows several clickable pages after you submit a search. Name this displayed set."],
+    ["index", "Organized collection the search engine checks for matching pages.", "A search engine looks for matches in its stored record of known pages. What is that record called?"],
+    ["browser", "Application that opens websites.", "A learner opens Firefox to visit a search engine and read a result. Name this type of application."],
+    ["bookmark", "Saved link used to revisit a page.", "A reader saves a useful site for tomorrow instead of writing down its address. What has the reader made?"],
+    ["source", "The place information originally comes from.", "A result repeats a ferry time without naming where it came from. You locate the operator’s actual notice. What role does that notice play?"]
+  ],
+  [
+    ["summary", "Short version that keeps the central ideas.", "A five-paragraph notice becomes two sentences covering its main points, with only essential details. Name the resulting text."],
+    ["paraphrase", "Restatement that keeps meaning in different wording.", "An editor rewrites a two-sentence policy faithfully and keeps the key conditions. Which type of restatement is this?"],
+    ["precis", "Concise restatement that preserves the source’s essential argument.", "A critic compresses an editorial while retaining its argument, logic, and emphasis in order. Name this formal compressed version."],
+    ["main idea", "Central thought that a summary must retain.", "An article lists several examples of better signage. The writer’s key message is that legible signs help visitors find rooms. What is that message called?"],
+    ["detail", "Specific fact or example supporting a central point.", "The original says a desk opened in May at 8 a.m. May may be omitted if the summary concerns hours only. What kind of information is May?"],
+    ["quotation", "Words copied exactly and attributed to a source.", "Jo keeps an author’s three striking words unchanged and puts marks around them. Name the borrowed wording."],
+    ["source", "Original material a writer uses.", "A student credits the article behind both a shorter restatement and a rewritten sentence. What is the article in relation to the new writing?"]
+  ],
+  [
+    ["linear", "Text normally read from start to finish.", "A letter explains a visit in sentences that build on one another from opening to closing. Classify the reading path in one word."],
+    ["nonlinear", "Text whose reader can choose different paths.", "A route display lets commuters jump straight to their destinations or inspect a legend first. Classify its reading path."],
+    ["table", "Visual that arranges values in rows and columns.", "To find Tuesday’s visits for the clinic, you find a row and move to the clinic column. Name the format."],
+    ["diagram", "Drawing that labels parts or relationships.", "An illustration shows the interior of a pump, with arrows pointing to each part. Name the format."],
+    ["timeline", "Visual that places events in time order.", "The dates 2023, 2024, and 2025 have one milestone each on a labeled line. Name the organizer."],
+    ["map", "Visual showing where places are in relation to one another.", "A visitor uses a sheet to find the clinic north of the gate and beside the library. Name the visual."],
+    ["hyperlink", "A clickable reference that opens another place in a digital text.", "Readers jump from a top-level web entry to a separate guide by selecting underlined words. What lets them jump?"]
+  ],
+  [
+    ["belief", "A view a person considers true.", "After seeing classmates lend materials, a learner shares a value learned at home about helping others. Which type of viewpoint is expressed?"],
+    ["conviction", "A strongly held belief.", "A viewer has settled on a firm position after considering repeated measurements and explains the reasons. What kind of view is this?"],
+    ["observation", "Something you notice directly.", "An image shows three empty chairs. “There are three empty chairs” states only what can be seen. What kind of statement is it?"],
+    ["inference", "Conclusion drawn from clues.", "A clip shows wet footprints leading inside. A learner concludes someone recently entered from the rain. Name the conclusion-drawing move."],
+    ["evidence", "Information that supports a view.", "A viewer cites the same measured decrease shown for three weeks before defending a position. What are the measurements used as?"],
+    ["experience", "Knowledge gained by taking part in or seeing something yourself.", "A viewer connects a clip about lending books with their own months helping at a library. What is the personal basis of that response?"],
+    ["values", "Principles used to decide what matters.", "The speaker’s beliefs about sharing come from principles about fairness and community. Name those principles collectively."]
+  ],
+  [
+    ["evidence", "Facts, observations, or examples that support a statement.", "A claim says that the new shelf is used. A count for seven days is offered to support it. What role does the count play?"],
+    ["citation", "A credit identifying where information came from.", "After using a report’s totals, the writer names its author and publication. What is the formal credit called?"],
+    ["quotation", "Passage reproduced in the author’s exact words.", "The reviewer copies a sentence word for word and places marks around it. Name the kind of source use."],
+    ["paraphrase", "Source idea expressed in the writer’s own words.", "A learner retains the meaning of a source’s sentence about repairs but rewrites its wording and credits it. Name the technique."],
+    ["source", "Place a fact, quotation, or idea comes from.", "A school record is named after a claim about attendance so readers can verify it. What is the record in relation to the claim?"],
+    ["detail", "Specific statement that helps develop a main point.", "“Returns fell from 20 to 12” supports “Returns fell.” What kind of statement is the first one in relation to the general statement?"],
+    ["example", "One instance that illustrates a general idea.", "The writer mentions one student using a map as an instance of the guide being useful. What is that specific case called?"]
+  ],
+  [
+    ["fact", "Statement that can be checked against reliable evidence.", "A posted schedule records opening time as 9 a.m. Which type of statement is the opening time?"],
+    ["opinion", "Belief, preference, or judgment.", "“The round table looks better” expresses a view without a measurement to settle it. Name the statement type."],
+    ["evidence", "Information used to verify or support a claim.", "To confirm that the display opened Friday, a student consults a dated program. What role is the program serving?"],
+    ["objective", "Based on observable facts rather than personal feelings.", "A reviewer records the exact dimensions and leaves out which design they like. Which adjective describes the approach?"],
+    ["subjective", "Based on an individual’s feelings or judgment.", "Two viewers react differently to the same song. Which adjective describes a claim about how each person feels?"],
+    ["record", "A stored account that can be checked later.", "The caretaker logs each closing time as it happens. What does this dated log provide for someone checking a fact?"],
+    ["preference", "A personal choice of what someone likes best.", "“I would choose the blue cover over the red one” says what appeals to a reader. Name the kind of view."]
+  ],
+  [
+    ["formality", "Use of language appropriate for academic or professional contexts.", "A report changes “a bunch of problems” to “three reported faults.” Which quality improves when colloquial phrasing is replaced?"],
+    ["precision", "Use of exact and specific words or figures.", "The report replaces “soon” with “by 3 p.m. on Friday.” Which quality improves through that exact wording?"],
+    ["evidence", "Information used to support an academic claim.", "A student gives dated counts after claiming that more visitors came on Wednesday. What role do the counts play?"],
+    ["coherence", "Logical connection and flow between ideas.", "The conclusion now follows from stated reasons, and paragraphs are linked in order. Which feature makes the writing easier to follow?"],
+    ["objectivity", "Presenting ideas fairly and without personal bias.", "A reviewer applies the same criteria to all designs and leaves out personal likes. Name this writing quality."],
+    ["tone", "Attitude conveyed by a writer’s words.", "The draft changes from mocking to respectful while keeping the same facts. Which quality of the writer’s voice changed?"],
+    ["citation", "A credit to the source used.", "The report identifies the origin of external figures so the reader can locate the original record. Name the credit."]
+  ],
+  [
+    ["purpose", "Reason for listening to a text.", "A listener listens only to learn when entries close, so the date matters more than the announcer’s greeting. Name what guides that choice."],
+    ["main idea", "Most important message the speaker communicates.", "The speaker describes a project, gives examples, and concludes that labels improve access. What role does this overall point serve?"],
+    ["detail", "Specific piece of information in a talk.", "The speaker says the repair took two days. It helps explain the result but is smaller than the overall point. Name this information type."],
+    ["topic", "General subject discussed in a listening text.", "“Library rules” names what the announcement is about without stating its main message. What is this label?"],
+    ["relevance", "Importance of information to the current goal.", "The listener keeps the room number and leaves out the stage’s color because their goal is to find the event. Which quality justifies the selection?"],
+    ["summary", "Brief retelling of the central ideas.", "After hearing a five-minute report, a learner restates only its two key points. Name this shorter version."],
+    ["conflict", "The central struggle or problem in a narrative.", "In a recorded story, a character wants to keep a promise, but a storm blocks the journey. What plot element would a listener retain?"]
+  ],
+  [
+    ["imposter", "Someone pretending to be a genuine source.", "A page imitates a transit operator’s name and uses a copied logo to publish a false notice. Name the impersonating source in one word."],
+    ["fabrication", "Invented content presented as real.", "The post gives minutes for a meeting that organizers confirm never happened. Classify the invention."],
+    ["caption", "Text attached to an image, usually identifying or explaining it.", "An old photograph is genuine. Its short attached label incorrectly gives today’s date. Name the element to correct."],
+    ["headline", "Brief title presenting the main news claim.", "The article concerns one late arrival, but the large line above it claims all buses were canceled. What element overstates the story?"],
+    ["accuracy", "Quality of being exact or correct.", "A notice correctly names the school but prints the wrong room number. What quality of the notice is impaired?"],
+    ["source", "Person or organization the information comes from.", "Before sharing a closure notice, you trace it to the official district account rather than a repost. What is the original account’s role?"],
+    ["context", "Time, place, and circumstances around information.", "An authentic summer photo is reposted as a winter photo from another town. What has been changed around the image?"]
+  ],
+  [
+    ["thesis", "Sentence stating the main idea of an essay.", "After introducing how book returns work, the opening states the process has three stages. What role does this main statement play?"],
+    ["introduction", "Opening part that presents the topic.", "A paragraph introduces the subject, explains why readers need it, and states the central idea. Name that essay section."],
+    ["body", "Middle section that develops the topic.", "Separate paragraphs explain how to search the catalogue, request a title, and collect it. What major section do they form?"],
+    ["conclusion", "Ending that brings the key ideas together.", "The final paragraph restates why clear steps help readers borrow easily. Identify that closing section."],
+    ["evidence", "Facts or data used to support an explanation.", "A writer supports a description of an increasingly used service with two years of dated counts. Name the role of the counts."],
+    ["transition", "Word or phrase showing how ideas connect.", "An editor adds “For example” before a detailed instance to help the paragraph flow. Name the type of phrase."],
+    ["objective", "Quality of stating information without personal preference.", "A learner describes both features of the service and leaves out “the nicest desk in town.” Which adjective describes the intended tone?"]
+  ],
+  [
+    ["author", "Person or organization that created a work.", "A title page names Mira Cruz above the book title. Which citation field credits her?"],
+    ["title", "Name by which a particular work can be identified.", "The citation lists the writer and the journal but omits “Borrowing After Lunch.” Name the missing field."],
+    ["publisher", "Organization that makes a work available as an edition.", "The imprint says Cedar Press, while the author is Lina de la Paz. What role does Cedar Press play?"],
+    ["date", "Time a source was published.", "Two editions share a writer and title. Which citation field distinguishes an edition issued in 2022 from one issued in 2025?"],
+    ["page range", "Starting and ending pages of an article.", "An article appears on numbered pages 12 through 26. What should those two numbers together be listed as?"],
+    ["bibliography", "Organized list of works consulted or cited.", "After the essay text, entries give an author, title, and publication details for each work. Name that section."],
+    ["journal", "Periodical publishing scholarly studies and discussion.", "A research article appears in Volume 9, Issue 2 of a scholarly periodical. What type of publication is this?"]
+  ],
+  [
+    ["chart", "A visual arrangement of quantities or relationships.", "A news paragraph lists four counts. A graphic shows the same values with bars on one scale. Name the graphic in one word."],
+    ["audio", "Sound used to communicate information.", "The web version plays pronunciations that are only written in the brochure. Name the additional medium."],
+    ["sequence", "Order in which events or steps occur.", "A printed list names tasks. A diagram numbers them and uses arrows. What does the diagram add about how those tasks proceed?"],
+    ["caption", "Short wording that identifies or explains a visual.", "Two versions use the same photograph. One adds a sentence below it telling readers who appears. Name that sentence’s function."],
+    ["layout", "Arrangement of text and visuals on a surface.", "An e-poster places the biggest finding near the top while the article develops it gradually. What design feature differs?"],
+    ["infographic", "Visual that combines data, images, and short text.", "The report explains results in paragraphs. The poster uses icons, counts, and labels for quick reading. Name the poster’s format."],
+    ["contrast", "Show the difference between two presentations.", "Both sources describe the same walk. A reviewer explains why one uses a map and the other a recording. Name the comparison move that examines differences."]
+  ],
+  [
+    ["similarity", "Something two opinions have in common.", "Kai prefers early rehearsals for the light, while Lea prefers them for transport. Name the shared relation between their preferred times."],
+    ["difference", "What sets two views apart.", "Both groups use the same room, but one wants shorter sessions and one wants longer sessions. What feature of their views is being identified?"],
+    ["contrast", "Act of pointing out how views differ.", "“Nico prefers a poster, whereas Mina prefers a recording.” Name what the word “whereas” signals."],
+    ["agreement", "A shared position on an issue.", "Two learners give different reasons for wanting later hours. Both support the same proposal. Name their alignment on the proposal."],
+    ["evidence", "Information that helps justify an informed view.", "A student prefers a larger map because four visitors read it faster in the trial. What role does the timing result play?"],
+    ["preference", "One person’s favored choice.", "“For my own study, I would choose the quiet room.” Name the type of personal choice expressed."],
+    ["likewise", "A one-word signal meaning “in the same way.”", "Complete the signal: “The first group wants more labels. ____ , the second group asks that labels be added.”"]
+  ],
+  [
+    ["gratitude", "Positive attitude that expresses thanks.", "A note says “I appreciate your help carrying the display.” Name the feeling signaled by the message."],
+    ["praise", "Approval expressed for an achievement.", "A coach says “Excellent timing on that final move.” Name the positive action performed by the words."],
+    ["negation", "Using wording such as “no” to deny something.", "“Neither rehearsal was recorded” rejects the claim that at least one was. Name the language feature doing that work."],
+    ["sarcasm", "Using apparently positive words to express criticism.", "After no microphone works, the host says “Wonderful sound today.” Name the implied way the sentence is used."],
+    ["literal", "Meaning directly expressed by the words.", "“The station closes at noon” states its message plainly. Which adjective describes the kind of reading required?"],
+    ["implicit", "Meaning suggested without being directly stated.", "“There is only one empty chair” is used to hint that a group should stop adding guests. What adjective describes that hinted meaning?"],
+    ["context", "Situation that helps a reader interpret a message.", "“Nice work” sounds like praise until a reader learns it came after someone tore the poster. Name the missing information needed to interpret it."]
+  ],
+  [
+    ["bias", "An unfair preference that tilts judgment toward one side.", "A coach gives extra tries only to players from their former club, ignoring equal rules. Name this tendency to favor one side."],
+    ["prejudice", "A judgment formed about people before considering evidence.", "A judge assumes every member of a new school group will perform poorly before anyone speaks. Name the prior judgment about the group."],
+    ["diction", "A writer’s choice of words.", "One report calls one team “players,” but the other “pretenders.” Which language feature reveals its position?"],
+    ["evidence", "Facts or observations that can support a judgment.", "An editor replaces guesses about two groups with measurements collected in the same way. What should a fair judgment rely on?"],
+    ["favoritism", "Unfairly giving one person or group an advantage.", "A competition chair gives relatives more setup time simply because they are relatives. Name this kind of special treatment."],
+    ["assumption", "Belief treated as true before being checked.", "A judge takes for granted that a newcomer is unprepared without seeing their work. What unchecked belief led to the decision?"],
+    ["fairness", "Treating people by comparable and reasonable standards.", "Two candidates use the same time limit and scoring criteria. Which quality is the interviewer applying?"]
+  ],
+  [
+    ["social", "Issue type concerning access and participation in community life.", "Residents cannot attend public meetings because their bus leaves early. The speaker focuses on who can take part. Classify the issue with one adjective."],
+    ["moral", "Issue type concerning right and wrong conduct.", "A speaker asks whether claiming another learner’s work is honest. Which adjective classifies that issue?"],
+    ["economic", "Issue type concerning money, work, or resources.", "The reporter focuses on how rising stall rent affects vendors’ budgets. Which adjective describes that focus?"],
+    ["employment", "The condition of having paid work.", "An economic report counts residents who gained paid jobs after a business opened. Name the kind of work outcome it measures."],
+    ["poverty", "Lack of resources to meet basic needs.", "An interview describes households struggling to afford food and shelter. Name the condition discussed."],
+    ["honesty", "Quality of telling the truth or acting truthfully.", "In a moral debate, a learner says a reporter should correct a made-up figure even if nobody noticed. Name the value guiding the correction."],
+    ["community", "Group of people sharing a locality or common public life.", "The speaker asks library users and neighbors to work together on access rules. Name the wider group affected."]
+  ],
+  [
+    ["outline", "Plan that arranges main points and supporting details.", "A student puts sections in order and nests notes before writing paragraphs. Name this writing plan."],
+    ["subtopic", "Narrower idea under a main point.", "Under “Transport,” a student adds “Bus arrivals” and “Pickup parking.” What is each narrower heading called?"],
+    ["topic outline", "Plan that uses words and phrases rather than full sentences.", "An outline uses “I. Reading hours” and “A. Saturday opening.” Name this format in two words."],
+    ["primary", "Type of source that provides firsthand material.", "A learner uses an original sign-in log rather than an article interpreting it. Classify the original source with one adjective."],
+    ["secondary", "Type of source that discusses or interprets earlier material.", "A researcher notes a published article explaining how an original ledger should be read. Classify the article’s source type."],
+    ["thesis", "Main point the outline is organized to develop.", "A heading list supports the sentence “Readable signs help visitors find rooms.” Name the role of that controlling sentence."],
+    ["detail", "Specific supporting fact included under a larger idea.", "Under “Cost of paper,” an editor inserts the quoted price per ream from a dated invoice. Which level of the outline is the price?"]
+  ],
+  [
+    ["synthesis", "Combining ideas from sources into a new understanding.", "A survey reports interest in maps and a loan log shows map books are all borrowed. A student joins the evidence to recommend adding copies. Name the reading move."],
+    ["summary", "Short restatement of the main points.", "A student condenses two sources separately and gives only what each already states. Name the condensed form for one source."],
+    ["outline", "Plan used to arrange ideas before writing.", "A writer groups supporting notes by theme before developing a combined explanation. What plan can record the order and hierarchy?"],
+    ["source", "Work where information or ideas are found.", "The writer draws from a survey and a dated interview. What does each document count as?"],
+    ["compare", "Identify similarities between ideas or sources.", "Two posters make different points overall, but a writer needs to show that both recommend using the same exit. Which verb names the reading move?"],
+    ["contrast", "Identify differences between ideas or sources.", "A journalist shows that a survey favors early hours while interviews favor late hours. Which verb names the reading move?"],
+    ["inference", "Conclusion drawn from relevant evidence.", "Two reports describe missed rides and later dismissal. A reader carefully concludes that timing may explain some of the missed rides. Name that conclusion-drawing move."]
+  ],
+  [
+    ["topic", "The main subject a paragraph develops.", "In “Clear directions help people find rooms,” the writer plans to develop only the subject of directions. Name what sets the paragraph’s subject."],
+    ["detail", "Specific fact or example that develops a paragraph’s point.", "A writer adds that visitors found the office two minutes faster with labels. Name this piece of support."],
+    ["conclusion", "Final part that returns to the main point.", "After three examples of readable signs, the writer closes by restating why signs beside doors matter. Name the ending."],
+    ["unity", "Quality of keeping every sentence on the same main idea.", "A writer removes an unrelated sentence about uniform color from a paragraph about borrowing books. Which quality improves?"],
+    ["coherence", "Logical connection between a paragraph’s ideas.", "The reader can follow the reasons in order after the writer rearranges the sentences and adds signals. Name the quality this improves."],
+    ["transition", "Word or phrase connecting ideas.", "The author inserts “However” where an idea contrasts with the previous sentence. Name the type of connector."],
+    ["order", "Arrangement or sequence of supporting points.", "A student places the cause before the effect so the paragraph’s ideas follow a logical sequence. What aspect has changed?"]
+  ],
+  [
+    ["narrative", "Text that tells a story about connected events.", "A traveler loses a map, tries to find help, and makes a choice that resolves the problem. Name the text type."],
+    ["explanation", "Text showing how or why something happens.", "An article traces why water droplets form on a cold cup. Classify the text type that gives that causal account."],
+    ["procedure", "Text giving ordered actions to follow.", "The directions tell readers to collect a form, complete it, and hand it in. Name this text type."],
+    ["recount", "Text that retells events that have already happened.", "A learner writes about the morning’s rehearsal and describes what happened first, next, and last. Name the broad retelling type."],
+    ["persuasive", "Text type that aims to influence what readers believe or do.", "A short text asks readers to support later library hours and presents reasons. Give the adjective describing the type."],
+    ["conflict", "Problem or struggle around which a narrative develops.", "A character wants to join an event, but a locked gate prevents entry. Name the structural role of the obstacle."],
+    ["sequence", "Order in which steps or events are arranged.", "Instruction paragraphs use “first,” “next,” and “finally.” Name what those words tell readers about the actions."]
+  ],
+  [
+    ["permission", "Approval to do something.", "“May I borrow that ruler?” asks whether an action is allowed. Name the function."],
+    ["obligation", "A requirement or duty.", "A notice says “Every visitor must sign in.” Name the function of the modal."],
+    ["can", "Common modal used to give permission.", "A teacher answers “Yes, you ____ use the two spare pens.” Supply the three-letter modal beginning with C that grants permission."],
+    ["could", "Modal often used to make a polite request for permission.", "Complete the five-letter modal in “____ I use the projector for a minute, please?”"],
+    ["must", "Four-letter modal expressing a strong requirement.", "The hall rule requires an ID. Fill the four-letter modal in “Visitors ____ show an ID.”"],
+    ["may", "A three-letter modal suitable for a formal request for permission.", "In a formal hearing, “____ I address the panel?” Supply the three-letter modal."],
+    ["have to", "Two-word modal expression for an external obligation.", "A player explains a rule set by the league: “I ____ wear a numbered jersey.” Supply the two-word expression."]
+  ],
+  [
+    ["frozen", "Speech with established wording repeated in a ceremony.", "A new officer reads a fixed oath exactly as the printed order prescribes. Name this speech style."],
+    ["formal", "Carefully planned, respectful speech for an official purpose.", "A principal opens an awards assembly with a prepared address to guests. Which style fits the address that is prepared anew for the occasion?"],
+    ["pledge", "A set promise repeated on an official occasion.", "Each new club member recites the group’s exact promise at the same point in the ceremony. What kind of promise is this?"],
+    ["script", "Written words prepared to be read or spoken.", "Before a ceremony, the reader checks the printed lines they are expected to deliver word for word. Name the document supplying the lines."],
+    ["register", "Level or variety of language chosen for a situation.", "The same speaker uses one pattern of language for an oath and another for a relaxed welcome video. Name the language choice that changes."],
+    ["dialogue", "Conversation with turns taken by two or more speakers.", "A school club video takes turns answering student questions in a natural tone. What form of speaking is used?"],
+    ["audience", "People a speaker or writer addresses.", "A writer changes the phrasing because parents will hear the same message that classmates read earlier. What group drove the style change?"]
+  ],
+  [
+    ["casual", "Relaxed speech used among familiar people.", "Two teammates text “Hey, are you free after practice?” Name the style of this everyday exchange."],
+    ["intimate", "Speech relying on a close relationship or private shared expression.", "Two siblings use a private nickname and understand a one-word reference that others miss. Identify the style."],
+    ["consultative", "Two-way speech where an expert explains and seeks feedback.", "A student explains an issue to a librarian, who offers advice and asks clarifying questions. Name the style."],
+    ["feedback", "A listener’s response that helps the speaker continue or adjust.", "During an explanation, the listener responds with what they understood, and the instructor clarifies a step. What did the listener provide?"],
+    ["familiarity", "Degree to which people know one another.", "The same speaker uses shortcuts with a close friend and gives details to a new student. What difference between the relationships explains that shift?"],
+    ["nickname", "An informal name used for someone who may be familiar to the speaker.", "Family members privately call their newest member “Little Finch.” What kind of name are they using?"],
+    ["dialogue", "Conversation in which two or more speakers take turns.", "A visitor asks how to use a catalogue, and the librarian explains and invites the visitor to try. What form of interaction is taking place?"]
+  ],
+  [
+    ["topic", "The general subject dealt with in a selection.", "“Weekend bus schedules” identifies what is discussed, without stating anything about the schedules. Name that category."],
+    ["main idea", "The point the speaker most wants the audience to understand.", "A clip lists several reasons to use a route map. It ends by stating that clearly labeled paths help new passengers. What role does the ending statement play?"],
+    ["detail", "A specific fact, example, or description that develops a point.", "The high-level message is that routes changed. “The 8 a.m. bus now stops at Gate C” adds an individual piece of support. What kind?"],
+    ["explicit", "Directly stated in the material.", "A video says “The water station is moving” in its opening line. Which adjective describes the main idea as presented?"],
+    ["implied", "Suggested but left for viewers to infer.", "Several scenes show readers unable to see a sign from a distance, but a narrator never states that conclusion. How is the main idea conveyed?"],
+    ["evidence", "Information that supports an interpretation or a claim.", "The learner cites the number printed on a chart to justify what the video’s conclusion means. What role does the number play?"],
+    ["summary", "Brief restatement that retains the important ideas.", "A learner recounts the central message of a three-minute report in two sentences and omits background. Name that shorter text."]
+  ],
+  [
+    ["agreement", "Expressing that you share another speaker’s view.", "The film argues that better signs save time. A reviewer replies “That’s exactly how I feel” and explains why. What stance does the reply take?"],
+    ["disagreement", "Expressing a different position on an issue.", "A report favors closing a reading room early. A reviewer says “I beg to differ” and gives contrary evidence. Name the stance."],
+    ["doubt", "Uncertainty about whether an assertion should be accepted.", "The clip claims all visitors saw the notice. The viewer says “I’m not sure that follows from two interviews.” Name the attitude."],
+    ["evidence", "Relevant material that can support or challenge a point.", "A reader cites dated attendance counts when responding to a documentary about opening hours. Name the support being used."],
+    ["claim", "Position that the speaker wants listeners to accept.", "The narrator says “The ticket office should move.” This is the position the audience may agree with or challenge. Name its role."],
+    ["reason", "An explanation of why someone holds a view.", "After “I disagree,” a learner adds that the proposed time excludes two groups. What role does the second part serve?"],
+    ["respect", "Courtesy toward others while sharing a difference of opinion.", "A learner disputes the interpretation while acknowledging the other speaker’s point and avoiding personal attacks. Name the attitude."]
+  ],
+  [
+    ["relevance", "How directly information addresses the claim or question.", "A review about route safety discards comments about bus seat colors. Name the criterion that makes those comments unhelpful."],
+    ["accuracy", "Whether information is correct and can be checked.", "A listener checks a reported total against the original tally and corrects a copied number. Name the criterion under review."],
+    ["evidence", "Information presented to support a claim.", "The speaker says the ramp is used frequently and cites ten days of visits. What role do those observations play?"],
+    ["anecdote", "Short example from someone’s personal experience.", "One rider says they got lost Monday. The presenter uses that individual incident alongside a larger survey. Name the kind of evidence the rider supplies."],
+    ["sample", "The part of a larger group that actually gets observed.", "The speaker says six classrooms were asked out of thirty in the school. Name the group of six in terms of how a study works."],
+    ["claim", "The position the speaker’s evidence is meant to support.", "The audience hears “Longer opening hours will improve access,” then gets interview counts. Name the initial statement’s role."],
+    ["inference", "An interpretation reached from evidence rather than directly observed.", "Seven visitors stopped at a worn sign in the footage. A reviewer tentatively concludes it was difficult to read. Name that reasoning move."]
+  ],
+  [
+    ["evidence", "Facts or observations that support a conclusion.", "The poster claims that shorter queues followed a change, and a reviewer asks for dated wait records. What kind of support is requested?"],
+    ["relevance", "How closely a detail addresses the viewer’s question.", "The infographic is about the hours of a service. The person designing it removes pictures of staff uniforms. Which criterion guides that choice?"],
+    ["scale", "Regular units used to show the size of values on a chart.", "Two graphs appear similar but display their values at different increments. Which feature should readers check before comparing the heights?"],
+    ["label", "Text that identifies an item, quantity, or visual symbol.", "No word tells viewers whether the longest bar represents Room Pine or Room Maple. Name the missing visual element in singular form."],
+    ["caption", "Short explanation accompanying a visual.", "A two-line note below an illustration says what was counted and on which day. What type of text is it?"],
+    ["logic", "How reasons connect to a conclusion.", "An author argues that a map should be smaller because a class ordered more books. Which aspect is undermined by that missing connection?"],
+    ["infographic", "Communication format combining information with visuals and short text.", "An editor arranges one chart, labeled symbols, and essential measurements on one poster for quick understanding. Name the format."]
+  ],
+  [
+    ["sample", "The set actually observed or measured.", "A writer watched eight rehearsals led by one choir. Name the group of events on which the observations are based."],
+    ["evidence", "Information needed to support a generalization.", "The claim says most buses arrived early. A reader asks for records of many arrivals as support. What are the records supposed to provide?"],
+    ["exception", "A case that does not fit a general statement.", "A notice claims the desk is open every weekday. Wednesday is closed for maintenance. What is Wednesday in relation to the rule?"],
+    ["scope", "The limits of a conclusion or claim.", "A statement is revised from “Every class” to “The two classes observed on Monday.” What property was narrowed?"],
+    ["some", "A four-letter word indicating an unspecified part of a group.", "Three of twelve respondents prefer morning meetings. Use a four-letter qualifier to complete “____ respondents prefer mornings.”"],
+    ["most", "A four-letter word meaning more than half of a group.", "Eighteen of twenty-seven entries arrived early. Fill “____ entries arrived early” with a four-letter qualifier."],
+    ["faulty", "Type of generalization that goes beyond its support.", "An editor sees “nobody likes the plan” based on only one person’s reply. Classify the generalization with one adjective."]
+  ],
+  [
+    ["fallacy", "Error in reasoning that makes an argument misleading.", "The report says a uniform is affordable simply because many learners wear it. Name an error of reasoning like this."],
+    ["fact", "Verifiable statement about a specific piece of information.", "A clip states that eleven books were checked out Tuesday. A stamped ledger confirms it. Classify the statement."],
+    ["opinion", "A view shaped by judgment or feeling.", "The presenter calls one poster “more attractive” without applying measurable criteria. Classify the statement."],
+    ["bias", "Inclination favoring one position that can skew judgment.", "A channel reports every success of the presenter’s team and leaves out identical successes from other teams. Name the slant."],
+    ["relevance", "How closely information fits what must be determined.", "To verify a location change, a learner discards comments on the notice’s colors. Name the property the discarded information lacked."],
+    ["accuracy", "Whether presented details are exact and correct.", "A credible account reports the correct venue but gives a wrong date. What quality does that date fail?"],
+    ["source", "Person, record, or organization behind information.", "A reporter traces a reposted number to the dated event count that originally provided it. What role does that count serve?"]
+  ],
+  [
+    ["voiced", "Consonant type produced with vocal-fold vibration.", "Compare the initial sounds of “van” and “fan.” Give the label for the /v/ sound."],
+    ["voiceless", "Consonant type produced without vocal-fold vibration.", "Compare the final sounds of “cap” and “cab.” Which label applies to the /p/ sound?"],
+    ["vowel", "Speech sound made with relatively unrestricted airflow.", "The sounds in the middle of “seat” and “set” differ, while their consonants stay the same. Name the changed sound type."],
+    ["consonant", "Speech sound made with a closure or constriction.", "The sounds at the beginning of “bag” and “back” use lip closure. Name that general type of sound."],
+    ["minimal pair", "Two words differing by just one sound in the same position.", "A rehearsal contrasts “sip” with “zip.” Name the two-word term for a contrast of this kind."],
+    ["vibration", "Back-and-forth movement of the vocal folds in voiced sounds.", "An actor holds /z/ with a hand on the throat and feels a buzz. Name the physical motion felt."],
+    ["articulation", "Producing speech sounds with organs such as lips and tongue.", "A director asks an actor to form the /b/ and /p/ sounds more distinctly. Name the speech action being practiced."]
+  ],
+  [
+    ["pitch", "Highness or lowness of a voice.", "The actor speaks the same line twice with the same contour but uses a much higher voice in the second take. Name the property altered."],
+    ["stress", "Emphasis or prominence given to a syllable or word.", "In “I said FRIDAY,” the actor makes only one word stand out to correct the schedule. Name the feature used."],
+    ["juncture", "Boundary or transition between syllables or groups of words in speech.", "The actor says “After the rehearsal / we can pack.” Identify the feature the slash marks."],
+    ["intonation", "Rise and fall of pitch across an utterance.", "A line sounds like a question when the speaker makes the voice rise toward the end. Name the overall pattern of pitch movement."],
+    ["rising", "Direction of intonation that moves upward.", "A speaker asks “Our turn?” and traces an upward arrow at the last syllable. Enter the one-word direction."],
+    ["falling", "Direction of intonation that moves downward.", "An actor closes a sentence by letting the voice move lower over the final word. Enter the one-word direction."],
+    ["syllable", "A spoken beat in a word, typically centered on a vowel sound.", "The speaker stresses the first part of “TA-ble.” What kind of spoken unit is each part of that division?"]
+  ],
+  [
+    ["humor", "Using amusing details or reversals to entertain.", "Both waiters carry an order to the wrong table, and the camera reveals the diners switching seats. Name the device that makes the scene amusing."],
+    ["suspense", "Uncertainty that makes an audience anticipate an outcome.", "A viewer sees a hand reach for a door. The scene cuts before revealing what is behind it. Name the effect of delaying the reveal."],
+    ["setting", "Time and place of a story or scene.", "A film chooses an empty station before dawn to make a farewell feel lonely. Name the story element being used."],
+    ["plot", "Connected events that make a story unfold.", "A character misses a bus, walks through town, and meets the person who returns their letter. Name the element formed by that sequence of events."],
+    ["inform", "Purpose of helping an audience learn facts or understand a process.", "A filmmaker labels each step of the paper-making process so viewers understand how the material changes. Which verb names the main purpose?"],
+    ["entertain", "Purpose of giving an audience enjoyment or engagement.", "An audience primarily watches a lighthearted series for its funny reversals, with no instructions or factual teaching. Name the purpose in one verb."],
+    ["reflection", "Thoughtful consideration prompted by a text or film.", "After an ending shows a difficult choice, viewers pause to think how they would react in the character’s place. Name what the writer invites."]
+  ],
+  [
+    ["adaptation", "A version of a work made for a different medium.", "A filmmaker retells a written story with actors, moving images, and sound. What is the resulting version called?"],
+    ["voiceover", "Recorded speech heard over images without the speaker saying it on camera.", "An empty station appears while a character’s remembered thoughts are spoken over it. Name the film technique."],
+    ["dialogue", "Spoken exchange between characters.", "A film replaces two paragraphs of description with a conversation between the traveler and the driver. What film element carries the new exchange?"],
+    ["sound cue", "Audio signal that adds meaning or directs attention.", "The viewer hears approaching footsteps before the character appears. Name the two-word device directing attention offscreen."],
+    ["reordering", "Changing the sequence in which events are revealed.", "The book begins with a letter being written. The film opens with the letter’s discovery, then reveals the writing later. Name the structural change."],
+    ["narration", "Storytelling voice that presents events or observations.", "A written passage describes what the traveler sees and thinks before any character speaks. What carries that account?"],
+    ["action", "What characters visibly do in a scene.", "A book says the traveler hesitated. The film shows a hand stopping twice over a latch. Which visual component replaces the written explanation?"]
+  ],
+  [
+    ["currency", "How recent and up to date a source is.", "An official handbook from last year conflicts with this week’s dated notice. Which evaluation criterion distinguishes them?"],
+    ["authority", "Qualifications or relationship a creator has to the topic.", "A report about a station closure names the operator responsible for the route. Which criterion asks whether that creator is in a position to know?"],
+    ["accuracy", "Correspondence between information and verifiable facts.", "A student confirms reported wait times by comparing them with the original timing sheets. Which criterion is checked?"],
+    ["relevance", "How well a source answers the reader’s question.", "A careful study of ticket prices cannot answer how crowded the entrance is at noon. Which quality is lacking for that research question?"],
+    ["purpose", "The reason a source was produced.", "A reader identifies that the page was made to sell seats rather than report timetable changes. Which evaluation criterion is being considered?"],
+    ["citation", "Reference that lets a reader trace a claim to its source.", "The article adds the title and author of the record supplying a number. Name the traceable reference."],
+    ["bias", "A preference or slant that favors one side.", "The flyer lists every advantage of the sponsor’s route while omitting recorded problems. Which source quality should the reviewer consider?"]
+  ],
+  [
+    ["thesis", "A central argument that a text develops.", "A proposal gives several reasons but never tells the reader the position they support. Which main element is missing?"],
+    ["evidence", "Facts and examples supporting the writer’s position.", "A critique asks for comparable counts to support a claim about two entrances. Name the kind of support requested."],
+    ["logic", "The connection by which reasons support a conclusion.", "A writer says chairs are cheap, so the hall must be safe. The reason does not establish the conclusion. What aspect is weak?"],
+    ["language", "The words and phrasing a writer uses.", "A critic asks that “the only genius idea” be replaced by a clear and measurable description. Which criterion guides the edit?"],
+    ["style", "The writer’s characteristic manner of expression and presentation.", "An editor compares two proposals for how their organization, level of formality, and delivery suit the audience. Name the broader manner being examined."],
+    ["theme", "Central insight or message a literary work develops.", "After helping friends settle the conflict, a reader concludes the story explores the value of listening before judging. Name that takeaway as a literary element."],
+    ["conflict", "Opposition that keeps the story moving.", "A protagonist wants to open a club to everyone, but an old rule excludes newcomers. Name this source of tension in the plot."]
+  ],
+  [
+    ["fluency", "Ability to speak smoothly at a suitable rate.", "The words are correct, but repeated stops inside phrases make the speech hard to follow. Which spoken quality needs work?"],
+    ["tone", "Attitude communicated through the manner of speaking.", "A voice apologizes mockingly with otherwise accurate words. What part of the delivery clashes with the speaker’s purpose?"],
+    ["cohesion", "How clearly a spoken text links its ideas.", "A debater inserts a phrase connecting the cost argument to the next point about safety. Which quality improves?"],
+    ["correctness", "Using accurate grammar, vocabulary, and pronunciation.", "A review spots “the rooms is ready” and asks the speaker to change the verb. Which evaluation criterion is being applied?"],
+    ["rate", "Speed of spoken delivery.", "The audience misses details because a speaker reads the venue and time too fast. Which feature of fluency needs adjusting?"],
+    ["prosody", "The pattern of stress, rhythm, and pitch in spoken language.", "The narrator’s words are accurate, but the stresses and pitch fail to express the sentence’s intended meaning. Name this group of speech features."],
+    ["articulation", "Clarity with which speech sounds are formed.", "Listeners mistake a word because an actor fails to form its final consonant distinctly. What part of sound production needs practice?"]
+  ],
+  [
+    ["data", "Information collected in an investigation.", "Observers record four queue times on the same day. Name the measurements gathered before any conclusion is drawn."],
+    ["design", "Plan for how a study will be carried out.", "Before recording wait times, the team chooses the hours, locations, and measurement method. What does that plan specify?"],
+    ["experiment", "A planned test of what happens when a factor is changed.", "A team adjusts only the sign size, keeping distance and lighting the same, to see which sign is read faster. Name the procedure."],
+    ["evidence", "Information used to support a conclusion.", "The researcher reports all trial times when explaining why the larger sign helped. What role do the reported results serve?"],
+    ["advocacy", "Support for a specific cause or decision.", "A group uses results in a letter asking the principal to adopt an accessible-sign policy. Name this way of supporting a change."],
+    ["campaign", "Coordinated activities to raise awareness or promote action.", "A club schedules a talk, printed notices, and a sign-up event around reducing lunch waste. Name the organized effort."],
+    ["awareness", "Public understanding that a problem exists.", "An outreach poster describes how much paper is discarded and why it matters. The first goal is making the issue known. Name that goal in one word."]
+  ],
+  [
+    ["fact", "A specific statement that can be verified.", "A booking list gives four room reservations on Tuesday. What type of statement is “Four groups reserved a room on Tuesday” when supported by that list?"],
+    ["opinion", "Personal judgment or evaluation.", "“I find the red cover more inviting” expresses a view that no measurement of color settles. Name the statement type."],
+    ["assertion", "Statement confidently presented as true.", "A post declares that all learners prefer tablets but gives no proof. Name the kind of claim being presented."],
+    ["qualifier", "Word or phrase that limits the strength or scope of a claim.", "An editor changes “all visitors” to “some visitors in the trial.” What is “some” doing as a language feature?"],
+    ["evidence", "Information used to support or test a claim.", "A reviewer calls for actual timings before agreeing that one display helps people read faster. What role would the timings serve?"],
+    ["preference", "Personal choice for one option over another.", "“For my own reading, I would choose paper.” What kind of opinion does this describe?"],
+    ["focus", "Specific angle or stand a writer takes on a topic.", "In a view about library hours, the writer’s precise point is that Friday closing should move later. What component of the opinion is that narrower point?"]
+  ],
+  [
+    ["fact", "Type of claim asserting something checkable against evidence.", "“The updated timetable lists seven weekday trips.” Classify the main purpose of the claim in one word."],
+    ["policy", "Type of claim advising a change in rule or action.", "“The library should open one hour later on Fridays.” Classify the claim by the kind of decision it calls for."],
+    ["value", "Type of claim judging merit, worth, or importance.", "“The garden is the most welcoming public space in the school.” Which type of claim evaluates its worth?"],
+    ["evidence", "Information used to test or support a claim.", "The writer checks the current timetable when testing whether there are seven trips. What role does the timetable serve?"],
+    ["action", "Something a claim of policy urges its audience to do.", "A statement asks the principal to post directions at both entrances. Name the thing the audience is asked to take."],
+    ["judgment", "Evaluation of beauty, importance, or quality.", "A reviewer calls a layout “more elegant” without reporting a measurement. What kind of evaluation is this in one word?"],
+    ["claim", "Position or assertion a writer attempts to support.", "An essay begins with “The school should improve its signs” and then gives several reasons. Name the role of the opening position."]
+  ],
+  [
+    ["emphasis", "Giving a key point extra notice or force.", "After showing all the missed deadlines, a speaker asks “Do we want to repeat this tomorrow?” to underline the need to act. Name the purpose of that question."],
+    ["reflection", "Careful thought prompted in the audience.", "A speaker asks “What would make you feel welcome on your first day?” pauses for silent thought, then continues. Name what the audience is invited to do mentally."],
+    ["persuasion", "Effort to influence what an audience believes or does.", "“Why settle for a confusing map when there is a clear one?” asks a presenter seeking support for replacement. Name the broader purpose."],
+    ["answer", "Information a genuine question expects back.", "A traveler asks when a ferry leaves and waits for a clerk to respond. Name what the traveler expects to receive."],
+    ["audience", "People a speaker addresses.", "A speaker changes a question from “Do visitors feel welcome?” to “Would you feel welcome?” Who is addressed more directly?"],
+    ["repetition", "Using the same wording or pattern more than once.", "A speech begins three lines with “Would you accept…?” to build force. Name the technique of reusing those opening words."],
+    ["tone", "Attitude conveyed by a speaker’s wording.", "The same question is delivered first with curiosity, then with mockery. Name the aspect that changes through delivery."]
+  ],
+  [
+    ["claim", "Position an argumentative writer supports.", "An essay states “The school should offer longer library hours” and then supplies reasons. Name the role of its opening statement."],
+    ["reason", "Explanation of why a reader should accept a claim.", "The writer says later library hours would allow pupils who have practice to use the service. What does that supporting sentence supply?"],
+    ["evidence", "Verifiable facts or examples that strengthen a reason.", "The writer adds a dated log showing eighteen learners used the library after five during a trial. Name what the log contributes."],
+    ["objection", "Reason someone might oppose a claim.", "A reader argues that later opening will put extra pressure on the only staff member. Name the challenge in one word."],
+    ["rebuttal", "Response explaining why an opposing reason does not defeat a claim.", "After a cost concern, the author shows the pilot used an existing duty shift and added no paid time. Name this part of the argument."],
+    ["conclusion", "Final section bringing the argument together.", "The closing paragraph summarizes the reasons and returns to its recommendation to keep trial hours. Name that section."],
+    ["audience", "People the writing is meant to influence.", "The writer adapts evidence about staffing for a council that will vote on the plan. What role does the council play as readers of the argument?"]
+  ],
+  [
+    ["technical", "Type of definition giving a precise meaning used in a field.", "A science glossary defines a thermometer as an instrument for measuring temperature. Use one adjective to classify the definition."],
+    ["operational", "Type of definition tied to practical use or to a procedure for observing something.", "A school study defines “late” as checking in after the first bell. Classify this usable definition with one adjective."],
+    ["term", "Word or expression that a definition explains.", "A handbook adds an entry explaining “bibliography.” What is “bibliography” in relation to that entry?"],
+    ["instrument", "Tool used to measure or carry out a specific task.", "A precise definition calls a stopwatch a device for measuring elapsed time. Name the word for its category as a measuring tool."],
+    ["criteria", "Standards used for making a classification or decision.", "To define “strong turnout,” a group requires at least twenty people and participation by three clubs. What are the two requirements jointly called?"],
+    ["procedure", "Ordered steps that define how to perform or measure something.", "To define fill time for a test, a report starts a timer when water begins flowing and stops it at the marked line. Name the set of steps."],
+    ["glossary", "List explaining terms used in a book, lesson, or field.", "The last pages list technical words alphabetically with a precise explanation for each. Name those pages as a reference section."]
+  ],
+  [
+    ["example", "An individual instance that develops a definition.", "A paragraph defines a legend, then mentions a star marking a ticket office on one campus map. What does that case supply?"],
+    ["comparison", "Showing how a term is similar to or different from another.", "An article defines an invoice by explaining that an invoice lists payment due, while a receipt records payment already made. Name the broader technique."],
+    ["process", "Series of ordered actions or changes.", "A writer defines compost by describing how leaves are gathered, allowed to break down, and mixed into soil. What do the ordered stages describe?"],
+    ["definition", "Wording that makes the meaning of a term clear.", "A paragraph opens with “A stopwatch is a tool for measuring elapsed time.” Name the basic role of that opening sentence."],
+    ["contrast", "Pointing out a difference to clarify meaning.", "To define a thermometer, the writer explains how its temperature reading differs from a timer’s reading. Name the difference-focused method."],
+    ["illustration", "Visual example that clarifies an explanation.", "A definition of a map legend adds a diagram of three symbols and what they mean. Name the role of the accompanying diagram."],
+    ["sequence", "Order in which the parts of an explanation occur.", "The explanation of a process shows a reader what to check first, what to do next, and where to stop. Name the ordering feature."]
+  ]
+]}

@@ -1,0 +1,23 @@
+<!--palette
+bg #0A2037 #EFF8F7
+panel #123650 #D2EBEB
+ink #F5FAFF #0D2A45
+body #C4DBEA #264761
+accent #9EEDD8 #07645B
+sea #13667D #9AD9DF
+land #6DC9A0 #298767
+sand #FFE09A #BD8534
+gold #FFCD69 #9B5924
+paper #21445C #FFFFFF
+shade #091E33 #DDEBED
+-->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 448" role="img" aria-label="TRY AN ANALOGY: Find the same relationship">
+<rect width="1280" height="448" rx="24" fill="$bg"/>
+<text id="eyebrow" x="65" y="133" class="m" font-size="16" fill="$accent">TRY AN ANALOGY</text><text id="title" x="65" y="190" class="b" font-size="40" fill="$ink">Find the same relationship</text><text id="sub" x="65" y="237" class="s" font-size="19" fill="$body">Night and day are opposites.</text><text  x="65" y="264" class="s" font-size="19" fill="$body">Happy and sad are opposites, too.</text><style>/* 10s: the first pair lifts, then the second pair lifts. */
+.tile{animation:pair 10s ease-in-out infinite}.tile2,.tile3{animation-delay:-5s}
+ .analogy-direct{animation:guide 10s ease-in-out infinite}.analogy-direct.btm{animation-delay:-5s}.analogy-marker{animation:marker 10s ease-in-out infinite}
+@keyframes marker{0%,100%{opacity:.48}40%,72%{opacity:1}}
+@keyframes guide{0%,100%{opacity:.55}20%,36%{opacity:1}}
+@keyframes pair{0%,42%,100%{transform:translateY(0)}18%,30%{transform:translateY(-7px)}}</style><g id="stage" ><rect x="573" y="25" width="660" height="398" rx="26" fill="$shade"/><rect x="605" y="63" width="602" height="322" rx="25" fill="$panel"/><g class="tile tile0"><rect x="644" y="89" width="244" height="115" rx="14" fill="$paper"/><text  x="752" y="154" class="b" font-size="23" fill="$ink">Night</text><path d="M716 113a28 28 0 1 0 12 49 25 25 0 0 1-12-49" fill="$sand"/></g><g class="tile tile1"><rect x="924" y="89" width="244" height="115" rx="14" fill="$paper"/><text  x="1032" y="154" class="b" font-size="23" fill="$ink">Day</text><circle cx="980" cy="147" r="27" fill="$gold"/></g><g class="tile tile2"><rect x="644" y="237" width="244" height="115" rx="14" fill="$paper"/><text  x="752" y="302" class="b" font-size="23" fill="$ink">Happy</text><circle cx="700" cy="295" r="28" fill="$sand"/><path d="M689 291h1m20 0h1m-22 14q11 14 22 0" stroke="$shade" stroke-width="3" stroke-linecap="round" fill="none"/></g><g class="tile tile3"><rect x="924" y="237" width="244" height="115" rx="14" fill="$paper"/><text  x="1032" y="302" class="b" font-size="23" fill="$ink">Sad</text><circle cx="980" cy="295" r="28" fill="$sand"/><path d="M969 291h1m20 0h1m-22 14q11 -14 22 0" stroke="$shade" stroke-width="3" stroke-linecap="round" fill="none"/></g><path class="analogy-direct top" d="M894 146h24m-7-6 7 6-7 6" fill="none" stroke="$accent" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="analogy-direct btm" d="M894 294h24m-7-6 7 6-7 6" fill="none" stroke="$accent" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="873" cy="405" r="4" fill="$accent"/><circle class="analogy-marker" cx="899" cy="405" r="4" fill="$accent"/><circle cx="925" cy="405" r="4" fill="$accent"/></g>
+</svg>

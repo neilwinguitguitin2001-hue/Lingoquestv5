@@ -1,0 +1,22 @@
+<!--palette
+bg #0A2037 #EFF8F7
+panel #123650 #D2EBEB
+ink #F5FAFF #0D2A45
+body #C4DBEA #264761
+accent #9EEDD8 #07645B
+sea #13667D #9AD9DF
+land #6DC9A0 #298767
+sand #FFE09A #BD8534
+gold #FFCD69 #9B5924
+paper #21445C #FFFFFF
+shade #091E33 #DDEBED
+-->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 448" role="img" aria-label="WRITING LAB: Revise a draft">
+<rect width="1280" height="448" rx="24" fill="$bg"/>
+<text id="eyebrow" x="65" y="133" class="m" font-size="16" fill="$accent">WRITING LAB</text><text id="title" x="65" y="190" class="b" font-size="40" fill="$ink">Revise a draft</text><text id="sub" x="65" y="237" class="s" font-size="19" fill="$body">Write, check, then revise.</text><style>/* 12s: pencil lifts, a line changes length, the feedback card lifts. */
+.pencil{animation:lift 12s ease-in-out infinite}.line3{transform-origin:634px 280px;animation:revise 12s -3s ease-in-out infinite}.line0,.line1{animation:rewrite 12s ease-in-out infinite;transform-origin:634px 0}.line1{animation-delay:-4s}.feedback{animation:lift 12s -6s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:translateY(0)}30%,60%{transform:translateY(-7px)}}
+@keyframes rewrite{0%,100%{transform:scaleX(1)}35%,65%{transform:scaleX(.87)}}
+@keyframes revise{0%,100%{transform:scaleX(1)}35%,65%{transform:scaleX(1.26)}}</style><g id="stage" ><rect x="573" y="25" width="660" height="398" rx="26" fill="$shade"/><rect x="602" y="84" width="384" height="283" rx="20" fill="$paper"/><text  x="634" y="131" class="b" font-size="25" fill="$ink">Writing Lab</text><text  x="634" y="170" class="m" font-size="17" fill="$accent">Draft</text><rect class="line line0" x="634" y="192" width="278" height="7" rx="3" fill="$body"/><rect class="line line1" x="634" y="221" width="232" height="7" rx="3" fill="$body"/><rect class="line line2" x="634" y="250" width="257" height="7" rx="3" fill="$body"/><rect x="621" y="268" width="246" height="30" rx="8" fill="$shade"/><rect class="line line3" x="634" y="279" width="166" height="7" rx="3" fill="$gold"/><path d="M884 283h-39m0 0 10-8m-10 8 10 8" fill="none" stroke="$accent" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g class="feedback"><rect x="884" y="234" width="330" height="112" rx="16" fill="$panel"/><text  x="908" y="274" class="b" font-size="22" fill="$ink">Feedback</text><text  x="908" y="310" class="s" font-size="17" fill="$body">Add an example here.</text></g><g transform="translate(1080 133)"><path class="pencil" d="m-69 39 87-87 17 17-87 86-23 8Z" fill="$gold"/></g><circle cx="930" cy="108" r="4" fill="$accent"/><circle cx="944" cy="108" r="4" fill="$accent"/><circle cx="958" cy="108" r="4" fill="$accent"/><path d="M662 331h18" fill="none" stroke="$accent" stroke-width="3" stroke-linecap="round"/><path d="M698 331h18" fill="none" stroke="$accent" stroke-width="3" stroke-linecap="round"/><path d="M734 331h18" fill="none" stroke="$accent" stroke-width="3" stroke-linecap="round"/><path d="M770 331h18" fill="none" stroke="$accent" stroke-width="3" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,23 @@
+<!--palette
+bg #0A2037 #EFF8F7
+panel #123650 #D2EBEB
+ink #F5FAFF #0D2A45
+body #C4DBEA #264761
+accent #9EEDD8 #07645B
+sea #13667D #9AD9DF
+land #6DC9A0 #298767
+sand #FFE09A #BD8534
+gold #FFCD69 #9B5924
+paper #21445C #FFFFFF
+shade #091E33 #DDEBED
+-->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 448" role="img" aria-label="HOW A QUEST WORKS: The lesson opens the quiz">
+<rect width="1280" height="448" rx="24" fill="$bg"/>
+<text id="eyebrow" x="65" y="133" class="m" font-size="16" fill="$accent">HOW A QUEST WORKS</text><text id="title" x="65" y="190" class="b" font-size="40" fill="$ink">The lesson opens the quiz</text><text id="sub" x="65" y="237" class="s" font-size="19" fill="$body">Finish the module discussion,</text><text  x="65" y="264" class="s" font-size="19" fill="$body">then choose a mode and difficulty.</text><style>/* 12s: completion marks take turns and the unlocked button rises. */
+.check{animation:status 12s ease-in-out infinite}.c1{animation-delay:-3s}.c2{animation-delay:-6s}.ready{animation:ready 12s ease-in-out infinite}
+@keyframes status{0%,100%{transform:translateY(0)}20%,70%{transform:translateY(-7px)}}
+@keyframes fill-track{0%,100%{transform:scaleX(1)}20%,40%{transform:scaleX(.34)}50%,65%{transform:scaleX(.67)}}
+.track-fill{transform-origin:626px 0;animation:fill-track 12s linear infinite}
+@keyframes ready{0%,100%{transform:translateY(0);opacity:.8}55%,82%{transform:translateY(-5px);opacity:1}}</style><g id="stage" ><rect x="573" y="25" width="660" height="398" rx="26" fill="$shade"/><rect x="597" y="76" width="609" height="296" rx="22" fill="$panel"/><text  x="627" y="124" class="b" font-size="26" fill="$ink">Concepts &amp; Rules</text><g class="check c0"><circle cx="645" cy="167" r="14" fill="$accent"/><path d="m638 167 4 4 9-10" fill="none" stroke="$bg" stroke-width="2.5" stroke-linecap="round"/></g><text  x="674" y="173" class="s" font-size="19" fill="$ink">Read the rule</text><g class="check c1"><circle cx="645" cy="214" r="14" fill="$accent"/><path d="m638 214 4 4 9-10" fill="none" stroke="$bg" stroke-width="2.5" stroke-linecap="round"/></g><text  x="674" y="220" class="s" font-size="19" fill="$ink">Study an example</text><g class="check c2"><circle cx="645" cy="261" r="14" fill="$accent"/><path d="m638 261 4 4 9-10" fill="none" stroke="$bg" stroke-width="2.5" stroke-linecap="round"/></g><text  x="674" y="267" class="s" font-size="19" fill="$ink">Mark lesson complete</text><g class="ready"><rect x="904" y="276" width="271" height="61" rx="13" fill="$accent"/><text  x="940" y="315" class="b" font-size="25" fill="$bg">Quiz unlocked</text></g><rect x="626" y="305" width="228" height="7" rx="3.5" fill="$paper"/><rect class="track-fill" x="626" y="305" width="228" height="7" rx="3.5" fill="$accent"/><circle cx="630" cy="342" r="4" fill="$body"/><circle cx="648" cy="342" r="4" fill="$body"/><circle cx="666" cy="342" r="4" fill="$body"/><circle cx="684" cy="342" r="4" fill="$body"/></g>
+</svg>

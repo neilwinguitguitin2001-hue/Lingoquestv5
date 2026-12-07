@@ -1,0 +1,23 @@
+@media (prefers-reduced-motion: no-preference) {
+  .lq-signin-welcome {
+    transition: opacity 220ms ease-out;
+  }
+
+  .lq-signin-water {
+    animation: lq-signin-current 1.75s ease-out both;
+  }
+
+  .lq-signin-boat {
+    animation: lq-signin-voyage 1.6s cubic-bezier(.24, .73, .34, 1) both;
+  }
+}
+
+@keyframes lq-signin-current {
+  from { transform: translateX(-14px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes lq-signin-voyage {
+  from { transform: translate(-290px, 17px); }
+  to { transform: translate(0, 0); }
+}

@@ -1,0 +1,1420 @@
+{
+ "g7-q3-m1": {
+  "page": 10,
+  "evidence": "Basic Types of Multimedia",
+  "task": "Which resource best supports this speaker?",
+  "labels": {
+   "text": "Use readable written words.",
+   "graphic": "Use a still visual that shows the relationship or arrangement.",
+   "audio": "Use sound to demonstrate what something sounds like.",
+   "video": "Show recorded real movement.",
+   "animation": "Use designed moving images to reveal a process that is hard to film."
+  },
+  "cases": [
+   [
+    "Singing cue",
+    "A choir leader wants the audience to hear how two sung vowels differ.",
+    "audio",
+    "Play two short recordings of the vowels.",
+    "The sounds themselves let listeners hear the distinction."
+   ],
+   [
+    "Three branches",
+    "A librarian wants the audience to see the exact count of books borrowed at each branch.",
+    "graphic",
+    "Display a chart with three labeled values.",
+    "A chart makes the three amounts easy to compare."
+   ],
+   [
+    "Timing a toss",
+    "A coach wants to replay a player’s actual hand motion in slow motion.",
+    "video",
+    "Show a short slow-motion recording of the player’s hand.",
+    "The recording shows a movement that took place."
+   ],
+   [
+    "Inside a lock",
+    "A speaker needs to show a key moving behind a lock casing that hides the parts.",
+    "animation",
+    "Draw the concealed parts and animate their motion in sequence.",
+    "Animation can reveal changes that are difficult to capture on camera."
+   ],
+   [
+    "Final time",
+    "At the end of a talk the audience needs the exact return date and room number.",
+    "text",
+    "Put the date and room on one readable slide.",
+    "Written details can be checked while the speaker closes."
+   ],
+   [
+    "Traffic pattern",
+    "A speaker wants to show how three roads meet by a roundabout.",
+    "graphic",
+    "Show a simple overhead map of the junctions.",
+    "A still diagram lets viewers compare spatial positions."
+   ],
+   [
+    "Instrument sample",
+    "The speaker wants the room to distinguish the sound of a drum from the sound of a bell.",
+    "audio",
+    "Play a short sound from each instrument.",
+    "Listeners can hear the contrast directly."
+   ],
+   [
+    "Breakdown steps",
+    "A learner needs to see a real pair of hands folding an unfamiliar paper model.",
+    "video",
+    "Record the folding steps from above.",
+    "Filmed action shows where the hands and paper move."
+   ],
+   [
+    "Journey of a drop",
+    "A speaker narrates a water droplet moving through an imaginary model of the water cycle.",
+    "animation",
+    "Animate the drawn droplet moving between labeled stages.",
+    "Moving drawn images make the stages and sequence visible."
+   ],
+   [
+    "Loan instructions",
+    "The speaker gives three exact rules that listeners may need to consult later.",
+    "text",
+    "Offer a brief handout giving the three rules.",
+    "Written rules can be reread after the talk."
+   ]
+  ]
+ },
+ "g7-q3-m4": {
+  "page": 11,
+  "evidence": "Basic Signal Phrases in Expressing Beliefs or Convictions",
+  "task": "Which type of response is the speaker being asked to make?",
+  "labels": {
+   "belief": "State a personal view shaped by experience or values.",
+   "conviction": "State a firm view and connect it to supporting information.",
+   "observation": "Describe what can be directly seen.",
+   "inference": "Draw a conclusion from a visible clue."
+  },
+  "cases": [
+   [
+    "Care for books",
+    "A video shows library volunteers repair old bindings. The viewer wants to share a value learned at home.",
+    "belief",
+    "Say, ‘I believe taking care of books is a way to respect their next reader.’",
+    "The statement expresses a value and marks it as a personal view."
+   ],
+   [
+    "Wait times",
+    "A clip shows a bus queue with a chart comparing six days. The viewer explains a settled position about the extra bus.",
+    "conviction",
+    "Say, ‘I am convinced the extra bus helps here because all six comparisons show shorter waits.’",
+    "The position is firm and the speaker gives its basis."
+   ],
+   [
+    "New poster",
+    "The video frame shows a yellow date below the heading. A learner is asked to say what is visible before interpreting it.",
+    "observation",
+    "Say, ‘The poster puts a yellow date below the heading.’",
+    "The description reports what is visible."
+   ],
+   [
+    "Silent hall",
+    "A viewer sees all the chairs turned toward one microphone but never sees the event.",
+    "inference",
+    "Say, ‘The arrangement suggests someone was preparing for a talk.’",
+    "The conclusion is drawn from the arrangement and remains tentative."
+   ],
+   [
+    "Family recipes",
+    "A film shows a child helping with a family recipe. A viewer shares what teaching a recipe means to them.",
+    "belief",
+    "Say, ‘In my view, sharing a recipe is a way to pass on family memories.’",
+    "The speaker marks a personal value with an opinion signal."
+   ],
+   [
+    "Map test",
+    "Two videos show visitors taking wrong turns with one map but not the other. The viewer wants to defend a firm opinion.",
+    "conviction",
+    "Say, ‘I am convinced this entrance needs a clearer map after seeing how both groups navigated it.’",
+    "The reported contrast gives a reason for the view."
+   ],
+   [
+    "Hall display",
+    "A caption shows Room 4 and Wednesday. The viewer is asked to report exactly what the frame states.",
+    "observation",
+    "Say, ‘The frame labels the exhibit Room 4, Wednesday.’",
+    "This reports directly visible information."
+   ],
+   [
+    "Reading corner",
+    "A clip shows books open on small tables and children turning through them quietly. The host’s words are missing.",
+    "inference",
+    "Say, ‘They appear to be doing quiet reading.’",
+    "The interpretation follows visible actions without claiming more than the clip shows."
+   ],
+   [
+    "Classroom sharing",
+    "A photo of students lending pencils reminds the viewer of a principle they grew up with.",
+    "belief",
+    "Say, ‘I think sharing materials can show that classmates care for each other.’",
+    "The phrasing identifies the viewer’s belief."
+   ],
+   [
+    "Sign placement",
+    "Three camera angles show the old sign hidden behind a pillar and the replacement fully visible. The learner formulates a strong view.",
+    "conviction",
+    "Say, ‘I am convinced the replacement should stay because the old position hid the sign in all three views.’",
+    "The viewer gives a clear observation as support for the conviction."
+   ]
+  ]
+ },
+ "g7-q4-m4": {
+  "page": 10,
+  "evidence": "False Connection- This is when headlines, visuals, or captions don’t support the content.",
+  "task": "Which verification issue should you investigate first?",
+  "labels": {
+   "imposter content": "Someone presents a post as if it came from a trusted source.",
+   "fabricated content": "Someone invents material or events and presents them as real.",
+   "false connection": "A headline, image, or caption gives a claim the material fails to support.",
+   "misleading context": "Real material is presented as being from a different time or place."
+  },
+  "cases": [
+   [
+    "Fake school memo",
+    "A circular uses the school seal, but carries an account name different from the official page.",
+    "imposter content",
+    "Compare the account and circular with the school’s official notice page.",
+    "The copied seal is being used to claim an identity."
+   ],
+   [
+    "No meeting",
+    "A post invents a council vote, along with attendees who do not exist in the meeting record.",
+    "fabricated content",
+    "Verify the event and attendees against the minutes.",
+    "The meeting claim and participants are made up."
+   ],
+   [
+    "Holiday claim",
+    "A headline says all classes stopped, while the post body describes a change to one after-school event.",
+    "false connection",
+    "Compare the headline’s scope with what the post body actually reports.",
+    "The headline makes a much broader claim than the evidence."
+   ],
+   [
+    "Old storm photo",
+    "A dated photo from two years ago is labeled as today’s street flooding.",
+    "misleading context",
+    "Look up when and where the original image was taken.",
+    "The image is real. The date assigned to it is wrong."
+   ],
+   [
+    "Transit alert",
+    "A new channel with one altered letter copies a transit operator’s avatar and posts route changes.",
+    "imposter content",
+    "Check the transit operator’s verified channels for the change.",
+    "The account imitates a genuine source."
+   ],
+   [
+    "Made-up tournament",
+    "A graphic claims that a fictional team won a tournament that organizers say never took place.",
+    "fabricated content",
+    "Confirm that the tournament and result appear in the organizer’s records.",
+    "The event itself was invented."
+   ],
+   [
+    "Ticket warning",
+    "A thumbnail says ‘Tickets canceled’ and the full notice only lists a new seat section.",
+    "false connection",
+    "Open the whole notice and compare each cancellation claim with the text.",
+    "The thumbnail’s claim goes beyond the notice."
+   ],
+   [
+    "Planting photo",
+    "A valid photo of last year’s planting event is presented as evidence of a different school’s work this year.",
+    "misleading context",
+    "Trace the photo to its first dated posting and compare the school, place, and year.",
+    "The genuine photo is assigned to the wrong event."
+   ],
+   [
+    "Fake librarian",
+    "A personal account posts under a library’s name and uses its official banner without permission.",
+    "imposter content",
+    "Open the library’s own website and follow the account link supplied there.",
+    "A borrowed identity can make an unofficial post look official."
+   ],
+   [
+    "Clipped sports headline",
+    "The headline says ‘Team expelled.’ The interview describes only a one-game warning for one player.",
+    "false connection",
+    "Check the full interview before repeating the headline.",
+    "The headline is unsupported by the full material."
+   ]
+  ]
+ },
+ "g8-q1-m2": {
+  "page": 11,
+  "evidence": "Whenever you take specific facts, ideas, or quotations from a book, magazine, newspaper, or other sources, you make sure to cite the source.",
+  "task": "Which source detail is needed to complete the record?",
+  "labels": {
+   "author": "Credit the person or organization responsible for the work.",
+   "title": "Include the name by which the work can be found.",
+   "publication date": "Record when the source was issued.",
+   "publisher": "Record the organization that published the work.",
+   "page range": "Record the first and last pages of the referenced article."
+  },
+  "cases": [
+   [
+    "Book credit",
+    "The title page shows Rina Cruz above the name of the book. The draft lists the book but gives no creator.",
+    "author",
+    "Add Rina Cruz in the author field using the required bibliography format.",
+    "The named creator deserves credit and helps identify the book."
+   ],
+   [
+    "Find the article",
+    "The draft names a magazine and a writer but leaves out the name ‘Planning a School Garden’.",
+    "title",
+    "Add the article name to distinguish it from other pieces in the magazine.",
+    "The article title identifies the exact work."
+   ],
+   [
+    "News record",
+    "The writer, article title and outlet are available. The outlet lists October 6, 2025; the draft omits that value.",
+    "publication date",
+    "Add the date printed on the article.",
+    "A dated news record helps readers find the correct edition."
+   ],
+   [
+    "Book imprint",
+    "The book lists a writer, title, year and Bay Tree Press. The last field is missing from the draft.",
+    "publisher",
+    "Record Bay Tree Press as the publisher.",
+    "The imprint names the organization responsible for publishing."
+   ],
+   [
+    "Journal location",
+    "The reference lists Volume 5, Issue 2. The printed study begins on page 36 and ends on page 49.",
+    "page range",
+    "Add the range 36–49 to the journal article record.",
+    "The range points readers to the article within the issue."
+   ],
+   [
+    "Organization credit",
+    "A report lists the fictional River Reading Council as its creator, with no named person.",
+    "author",
+    "Credit the River Reading Council as the responsible organization.",
+    "An organization can be the author of a report."
+   ],
+   [
+    "Book name",
+    "A note includes Gia Tan, City Press and 2024. It leaves out ‘Maps for New Readers’.",
+    "title",
+    "Record ‘Maps for New Readers’ as the title.",
+    "Without the title the reader is missing the work’s name."
+   ],
+   [
+    "Periodical issue",
+    "The same newsletter column appeared in different issues. This copy identifies March 2024.",
+    "publication date",
+    "Record March 2024 for the issue containing the text used.",
+    "The date distinguishes it from other editions."
+   ],
+   [
+    "Two roles",
+    "A title page lists Jo dela Paz, then an imprint for Shoreline Books. The credit already names Jo.",
+    "publisher",
+    "Identify Shoreline Books as the publishing organization.",
+    "The writer and publisher occupy different fields."
+   ],
+   [
+    "Complete journal citation",
+    "A journal citation gives issue 3, but the printed article occupies pages 11 through 27.",
+    "page range",
+    "Add pages 11–27 to locate the exact article.",
+    "The page range distinguishes the article within issue 3."
+   ]
+  ]
+ },
+ "g8-q1-m5": {
+  "page": 11,
+  "evidence": "EMOTIONAL RESPONSE VERBS",
+  "task": "Which word or phrase communicates the intended reaction?",
+  "labels": {
+   "appreciate": "Express gratitude for a helpful action.",
+   "admire": "Express respect for a quality or action.",
+   "concerned": "Describe a speaker worried about a possible problem.",
+   "relieved": "Describe a speaker whose worry has eased.",
+   "strongly": "Intensify an expressed recommendation or feeling.",
+   "carefully": "Describe the deliberate manner of carrying out a task."
+  },
+  "cases": [
+   [
+    "Thank the helpers",
+    "The class wants to thank volunteers for carrying books before it asks them to help again.",
+    "appreciate",
+    "Say ‘We appreciate your help sorting the books.’",
+    "Appreciate directly expresses gratitude."
+   ],
+   [
+    "Recognize persistence",
+    "A learner wants to respect a team that kept revising its poster after repeated delays.",
+    "admire",
+    "Say ‘I admire how you kept working despite the delays.’",
+    "Admire expresses respect for the team’s persistence."
+   ],
+   [
+    "Missing sign",
+    "The notice has no exit route. The speaker worries that visitors may use the wrong door.",
+    "concerned",
+    "Say ‘I am concerned that the current sign may confuse visitors.’",
+    "Concerned conveys the speaker’s worry."
+   ],
+   [
+    "Found parcel",
+    "A student worried for an hour that their parcel was lost. A worker has just found it.",
+    "relieved",
+    "Say ‘I am relieved that the parcel is safe.’",
+    "Relieved describes the feeling after worry ends."
+   ],
+   [
+    "Urgent recommendation",
+    "The class wants its endorsement of adding better signs to sound firm.",
+    "strongly",
+    "Say ‘We strongly recommend signs at both entrances.’",
+    "Strongly intensifies the recommendation."
+   ],
+   [
+    "Inspect the list",
+    "The leader wants each volunteer to check every spelling before sending the form.",
+    "carefully",
+    "Say ‘Please carefully check the spelling before sending the form.’",
+    "Carefully describes the manner of checking."
+   ],
+   [
+    "A second chance",
+    "An applicant wants to thank the organizers for reopening an entry form.",
+    "appreciate",
+    "Say ‘I appreciate your reopening the form.’",
+    "The verb identifies gratitude to the organizers."
+   ],
+   [
+    "Restored schedule",
+    "A rehearsal looked likely to be canceled, but a replacement room has been confirmed.",
+    "relieved",
+    "Say ‘We are relieved the rehearsal can go ahead.’",
+    "The confirmation removes a worry."
+   ],
+   [
+    "Report error",
+    "An editor sees totals that do not match and wants to explain anxiety before asking for a check.",
+    "concerned",
+    "Say ‘I am concerned that one of the totals was copied incorrectly.’",
+    "The adjective states a reason for worry."
+   ],
+   [
+    "Stated priority",
+    "The speaker wants a stronger recommendation for keeping the hall exits clear.",
+    "strongly",
+    "Say ‘I strongly support keeping both exit paths clear.’",
+    "The adverb makes the speaker’s stance more emphatic."
+   ]
+  ]
+ },
+ "g8-q2-m3": {
+  "page": 10,
+  "evidence": "How were the information presented in the infographic and the print text?",
+  "task": "Which difference in presentation is shown?",
+  "labels": {
+   "chart": "The visual makes measurements easier to compare.",
+   "audio": "Sound adds a cue the printed version cannot play.",
+   "sequence": "Ordered panels make each step easier to follow.",
+   "description": "The written version adds detail that the visual leaves out."
+  },
+  "cases": [
+   [
+    "Market traffic",
+    "A report lists four stall counts in two paragraphs. A poster shows the same counts as bars.",
+    "chart",
+    "Explain that the poster helps viewers compare the four values at a glance.",
+    "The bars arrange the same measurement on a common scale."
+   ],
+   [
+    "Choir notice",
+    "A flyer names the concert pieces. An online program plays a short sample of each style.",
+    "audio",
+    "Explain that the program lets the audience hear the musical contrast.",
+    "The written titles do not reproduce the sounds."
+   ],
+   [
+    "Book return",
+    "The handbook describes three actions. An infographic places the same actions in numbered boxes joined by arrows.",
+    "sequence",
+    "Point out that the arrows tell visitors the order of return steps.",
+    "Both cover the same task. The figure foregrounds the order."
+   ],
+   [
+    "Garden labels",
+    "A photo identifies three herbs by name. A guide adds their growing conditions in separate sentences.",
+    "description",
+    "Explain that the guide adds specific growing conditions missing from the photo.",
+    "The guide presents more detailed information about each herb."
+   ],
+   [
+    "Walking route",
+    "An article describes travel times for five entrances. A graphic puts the times on a common scale.",
+    "chart",
+    "Use the graphic to compare five entrance times without searching paragraphs.",
+    "The picture represents magnitudes that readers can compare."
+   ],
+   [
+    "Words on screen",
+    "A printed map gives station names. A digital guide plays a spoken sample of each name.",
+    "audio",
+    "Explain that the digital version demonstrates pronunciation.",
+    "It includes the actual sound of the words."
+   ],
+   [
+    "Packing instructions",
+    "A note names all materials. A slide show adds first, second, and third views of how the materials go into the box.",
+    "sequence",
+    "Explain that the slides show how packing progresses through the three steps.",
+    "The ordered frames supply the process."
+   ],
+   [
+    "Song review",
+    "A poster shows the title and a drawing. The review explains the theme and quotes one line.",
+    "description",
+    "Show what extra meaning the review gives readers about the song.",
+    "The review develops the meaning in words."
+   ],
+   [
+    "Recycling totals",
+    "The written announcement states totals. An infographic uses columns of different heights with the same units.",
+    "chart",
+    "Compare the column heights to quickly identify the largest total.",
+    "The design makes size comparisons possible on one scale."
+   ],
+   [
+    "Rehearsal guide",
+    "A booklet lists time, location, and equipment. A recording demonstrates the warning tone used before the start.",
+    "audio",
+    "Use the recording to teach people what the warning actually sounds like.",
+    "The cue is conveyed through sound."
+   ]
+  ]
+ },
+ "g8-q2-m4": {
+  "page": 11,
+  "evidence": "Comparing is the process of looking at the similarities of two things or ideas",
+  "task": "Which use of comparison or contrast fits the two views?",
+  "labels": {
+   "similarity": "Show what the views have in common.",
+   "difference": "Show where the views disagree.",
+   "shared reason": "Show that both support the same condition for the same reason.",
+   "qualified opinion": "Express a preference limited by the available evidence."
+  },
+  "cases": [
+   [
+    "Lunch tables",
+    "Pia and Ana each support two lunch periods. One hopes to reduce noise and the other wants shorter lines.",
+    "similarity",
+    "Write, ‘Both support two periods, although they emphasize different benefits.’",
+    "They agree on the proposal despite different reasons."
+   ],
+   [
+    "Library hours",
+    "Ari favors evening opening. Miko favors earlier opening but opposes more evenings.",
+    "difference",
+    "Write, ‘Ari prefers evenings, whereas Miko would open earlier.’",
+    "The opinions favor different times."
+   ],
+   [
+    "Rain checks",
+    "Both clubs support using the covered court because the forecast shows rain during practice.",
+    "shared reason",
+    "Write, ‘Both groups prefer the covered court because both need protection from rain.’",
+    "The same reason connects both viewpoints."
+   ],
+   [
+    "Notice labels",
+    "A trial showed students spotted larger labels sooner from the back row only. A reviewer wants to choose label size for that room.",
+    "qualified opinion",
+    "Write, ‘For this room, I prefer the larger labels because the back-row trial showed they were easier to spot.’",
+    "The judgment gives its evidence and limits its scope."
+   ],
+   [
+    "Poster size",
+    "Both groups want a title at the top, although only one team wants a border around it.",
+    "similarity",
+    "Write, ‘Like the first group, the second puts the title at the top.’",
+    "The title position is common to both."
+   ],
+   [
+    "Workshop fee",
+    "One parent wants a smaller fee. Another wants the same fee with additional supplies.",
+    "difference",
+    "Write, ‘One requests a price reduction, while the other favors keeping the price and adding supplies.’",
+    "The two proposals differ."
+   ],
+   [
+    "Project option",
+    "Both reviewers prefer a group project because it gives learners more chances to explain their thinking.",
+    "shared reason",
+    "Write, ‘The reviewers prefer group work for the same reason: it gives learners more chances to explain.’",
+    "The support and its reason are shared."
+   ],
+   [
+    "Visiting hours",
+    "A student sees that Saturday is easiest for their own family, but the sample includes only one household.",
+    "qualified opinion",
+    "Write, ‘Saturday works best for my family. I would ask other families before choosing for everyone.’",
+    "The view does not treat a personal example as group evidence."
+   ],
+   [
+    "Borrowing time",
+    "Two learners both ask for a longer loan, although one needs weekends and the other has a busy practice week.",
+    "similarity",
+    "Write, ‘Both learners want more borrowing time, but for different scheduling needs.’",
+    "The preference is shared."
+   ],
+   [
+    "Announcement design",
+    "One student wants a plain notice. Another wants a map beside the notice.",
+    "difference",
+    "Write, ‘Unlike the first student, the second wants a map alongside the notice.’",
+    "The signal highlights the difference in format."
+   ]
+  ]
+ },
+ "g8-q2-m5": {
+  "page": 13,
+  "evidence": "Positive and negative messages in a text can be identified through explicit markers",
+  "task": "Which description best explains the message?",
+  "labels": {
+   "gratitude": "A speaker expresses appreciation for help.",
+   "praise": "A speaker explicitly commends an achievement.",
+   "negation": "An explicit negative word denies something.",
+   "sarcasm": "The wording sounds positive but the context shows a critical meaning."
+  },
+  "cases": [
+   [
+    "Group support",
+    "‘Thank you for staying until the last display was packed,’ reads a note left for the helpers.",
+    "gratitude",
+    "Interpret the note as appreciation for staying to help.",
+    "Thank you explicitly recognizes the favor."
+   ],
+   [
+    "Clear map",
+    "The guide writes, ‘Excellent work on those readable maps.’ No irony is suggested.",
+    "praise",
+    "Interpret the sentence as genuine approval of the maps.",
+    "Excellent work commends the result."
+   ],
+   [
+    "Missed room",
+    "The custodian posts, ‘No rehearsal has been booked for Friday.’",
+    "negation",
+    "Explain that the notice denies a Friday booking.",
+    "No makes the negative meaning explicit."
+   ],
+   [
+    "Torn notice",
+    "After a stamp smears every date, a student says, ‘Great, now everybody can read it.’",
+    "sarcasm",
+    "Interpret ‘Great’ as criticism of what happened to the dates.",
+    "The damage contradicts the positive words."
+   ],
+   [
+    "Lent a pen",
+    "A learner messages, ‘I appreciate you lending me a pen when mine ran out.’",
+    "gratitude",
+    "Identify the loan as the reason for appreciation.",
+    "Appreciate conveys the favorable response."
+   ],
+   [
+    "Practice feedback",
+    "The director says, ‘Your timing in the final scene was excellent.’",
+    "praise",
+    "Identify the timing as the behavior receiving positive feedback.",
+    "The line positively evaluates one aspect of the performance."
+   ],
+   [
+    "Borrowing limits",
+    "The notice says, ‘Neither shelf is available for checkout today.’",
+    "negation",
+    "Explain that both shelves are excluded from checkout.",
+    "Neither denies availability for either shelf."
+   ],
+   [
+    "Empty microphones",
+    "After three silent speakers fail to turn their microphones on, the host mutters, ‘Wonderful sound today.’",
+    "sarcasm",
+    "Use the failure to hear as evidence the host is being critical.",
+    "The context reverses the surface praise."
+   ],
+   [
+    "Return favor",
+    "The note says, ‘We’re grateful you brought the materials early.’",
+    "gratitude",
+    "Explain that the early delivery is the reason for thanks.",
+    "Grateful marks appreciation."
+   ],
+   [
+    "Storage change",
+    "A brightly colored bin reads, ‘Do not put paper here’.",
+    "negation",
+    "Read the restriction from the wording rather than guessing from the bin color.",
+    "Do not expresses an explicit prohibition."
+   ]
+  ]
+ },
+ "g8-q3-m3": {
+  "page": 12,
+  "evidence": "It could be a social, moral, or economic issue.",
+  "task": "Which aspect does the speaker emphasize above all?",
+  "labels": {
+   "social": "Focus on participation, relationships, or access to community life.",
+   "moral": "Focus on the values that make a choice right or wrong.",
+   "economic": "Focus on money, work, costs, or the allocation of scarce resources.",
+   "unrelated detail": "Turn to a different topic that does not address the speaker’s point."
+  },
+  "cases": [
+   [
+    "Transit access",
+    "The interview asks why several neighborhoods cannot attend community meetings when the last bus leaves early.",
+    "social",
+    "Investigate how the route affects participation in community decisions.",
+    "The report foregrounds inclusion and participation."
+   ],
+   [
+    "Found wallet",
+    "A speaker asks whether someone should keep a wallet whose owner can easily be found.",
+    "moral",
+    "Discuss the duty to return property even when nobody is watching.",
+    "The emphasis is on honesty."
+   ],
+   [
+    "Small shop prices",
+    "A news clip compares how rising supply prices affect a store’s expenses and staffing.",
+    "economic",
+    "Compare the increase in operating costs with staffing changes.",
+    "The focus is costs and work."
+   ],
+   [
+    "Accessible club",
+    "Students describe members being excluded because meeting information only reaches one group.",
+    "social",
+    "Examine how announcements could reach all members.",
+    "The emphasis is who can join community activities."
+   ],
+   [
+    "Undisclosed edits",
+    "A discussion asks whether changing another person’s statement without their knowledge is fair.",
+    "moral",
+    "Evaluate the duty to represent another person’s words honestly.",
+    "The question emphasizes right conduct."
+   ],
+   [
+    "Market rent",
+    "A report compares stall rents and how many vendors can afford them.",
+    "economic",
+    "Examine the change in rent and its effect on vendors’ budgets.",
+    "Affordability is the focus."
+   ],
+   [
+    "Joining the library",
+    "A panel asks how opening hours affect workers’ ability to use a common library.",
+    "social",
+    "Ask which schedules allow more people to participate.",
+    "The concern is access to a shared institution."
+   ],
+   [
+    "Forgotten credit",
+    "An interview asks whether a presenter should publicly acknowledge a classmate’s original design.",
+    "moral",
+    "Discuss what fairness requires when using someone else’s work.",
+    "The issue is credit and responsibility."
+   ],
+   [
+    "Paper budget",
+    "A school announcement explains why higher paper prices require changing the printing allowance.",
+    "economic",
+    "Calculate how the price increase affects the number of copies affordable.",
+    "The speaker focuses on costs and resource limits."
+   ],
+   [
+    "Public space",
+    "A documentary asks why some children cannot reach shared play spaces safely.",
+    "social",
+    "Evaluate access to spaces that serve the whole community.",
+    "The report emphasizes community participation."
+   ]
+  ]
+ },
+ "g8-q4-m5": {
+  "page": 11,
+  "evidence": "Text types are distinguished from one another based on their purpose, their structure, and recurrent language features.",
+  "task": "Which text type fits the draft’s purpose and structure?",
+  "labels": {
+   "narrative": "Develop a character’s conflict through connected events.",
+   "explanation": "Show why a process or event happens.",
+   "procedure": "Give a sequence of actions for someone to follow.",
+   "factual recount": "Report verifiable past events in order without a personal reflection.",
+   "personal recount": "Retell a past experience from the writer’s own perspective.",
+   "persuasive": "Use reasons to encourage readers to accept a view or act."
+  },
+  "cases": [
+   [
+    "The key",
+    "A character loses a key, searches several places, and must decide whether to admit the mistake.",
+    "narrative",
+    "Build tension through the search and resolve the problem through the character’s decision.",
+    "The focus is a story problem and its outcome."
+   ],
+   [
+    "Wet cup",
+    "A paragraph explains how water droplets form when warm air reaches a cold cup.",
+    "explanation",
+    "Describe how cooling air leads to condensation on the cup.",
+    "The text explains a process rather than assigning tasks."
+   ],
+   [
+    "Borrowing form",
+    "‘First collect a form, then enter the title, and finally hand it to the librarian.’",
+    "procedure",
+    "Keep the directions in the order a visitor should follow.",
+    "The reader receives instructions."
+   ],
+   [
+    "Morning practice",
+    "A report gives the verified order of three events from yesterday’s practice.",
+    "factual recount",
+    "List the times and actions in order without adding a personal judgment.",
+    "A factual recount reports what happened."
+   ],
+   [
+    "First performance",
+    "‘I felt my hands shake before I stepped onto the stage at my first rehearsal.’",
+    "personal recount",
+    "Retell the rehearsal as an experience and add the speaker’s own reaction.",
+    "The writer reports a personal experience."
+   ],
+   [
+    "Keep it open",
+    "A note asks the school to keep the library open after rehearsal and gives two reasons.",
+    "persuasive",
+    "End by requesting later hours and support the request with evidence.",
+    "The writer seeks a decision or action."
+   ],
+   [
+    "The lost map",
+    "A short story follows a traveler who loses a map and solves the problem with a neighbor’s help.",
+    "narrative",
+    "Show how the traveler’s decision leads to the ending.",
+    "The events form a plot around a conflict."
+   ],
+   [
+    "Fountain flow",
+    "A paragraph describes how pressure moves water through a fountain nozzle.",
+    "explanation",
+    "Explain the connection between pressure and water movement.",
+    "It answers how a system works."
+   ],
+   [
+    "Installing signs",
+    "A guide tells a reader which piece to fasten before mounting an entrance sign.",
+    "procedure",
+    "Number the actions and state which attachment comes first.",
+    "It directs a sequence."
+   ],
+   [
+    "Fair record",
+    "A paragraph lists the fair opening, the first performance, and the close, with times from the event log.",
+    "factual recount",
+    "Retell the events in their documented order.",
+    "The information reports events rather than proposing action."
+   ]
+  ]
+ },
+ "g9-q4-m4": {
+  "page": 9,
+  "evidence": "a visual representation of information or data",
+  "task": "Which revision would improve the reasoning or presentation?",
+  "labels": {
+   "relevance": "Keep only ideas directly related to the stated purpose.",
+   "evidence": "Support the reasoning with specific, checkable observations.",
+   "scale": "Use a fair scale so the chart does not exaggerate.",
+   "labels": "Add information that identifies what the visual shows."
+  },
+  "cases": [
+   [
+    "Shoe sizes",
+    "A chart compares shoe sizes but gives only anonymous letters for the shoe categories.",
+    "labels",
+    "Label each size category so a reader can interpret the bars.",
+    "The reader needs to know which group each bar represents."
+   ],
+   [
+    "Room figures",
+    "A report claims that a bigger room improved attendance but gives no counts or source.",
+    "evidence",
+    "Add dated attendance records for both rooms.",
+    "Specific records help test the assertion."
+   ],
+   [
+    "Library poster",
+    "A layout compares borrowing hours but dedicates half its space to the color of desktops.",
+    "relevance",
+    "Use the space for complete hours and return information.",
+    "Desk color does not answer the question about hours."
+   ],
+   [
+    "Sales bars",
+    "Two bars start at 99 instead of zero, making 102 look many times larger than 100.",
+    "scale",
+    "Begin the bar length at zero and label the values.",
+    "A common zero baseline makes bar lengths comparable."
+   ],
+   [
+    "Gate directions",
+    "A diagram shows arrows but fails to identify which door each arrow points to.",
+    "labels",
+    "Add names by both destinations and indicate their entrances.",
+    "Labels supply the meaning of the symbols and locations."
+   ],
+   [
+    "One reply",
+    "The writer claims nobody uses the old entrance because one friend did not use it.",
+    "evidence",
+    "Check entry records for multiple days before making a broad claim.",
+    "One person’s choice cannot establish what every visitor does."
+   ],
+   [
+    "Repair summary",
+    "The task is to show when a room reopens, but the draft leads with staff uniform information.",
+    "relevance",
+    "Put the reopening date first and move unrelated uniform details out of the chart.",
+    "The important point depends on what the reader needs."
+   ],
+   [
+    "Water chart",
+    "Two refill graphs look similar, but one line uses five-unit intervals and the other uses fifty-unit intervals without saying so.",
+    "scale",
+    "Use a common units scale or clearly label the different ranges.",
+    "Different scales affect how readers perceive the comparison."
+   ],
+   [
+    "Readability check",
+    "A map uses identical icons for two routes and never identifies their destinations.",
+    "labels",
+    "Give each route a distinct label and mark both destinations.",
+    "Text makes the routes distinguishable."
+   ],
+   [
+    "Wait claim",
+    "An infographic says the new rule cuts queues in half but gives no record from before the rule.",
+    "evidence",
+    "Show comparable wait measurements from before and after the rule.",
+    "A baseline is needed to assess the claimed change."
+   ]
+  ]
+ },
+ "g10-q1-m3": {
+  "page": 10,
+  "evidence": "Generally, a film has the purposes of to entertain and to inform.",
+  "task": "Which feature most directly serves the described purpose?",
+  "labels": {
+   "humor": "Create entertainment through comic timing or a funny reversal.",
+   "suspense": "Keep the audience uncertain about an outcome.",
+   "explanation": "Help viewers learn how something works.",
+   "reflection": "Lead viewers to think about a character’s choice or broader idea."
+  },
+  "cases": [
+   [
+    "Wrong package",
+    "The writer has two neighbors open identical-looking parcels and discover that each holds the item meant for the other.",
+    "humor",
+    "Use the reveal and the actors’ reactions to build the misunderstanding into a comic ending.",
+    "The reversal creates amusement."
+   ],
+   [
+    "Hallway sound",
+    "A character hears a scrape beyond a door. The script cuts away before showing its cause.",
+    "suspense",
+    "Delay the reveal until the next scene so the audience wonders what is there.",
+    "The missing explanation maintains uncertainty."
+   ],
+   [
+    "Stage light",
+    "A short film traces an electrical signal through a safely enclosed model circuit.",
+    "explanation",
+    "Show each step in order and label the part responsible for the result.",
+    "Ordered evidence helps a learner follow the mechanism."
+   ],
+   [
+    "Lost trophy",
+    "The writer lets a team captain choose between hiding a mistake and telling the group before the awards.",
+    "reflection",
+    "Give the captain a moment to explain why honesty matters before making the choice.",
+    "The decision invites thought about the character’s values."
+   ],
+   [
+    "Two orders",
+    "A café scene has both servers confidently take the same ticket and repeatedly arrive with the same order.",
+    "humor",
+    "Build the timing of repeated arrivals and finish with an unexpected correction.",
+    "The repeated mistake and reversal support comedy."
+   ],
+   [
+    "Unopened drawer",
+    "Before a search ends, the camera holds on a closed drawer and the scene cuts to black.",
+    "suspense",
+    "Retain the pause before revealing what the drawer holds.",
+    "The writer withholds the answer to create anticipation."
+   ],
+   [
+    "Making paper",
+    "The film labels the mixture, screen, and pressing stages in a paper-making demonstration.",
+    "explanation",
+    "Connect each labeled action to the change it produces.",
+    "The film’s progression shows how the work is done."
+   ],
+   [
+    "Two paths",
+    "A character rejects a shortcut that would benefit them but inconvenience everyone else.",
+    "reflection",
+    "Show the character considering who would be affected by each choice.",
+    "The choice prompts the audience to think about responsibility."
+   ],
+   [
+    "Mismatched signs",
+    "Two friends follow matching arrows that lead them to different costumes in a farcical rehearsal.",
+    "humor",
+    "Show both discoveries in quick succession to make the mismatch funny.",
+    "The split outcome serves a comic purpose."
+   ],
+   [
+    "Waiting for a call",
+    "A story shows an empty phone screen while offstage sounds suggest the caller is close.",
+    "suspense",
+    "Delay the answer to the call until the audience has reason to worry about both outcomes.",
+    "The unresolved event keeps viewers anticipating the result."
+   ]
+  ]
+ },
+ "g10-q1-m4": {
+  "page": 12,
+  "evidence": "it gives us a view of the scenes used in the story.",
+  "task": "How does the adaptation change how the audience receives the scene?",
+  "labels": {
+   "voiceover": "Use spoken narration to carry a thought originally printed on the page.",
+   "visual action": "Use a visible action to convey what the text explains.",
+   "sound cue": "Use nonverbal sound to direct attention or create a mood.",
+   "reordering": "Change the order in which the audience learns about events."
+  },
+  "cases": [
+   [
+    "First message",
+    "In the original paragraph, a narrator remembers losing a map. In the film a speaking voice reads the memory over an image of the gate.",
+    "voiceover",
+    "Compare the written memory with the recorded narration over the gate scene.",
+    "A voice carries the inner account in the filmed version."
+   ],
+   [
+    "Unsure traveler",
+    "The story says Bea hesitated. The film shows her hand stop above the latch twice.",
+    "visual action",
+    "Explain how the repeated hand movement suggests hesitation without stating it.",
+    "The camera shows the hesitancy as behavior."
+   ],
+   [
+    "Library shock",
+    "The original names a noise only later. The adaptation adds a harsh knock from offscreen at the moment the actor stops.",
+    "sound cue",
+    "Compare the delayed description with the immediate effect of the knock.",
+    "The adaptation uses sound as an interpretive clue."
+   ],
+   [
+    "The letter",
+    "The book opens with writing the letter and then describes its discovery. The movie opens with the discovery, then shows the writer in a flashback.",
+    "reordering",
+    "Explain how learning about the discovery first changes the question the audience asks.",
+    "The same events are presented in a different order."
+   ],
+   [
+    "Baggage claim",
+    "The written version includes a private worry. In the film the actor’s recorded words express the worry over a wide shot.",
+    "voiceover",
+    "Compare how the actor’s spoken version retains access to the character’s private thought.",
+    "Listeners receive the thought through spoken narration."
+   ],
+   [
+    "Closed classroom",
+    "The passage says the classroom felt abandoned. The adaptation shows empty chairs and a stopped clock.",
+    "visual action",
+    "Explain how the image conveys neglect without repeating the descriptive sentence.",
+    "Visible objects replace the narrator’s summary."
+   ],
+   [
+    "The chase",
+    "The story calls a scene tense. The film uses increasingly quick footsteps with no additional dialogue.",
+    "sound cue",
+    "Compare the direct description with the tension created by the accelerating footsteps.",
+    "Audio changes the viewing experience."
+   ],
+   [
+    "Unfinished painting",
+    "The book reveals the reason a painting is unfinished at the start. The film shows the reason only in the final scene.",
+    "reordering",
+    "Identify what the film’s audience must infer until the ending.",
+    "Moving the explanation changes when viewers have it."
+   ],
+   [
+    "Quiet goodbye",
+    "The narrator describes wanting to stay. The film has the actor speak this memory over a shot of the empty room.",
+    "voiceover",
+    "Point out that spoken narration preserves the inner thought while the image supplies the setting.",
+    "Voice and image divide the information."
+   ],
+   [
+    "Winning point",
+    "The printed account tells readers how a team felt. The film holds on the players dropping their gear and embracing.",
+    "visual action",
+    "Compare the named reaction with the reaction shown through action.",
+    "The film lets viewers infer emotion from what they see."
+   ]
+  ]
+ },
+ "g10-q1-m7": {
+  "page": 12,
+  "evidence": "remember the acronym TELLS",
+  "task": "Which criterion should a reader use to judge the highlighted weakness?",
+  "labels": {
+   "thesis": "Check whether the main position is explicit and appropriately focused.",
+   "evidence": "Check whether supporting facts are sufficient and relevant.",
+   "logic": "Check whether the conclusion actually follows from the reasons.",
+   "language": "Check whether the words are appropriate, clear, and fair."
+  },
+  "cases": [
+   [
+    "Opening doubt",
+    "An essay discusses three proposals but never tells readers which position it supports.",
+    "thesis",
+    "Identify the missing central claim and ask the writer to state it.",
+    "A reader needs to know which position the reasons support."
+   ],
+   [
+    "Missing records",
+    "The editorial says that more people use one entrance, but gives no count, observation, or citation.",
+    "evidence",
+    "Ask for comparable counts at both entrances.",
+    "The claim requires specific support."
+   ],
+   [
+    "Wrong conclusion",
+    "The log shows fewer late returns on Wednesday. The writer concludes that the library should stop lending books on Monday.",
+    "logic",
+    "Ask how the Wednesday information could justify a decision about Monday lending.",
+    "The conclusion does not follow from the reason."
+   ],
+   [
+    "Hostile labels",
+    "A review calls every reader who disagrees ‘ignorant’ and never defines the specialized term it uses.",
+    "language",
+    "Replace the insult with an accurate description and define the term.",
+    "Clear and fair wording improves the presentation."
+   ],
+   [
+    "Too broad",
+    "A speech says ‘We need to improve this’ without naming which service or problem it addresses.",
+    "thesis",
+    "State which service should change and what specific outcome is sought.",
+    "A focused assertion gives the argument direction."
+   ],
+   [
+    "Sample error",
+    "A writer says that one participant’s favorable response proves that everybody supports the change.",
+    "evidence",
+    "Look for responses from a wider and better-described sample.",
+    "A sample of one cannot show the group’s preferences."
+   ],
+   [
+    "Coincidence",
+    "An article says the paint color made visits rise because the two changes happened during the same week.",
+    "logic",
+    "Ask what other changes occurred and whether the evidence establishes causation.",
+    "Timing alone does not prove the cause."
+   ],
+   [
+    "Overheated style",
+    "A proposal uses ‘the only genius idea’ to describe an option, although no comparison follows.",
+    "language",
+    "Use a neutral description and then compare measurable advantages.",
+    "Emotive language does not supply evidence."
+   ],
+   [
+    "Unclear claim",
+    "The writer’s opening promises both to end a practice and to keep it but never explains the two statements.",
+    "thesis",
+    "Ask which proposal the writer intends to defend and clarify exceptions.",
+    "The main position is inconsistent."
+   ],
+   [
+    "Budget quote",
+    "A claim gives a budget amount but links only to an opinion piece that supplies no data.",
+    "evidence",
+    "Find the official report or table that records the amount.",
+    "A record enables readers to check the figure."
+   ]
+  ]
+ },
+ "g10-q2-m1": {
+  "page": 7,
+  "evidence": "Data – these are collected facts or information.",
+  "task": "Which role does the language play in the project?",
+  "labels": {
+   "research question": "Ask a focused question that can be investigated.",
+   "data": "Record facts or measurements gathered during investigation.",
+   "awareness raising": "Tell the public about a problem or change it may not know about.",
+   "mobilization": "Invite people to work together on a particular action.",
+   "advocacy": "Ask someone with decision-making power for a defined change."
+  },
+  "cases": [
+   [
+    "Library trial",
+    "A team asks, ‘How many learners visit during the last hour of Friday opening?’",
+    "research question",
+    "Record the question before designing the count.",
+    "It identifies the issue to investigate without assuming the answer."
+   ],
+   [
+    "Waiting log",
+    "The observers record 6, 9, 8, and 7 minutes for four queue times.",
+    "data",
+    "Keep the four measured wait times with their observation date.",
+    "These are observations gathered in the investigation."
+   ],
+   [
+    "Posters",
+    "A campus campaign explains how much paper is left in bins so the student body will know the problem exists.",
+    "awareness raising",
+    "Publish a short poster with the problem and its school context.",
+    "The purpose is to make the issue known."
+   ],
+   [
+    "Cleanup call",
+    "A campaign asks three clubs to meet Saturday, assigns areas, and provides bags.",
+    "mobilization",
+    "Invite each club to organize volunteers for its assigned area.",
+    "The language coordinates people for one action."
+   ],
+   [
+    "Policy request",
+    "A group sends a letter to the principal requesting a permanent low-waste events rule.",
+    "advocacy",
+    "State the proposed policy change and give the principal a reason to adopt it.",
+    "The audience can make the specific decision requested."
+   ],
+   [
+    "Borrowing study",
+    "Before gathering figures a group asks, ‘Do early library hours change borrowing on rehearsal days?’",
+    "research question",
+    "Compare borrowing under early and normal schedules to answer the question.",
+    "The question gives the investigation a specific focus."
+   ],
+   [
+    "Recorded responses",
+    "A report includes the number of people who chose each option during the survey.",
+    "data",
+    "Keep counts by response and preserve the total surveyed.",
+    "The numbers are information collected during the study."
+   ],
+   [
+    "Information card",
+    "The club wants families to know where the refill station has moved but asks for no action.",
+    "awareness raising",
+    "Share a clear card with the new location and reason for the move.",
+    "The message primarily informs the audience."
+   ],
+   [
+    "Supplies drive",
+    "A notice asks several teams to bring, count, and distribute paper for the fair.",
+    "mobilization",
+    "Assign drop-off times and invite volunteers to coordinate supply sorting.",
+    "The notice organizes people around tasks."
+   ],
+   [
+    "Meeting agenda",
+    "Students ask the council to make room signs accessible across all new events.",
+    "advocacy",
+    "Frame a request for an accessible-sign policy and present it to the council.",
+    "The request is aimed at a group that can enact the change."
+   ]
+  ]
+ },
+ "g10-q2-m3": {
+  "page": 10,
+  "evidence": "An opinion statement is composed mainly of a debatable topic and a focus",
+  "task": "How should the statement or revision be classified?",
+  "labels": {
+   "fact": "Report a specific detail that can be checked against evidence.",
+   "opinion": "State a personal judgment, preference, or interpretation.",
+   "unsupported assertion": "Make an unqualified claim without relevant support.",
+   "qualified opinion": "Give a judgment and limit it to the evidence or situation described."
+  },
+  "cases": [
+   [
+    "Borrowing period",
+    "‘The circulation desk closes at five on Friday,’ according to the posted schedule.",
+    "fact",
+    "Verify the closing time against the dated schedule.",
+    "The claim names a measurable time supported by the schedule."
+   ],
+   [
+    "Room layout",
+    "‘I prefer the round tables because conversation feels easier to me.’",
+    "opinion",
+    "Present the preference as a personal judgment.",
+    "The speaker states what they prefer and why."
+   ],
+   [
+    "Universal claim",
+    "‘Every learner reads faster on a tablet,’ says a post with no evidence.",
+    "unsupported assertion",
+    "Ask the writer to limit the claim and give actual reading results.",
+    "The universal claim lacks evidence."
+   ],
+   [
+    "Trial result",
+    "‘Based on the three visits in the report, I think the later hours might suit the practice group.’",
+    "qualified opinion",
+    "Keep the sample limit and tentative wording in the statement.",
+    "The judgment is tied to specific observations."
+   ],
+   [
+    "Sports time",
+    "The record states that the match began at 3:15.",
+    "fact",
+    "Cite the match record when reporting its start time.",
+    "A time is directly checkable."
+   ],
+   [
+    "Cover choice",
+    "‘I find the red cover more inviting than the blue one.’",
+    "opinion",
+    "Label the statement as an individual preference.",
+    "The comparison depends on the speaker’s judgment."
+   ],
+   [
+    "Quick fix",
+    "A student writes ‘This sign will solve every navigation problem at every school’ without any test results.",
+    "unsupported assertion",
+    "Require evidence and reduce the scope to an entrance actually tested.",
+    "The claim goes far beyond any information given."
+   ],
+   [
+    "New schedule",
+    "‘For the visitors interviewed after 4 p.m., I think this schedule is more convenient.’",
+    "qualified opinion",
+    "Keep the description of the group to avoid speaking for all visitors.",
+    "The judgment is limited to interviewed people."
+   ],
+   [
+    "Room booking",
+    "‘Four groups booked the Pine Room on Tuesday,’ according to the booking list.",
+    "fact",
+    "Use the dated booking list to verify the number.",
+    "The statement reports a specific recorded count."
+   ],
+   [
+    "Poster review",
+    "‘The simple heading is more elegant,’ writes one reviewer.",
+    "opinion",
+    "Keep the aesthetic claim attributable to the writer.",
+    "Elegant expresses a personal evaluation."
+   ]
+  ]
+ },
+ "g10-q2-m6": {
+  "page": 10,
+  "evidence": "an answer is usually not expected.",
+  "task": "Which is the primary purpose of the question in this situation?",
+  "labels": {
+   "rhetorical": "Guide the audience toward the speaker’s proposed action.",
+   "information": "Ask for a detail the speaker does not already know.",
+   "emphasis": "Underline a point already made by using a question with an obvious implied answer.",
+   "reflection": "Invite the audience to consider an issue silently before the speaker continues."
+  },
+  "cases": [
+   [
+    "Notice value",
+    "A speech says, ‘If nobody can read the sign, what good is it?’ and immediately argues for a redesign.",
+    "rhetorical",
+    "Draw attention to the sign’s purpose without waiting for a reply.",
+    "The words are framed as an argument rather than a question to collect information."
+   ],
+   [
+    "Find the time",
+    "A visitor asks ‘What time does the desk close?’ and waits for the clerk’s response.",
+    "information",
+    "Give the visitor the missing closing time.",
+    "The visitor expects factual information."
+   ],
+   [
+    "Restate the point",
+    "After showing that every late bundle delayed the opening, a speaker asks ‘Do we really want to repeat that delay tomorrow?’",
+    "emphasis",
+    "Use the obvious answer to underline the case for packing earlier.",
+    "The question reinforces a point just demonstrated."
+   ],
+   [
+    "Imagine a different route",
+    "An assembly speaker asks ‘What would make you feel welcome entering a new school?’ pauses for thought, then continues.",
+    "reflection",
+    "Give the audience a moment to think before explaining the proposal.",
+    "A spoken answer is not requested."
+   ],
+   [
+    "Ask a cost",
+    "A shopper asks ‘How much is this notebook?’ and looks at the cashier for an answer.",
+    "information",
+    "Answer with the actual price.",
+    "The shopper needs a concrete detail."
+   ],
+   [
+    "Highlight absence",
+    "‘Who could hear the instructions with the microphone off?’ the speaker asks after noting the back row heard nothing.",
+    "emphasis",
+    "Reinforce the importance of checking the microphone.",
+    "The obvious consequence illustrates the existing point."
+   ],
+   [
+    "Think about effort",
+    "‘Which part of this work would you keep if you only had one more hour?’ the speaker asks, then gives the audience time to consider silently.",
+    "reflection",
+    "Invite listeners to weigh priorities before the next idea.",
+    "The speaker asks for thought, not a public answer."
+   ],
+   [
+    "Make the case",
+    "‘Why settle for an unclear map when we can print one with labels?’ the presenter asks before offering the revised design.",
+    "rhetorical",
+    "Guide the audience to favor the clearer option.",
+    "The question directs attention toward the speaker’s position."
+   ],
+   [
+    "Confirm directions",
+    "A visitor asks ‘Which door leads to the clinic?’ and waits for someone to point.",
+    "information",
+    "Provide the door location.",
+    "The listener is expected to answer."
+   ],
+   [
+    "Emphasize evidence",
+    "After reading the label that says ‘Return by noon’, a learner asks ‘Could the deadline be any clearer?’ and moves on.",
+    "emphasis",
+    "Underline that the printed deadline is explicit.",
+    "The question strengthens the point without seeking a reply."
+   ]
+  ]
+ }
+}

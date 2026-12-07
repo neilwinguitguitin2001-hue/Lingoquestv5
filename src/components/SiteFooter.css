@@ -1,0 +1,20 @@
+.lq-site-footer-links :is(a, button) {
+  display: inline-flex;
+  min-block-size: 44px;
+  align-items: center;
+  text-align: start;
+  font-size: .875rem;
+  line-height: 1.4;
+  text-underline-offset: .2em;
+}
+
+.lq-site-footer-links :is(a, button):hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.lq-site-footer-links :is(a, button):focus-visible {
+  border-radius: .2rem;
+  outline: 2px solid #9cf0d9;
+  outline-offset: 3px;
+}

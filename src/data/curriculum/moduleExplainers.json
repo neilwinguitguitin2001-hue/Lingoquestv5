@@ -1,0 +1,54 @@
+{
+  "g7-q1-m5": {
+    "title": "Past Perfect Tense",
+    "prompt": "Watch the bus and Mia. Which event was already complete when she arrived?",
+    "durationSeconds": 45,
+    "transcript": [
+      "Did the bus leave before Mia got to the stop? A quick look at the times answers that. At seven ten, the bus pulled away. Mia reached the stop at seven fifteen.",
+      "On the timeline, departure goes to the left because it was over when Mia arrived. We can say, ‘The bus had left when Mia arrived.’ Notice the two verb forms.",
+      "The past perfect uses had plus a past participle. Here, left is the past participle of leave. Had left shows what was already over. Arrived tells us what happened at the later moment.",
+      "If the sentence starts with Mia, the times stay put. Find the moment you’re looking back from. Ask what had already happened by then. That earlier event is where the past perfect fits."
+    ],
+    "sourceSha256": "382f13af9946f03dbbffe7ff8f7fa19b8c1f1700f9ca7256ad5ac6c6a472a6cf",
+    "note": "An original animated teaching example based on this module’s discussion."
+  },
+  "g8-q2-m1": {
+    "title": "Visual–Verbal Relationships",
+    "prompt": "Check the chart title, day labels and bar values. Which caption can the chart support?",
+    "durationSeconds": 46,
+    "transcript": [
+      "Which caption can you prove with this chart? Start with the title. The library counted book checkouts. The labels show which days are included. Up the side, the scale tells you how many.",
+      "Monday’s bar reaches twelve. Tuesday reaches eighteen, higher than Monday and higher than Wednesday, which reaches fifteen. Caption A names Tuesday as the busiest day shown.",
+      "You can point to the bar that supports it. Caption B says students liked reading most that day. Where does the chart measure how students felt? It shows checkouts for three days.",
+      "That makes A the caption the data can support. Try the same check on another chart. Read the title and labels, then check the values. Choose a caption you can prove from what you see."
+    ],
+    "sourceSha256": "065ba5dbc6dd315752a64580f213ad07e10d8a3f68932057092385c7f97e8756",
+    "note": "An original animated teaching example based on this module’s discussion."
+  },
+  "g9-q1-w5": {
+    "title": "Third Conditional",
+    "prompt": "Watch the real and imagined submissions. Which clause changes the past event, and which gives its result?",
+    "durationSeconds": 47,
+    "transcript": [
+      "What if the group had uploaded its draft earlier? The draft was due at four. The group uploaded it eight minutes after four. That’s what happened. Now imagine one change.",
+      "This time, the draft goes in at three fifty-five. In that version, the group meets the deadline. The third conditional lets you describe that imagined past.",
+      "If they had uploaded the draft earlier, they would have met the deadline. In the if-clause, had goes with uploaded. The result uses would have with met.",
+      "The real upload is still after four. Only the imagined version goes in before the deadline. Start with the past action you would change. Then say what would have happened because of that change. That’s how the third conditional connects a different past to its result."
+    ],
+    "sourceSha256": "5a5ca13056c2a6623b71bba0ac4cb806630728b9354fe7c7bc0689b9207be1ef",
+    "note": "An original animated teaching example based on this module’s discussion."
+  },
+  "g10-q1-m4": {
+    "title": "Movies vs. Texts",
+    "prompt": "Compare what the text tells you with what the clip shows. Which detail suggests Bea’s feelings?",
+    "durationSeconds": 47,
+    "transcript": [
+      "How can a film show a thought the text can name? Bea stands at the classroom door holding a note. The text tells us she’s worried her friend might leave. Now watch the same moment from the doorway.",
+      "Bea and the note are still there. The camera moves closer to her hand. Watch the paper crease as her grip tightens. Her friend pauses at the doorway.",
+      "The clip leaves Bea’s worry for you to infer. That tightening hand is one clue. The close-up makes the small movement important. That detail can make Bea seem nervous.",
+      "The scene stays the same while the storytelling changes. When you compare, name what both versions keep. Then point to a change and say what it does. That’s how you compare how a text and a film tell a story."
+    ],
+    "sourceSha256": "8e8c328c72e6d5ced697da246545d519e29b7346b2f3a52997a9b07be01bd2fa",
+    "note": "An original passage and screen adaptation for extra practice. The source comparison is in the lesson discussion."
+  }
+}

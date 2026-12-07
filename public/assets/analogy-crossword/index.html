@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <meta name="theme-color" content="#0c2946">
+  <meta name="description" content="Play five crossing clues from LingoQuest's Grade 7 Analogy lesson.">
+  <title>Analogy Crossword · LingoQuest</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #0c2946;
+      --ink: #142b42;
+      --muted: #4b6176;
+      --paper: #f7f5ef;
+      --line: #d3e3e9;
+      --blue: #006da4;
+      --mint: #d9f4e9;
+      --sky: #c7ebff;
+      --green: #0d6655;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 500 1rem/1.5 "Plus Jakarta Sans", system-ui, sans-serif; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #0789c6; outline-offset: 3px; }
+    .skip { position: fixed; z-index: 5; top: 8px; left: 8px; transform: translateY(-180%); background: #fff; padding: 12px; border-radius: 8px; }
+    .skip:focus { transform: none; }
+    .weave {
+      height: 10px;
+      background: #07192f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='14' viewBox='0 0 48 14'%3E%3Crect width='48' height='14' fill='%2307192F'/%3E%3Cpolygon points='0,7 7,1 11,1 4,7 11,13 7,13' fill='%2338BDF8'/%3E%3Cpolygon points='48,7 41,1 37,1 44,7 37,13 41,13' fill='%2338BDF8'/%3E%3Cpolygon points='24,1 32,7 24,13 16,7' fill='%2322C55E'/%3E%3Cpolygon points='24,3.5 28.5,7 24,10.5 19.5,7' fill='%2307192F'/%3E%3Crect x='22.5' y='5.5' width='3' height='3' fill='%23DBEAFE'/%3E%3Cpolygon points='12,5 15,7 12,9 9,7' fill='%23DBEAFE'/%3E%3Cpolygon points='36,5 39,7 36,9 33,7' fill='%23DBEAFE'/%3E%3C/svg%3E") repeat-x center / auto 10px;
+    }
+    .masthead { background: var(--navy); color: #fff; }
+    .wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+    .masthead .wrap { min-height: 64px; display: flex; justify-content: space-between; gap: .8rem; align-items: center; }
+    .brand { display: block; width: 154px; height: auto; }
+    .trial { color: #d7ebf6; font-size: .83rem; text-align: right; }
+    main { padding-block: clamp(1.35rem, 3vw, 2.6rem); }
+    .intro { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.4rem; }
+    .eyebrow { margin: 0 0 .35rem; font-size: .78rem; font-weight: 800; color: var(--green); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: .3rem; font: 700 clamp(2rem, 3.7vw, 3rem)/1.1 Georgia, serif; letter-spacing: -.025em; }
+    .intro p:last-child { margin: 0; color: var(--muted); font-size: .95rem; }
+    .progress { width: 9.5rem; flex: 0 0 auto; text-align: right; font-weight: 800; }
+    progress { appearance: none; display: block; margin-top: .35rem; width: 100%; height: .45rem; overflow: hidden; border: 0; border-radius: 2rem; background: #dee9e7; }
+    progress::-webkit-progress-bar { background: #dee9e7; }
+    progress::-webkit-progress-value { background: #167c64; transition: width .2s ease; }
+    progress::-moz-progress-bar { background: #167c64; }
+    .game {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      border: 2px solid var(--navy); border-radius: var(--radius); overflow: hidden;
+      background: #fff; box-shadow: 4px 4px 0 var(--navy);
+    }
+    .game > .weave { grid-column: 1 / -1; }
+    .board, .play { padding: clamp(.9rem, 2.6vw, 1.75rem); }
+    .board { background: #e9f3f7; }
+    .board h2, .play h2 { margin: 0 0 .7rem; font: 700 1.24rem/1.3 Georgia, serif; }
+    .grid {
+      margin-inline: auto; display: grid; width: min(100%, 456px); grid-template-columns: repeat(9, minmax(0, 1fr));
+      background: #112b42; border: 4px solid #112b42; gap: 2px; border-radius: 8px; overflow: hidden;
+      box-shadow: 0 5px 0 #c6dce6;
+    }
+    .tile { position: relative; min-width: 0; aspect-ratio: 1; background: #fff; }
+    .tile[data-block] { background: #182f45; }
+    .tile[data-solved] { background: var(--mint); }
+    .tile[data-active] { background: var(--sky); }
+    .tile[data-cursor] { box-shadow: inset 0 0 0 2px var(--blue); background: #fcf5d7; }
+    .tile-number {
+      position: absolute; inset: .13rem auto auto .24rem; pointer-events: none;
+      color: #214866; font: 800 clamp(.58rem, .9vw, .71rem)/1 system-ui, sans-serif;
+    }
+    .tile input {
+      border: 0; touch-action: manipulation; padding: .18em 0 0; height: 100%; width: 100%; border-radius: 0; min-width: 0;
+      background: transparent; color: var(--ink); text-align: center; text-transform: uppercase;
+      font: 800 clamp(1rem, 3.5vw, 1.45rem)/1 system-ui, sans-serif; caret-color: transparent;
+    }
+    .tile input:focus { outline: 2px solid var(--blue); outline-offset: -2px; }
+    .tile[data-solved] input { color: #0d6655; }
+    .board-note { margin: .9rem 0 0; font-size: .85rem; color: #3d5c75; }
+    .play { min-width: 0; }
+    .current {
+      padding: .95rem 1rem; border: 1px solid #aacee2; border-left: 4px solid var(--blue);
+      border-radius: 10px; background: #f0f9ff;
+    }
+    .current .key { margin-bottom: .25rem; color: #095679; font-weight: 800; font-size: .83rem; }
+    .current .prompt { margin: 0; overflow-wrap: anywhere; }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0 .45rem; }
+    .button {
+      min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--blue); border-radius: 9px; padding: .55rem 1rem;
+      color: #fff; background: var(--blue); font-weight: 750;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .button.secondary { background: #fff; color: #1b4d6d; border-color: #aac8d8; }
+    .button:hover:not(:disabled) { background: #005780; transform: translateY(-2px); }
+    .button.secondary:hover { background: #e8f5fa; }
+    .button:active:not(:disabled) { transform: translateY(1px); }
+    .button:disabled { background: #eaf1f5; border-color: #c8d8e3; color: #536c7c; }
+    .feedback { min-height: 1.45rem; margin: .3rem 0 .85rem; color: var(--muted); font-size: .88rem; }
+    .feedback[data-state="correct"] { color: #07614e; font-weight: 700; }
+    .feedback[data-state="incorrect"] { color: #a33128; font-weight: 700; }
+    .clue-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem 1rem; }
+    .clue-lists h3 { margin: 0 0 .4rem; color: var(--navy); font-size: .88rem; }
+    .clue-lists ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .33rem; }
+    .clue {
+      width: 100%; min-height: 44px; display: flex; align-items: flex-start; gap: .42rem;
+      text-align: left; padding: .48rem; border: 1px solid var(--line); border-radius: 7px;
+      background: #fff; color: #28465b; font-size: .81rem; line-height: 1.35;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .clue .num { flex: 0 0 1.25rem; font-weight: 800; color: #18587a; }
+    .clue:hover, .clue[aria-pressed="true"] { background: #e6f5ff; border-color: #72b2d4; }
+    .clue[data-solved] { background: #edfaf3; border-color: #a6cfbe; }
+    .completion { margin: 1rem 0 0; padding: .75rem; border: 1px solid #9dcebc; border-radius: 8px; background: var(--mint); color: #0a543f; }
+    [data-enter] { animation: enter .35s ease-out both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 760px) {
+      .game { grid-template-columns: 1fr; }
+      .play { border-top: 1px solid var(--line); }
+      .intro { margin-bottom: 1rem; }
+      .progress { width: 7em; font-size: .83rem; }
+    }
+    @media (max-width: 470px) {
+      .wrap { width: calc(100% - 1.25rem); }
+      .intro { align-items: start; }
+      .intro p:last-child { font-size: .85rem; }
+      .progress { width: auto; min-width: 5em; margin-top: .2rem; }
+      .board, .play { padding: .7rem; }
+      .clue-lists { grid-template-columns: 1fr; }
+      .tile-number { inset: .1rem auto auto .15rem; }
+      .brand { width: 128px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#puzzle">Skip to the crossword</a>
+  <header class="masthead">
+    <div class="weave" aria-hidden="true"></div>
+    <div class="wrap">
+      <img class="brand" width="154" height="46" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDgwMCAzODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIEBpbXBvcnQgdXJsKCdodHRwczovL2ZvbnRzLmdvb2dsZWFwaXMuY29tL2NzczI/ZmFtaWx5PU51bml0bzp3Z2h0QDkwMCZhbXA7ZmFtaWx5PVBsdXMrSmFrYXJ0YStTYW5zOndnaHRANTAwOzgwMCZhbXA7ZGlzcGxheT1zd2FwJyk7CiAgICAgIC53b3JkbWFyay1saW5nby1yZXYgeyBmb250LWZhbWlseTogJ051bml0bycsIHN5c3RlbS11aSwgc2Fucy1zZXJpZjsgZm9udC13ZWlnaHQ6IDkwMDsgZm9udC1zaXplOiAxMDZweDsgZmlsbDogI0ZGRkZGRjsgbGV0dGVyLXNwYWNpbmc6IC0xLjVweDsgfQogICAgICAud29yZG1hcmstdWVzdC1yZXYgeyBmb250LWZhbWlseTogJ051bml0bycsIHN5c3RlbS11aSwgc2Fucy1zZXJpZjsgZm9udC13ZWlnaHQ6IDkwMDsgZm9udC1zaXplOiAxMDZweDsgZmlsbDogIzVBQThGODsgbGV0dGVyLXNwYWNpbmc6IC0xLjVweDsgfQogICAgICAudGFnbGluZS10ZXh0LXJldiB7IGZvbnQtZmFtaWx5OiAnUGx1cyBKYWthcnRhIFNhbnMnLCBzeXN0ZW0tdWksIHNhbnMtc2VyaWY7IGZvbnQtd2VpZ2h0OiA4MDA7IGZvbnQtc2l6ZTogMTcuNXB4OyBmaWxsOiAjRkZGRkZGOyBsZXR0ZXItc3BhY2luZzogNXB4OyB0ZXh0LWFuY2hvcjogbWlkZGxlOyB9CiAgICAgIC5zdWJ0aXRsZS10ZXh0LXJldiB7IGZvbnQtZmFtaWx5OiAnUGx1cyBKYWthcnRhIFNhbnMnLCBzeXN0ZW0tdWksIHNhbnMtc2VyaWY7IGZvbnQtd2VpZ2h0OiA1MDA7IGZvbnQtc2l6ZTogMTMuNXB4OyBmaWxsOiAjRkZGRkZGOyBvcGFjaXR5OiAwLjk7IGxldHRlci1zcGFjaW5nOiAwLjRweDsgdGV4dC1hbmNob3I6IG1pZGRsZTsgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIzODAiIGZpbGw9IiMwRjQyOTkiLz4KCiAgPCEtLSBDZW50ZXJlZCBMb2NrdXAgR3JvdXAgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA4LCA5MikiPgogICAgPCEtLSBMaW5nbyB0ZXh0IC0tPgogICAgPHRleHQgeD0iMCIgeT0iODYiIGNsYXNzPSJ3b3JkbWFyay1saW5nby1yZXYiPkxpbmdvPC90ZXh0PgoKICAgIDwhLS0gUSBFbWJsZW06IGNlbnRlcmVkIGlubGluZSBhdCBzY2FsZSAwLjQzIC0tPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjY4LCAtMTIpIHNjYWxlKDAuNDMpIj4KICAgICAgPCEtLSBPdXRlciBRIHJpbmcgd2l0aCBzcGVlY2ggcG9pbnRlciAtLT4KICAgICAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0gMzcyLjUgMjk4LjQgTCAzODggMzg4IEwgMjk4LjQgMzcyLjUgQSAxMjQgMTI0IDAgMSAxIDM3Mi41IDI5OC40IFogTSAyNTYgMTc0IEEgODIgODIgMCAxIDAgMjU2IDMzOCBBIDgyIDgyIDAgMSAwIDI1NiAxNzQgWiIgZmlsbD0iI0ZGRkZGRiIvPgogICAgICA8IS0tIFB1cmUgd2hpdGUgc3BhcmtsZSBzdGFyIC0tPgogICAgICA8cGF0aCBkPSJNIDI1NiAxOTQgUSAyNjMgMjQ5IDMxOCAyNTYgUSAyNjMgMjYzIDI1NiAzMTggUSAyNDkgMjYzIDE5NCAyNTYgUSAyNDkgMjQ5IDI1NiAxOTQgWiIgZmlsbD0iI0ZGRkZGRiIvPgogICAgICA8IS0tIFNwYXJrbGUgZG90cyAtLT4KICAgICAgPGNpcmNsZSBjeD0iMjk4IiBjeT0iMjAyIiByPSI5LjUiIGZpbGw9IiNGRkZGRkYiLz4KICAgICAgPGNpcmNsZSBjeD0iMjAyIiBjeT0iMzAwIiByPSI2LjgiIGZpbGw9IiNGRkZGRkYiLz4KICAgIDwvZz4KCiAgICA8IS0tIHVlc3QgdGV4dCAtLT4KICAgIDx0ZXh0IHg9IjM5MiIgeT0iODYiIGNsYXNzPSJ3b3JkbWFyay11ZXN0LXJldiI+dWVzdDwvdGV4dD4KICA8L2c+CgogIDwhLS0gVGFnbGluZTogTEVBUk4gRU5HTElTSCDCtyBMRVZFTCBVUCAtLT4KICA8dGV4dCB4PSI0MDAiIHk9IjI0NCIgY2xhc3M9InRhZ2xpbmUtdGV4dC1yZXYiPkxFQVJOIEVOR0xJU0ggwrcgTEVWRUwgVVA8L3RleHQ+CgogIDwhLS0gU3VidGl0bGU6IEEgR2FtaWZpZWQgRS1MZWFybmluZyBTeXN0ZW0gwrcgRGVwRWQgRGF2YW8gT3JpZW50YWwgLS0+CiAgPHRleHQgeD0iNDAwIiB5PSIyNzgiIGNsYXNzPSJzdWJ0aXRsZS10ZXh0LXJldiI+QSBHYW1pZmllZCBFLUxlYXJuaW5nIFN5c3RlbSDCtyBEZXBFZCBEYXZhbyBPcmllbnRhbDwvdGV4dD4KPC9zdmc+" alt="LingoQuest">
+      <span class="trial">Practice preview</span>
+    </div>
+  </header>
+  <main id="puzzle" class="wrap">
+    <div class="intro" data-enter>
+      <div>
+        <p class="eyebrow">Grade 7 · Quarter 1 · Module 1</p>
+        <h1>Analogy Crossword</h1>
+        <p>Use the relationships between words to solve five clues.</p>
+      </div>
+      <div class="progress">
+        <span id="count" aria-live="polite">0 of 5 solved</span>
+        <progress id="progress" max="5" value="0" aria-label="Clues solved"></progress>
+      </div>
+    </div>
+    <div class="game" data-enter>
+      <div class="weave" aria-hidden="true"></div>
+      <section class="board" aria-labelledby="grid-heading">
+        <h2 id="grid-heading">Puzzle grid</h2>
+        <div id="grid" class="grid" role="group" aria-label="Crossword puzzle grid"></div>
+        <p class="board-note">Select a clue to highlight its squares. Tap a crossing twice to switch direction.</p>
+      </section>
+      <section class="play" aria-labelledby="clues-heading">
+        <h2 id="clues-heading">Clues</h2>
+        <div class="current" aria-live="polite">
+          <p id="active-label" class="key"></p>
+          <p id="active-prompt" class="prompt"></p>
+        </div>
+        <div class="actions">
+          <button id="check" class="button" type="button">Check entry</button>
+          <button id="reset" class="button secondary" type="button">Reset puzzle</button>
+        </div>
+        <p id="feedback" class="feedback" role="status"></p>
+        <div class="clue-lists">
+          <div><h3>Across</h3><ul id="across"></ul></div>
+          <div><h3>Down</h3><ul id="down"></ul></div>
+        </div>
+        <p id="complete" class="completion" role="status" hidden>Crossword complete. You solved all five clues.</p>
+      </section>
+    </div>
+  </main>
+  <script>
+    const clues = [
+      { number: 1, direction: 'Across', row: 0, column: 0, answer: 'WHOLE', text: 'A wheel is part of a bicycle. What is the bicycle in that relationship?', short: 'What the part belongs to', why: 'A bicycle is the whole that contains the wheel.' },
+      { number: 1, direction: 'Down', row: 0, column: 4, answer: 'EFFECT', text: 'Heat makes you sweat. In this pair, what is the result called?', short: 'The result of a cause', why: 'Sweating is the effect of the heat in this example.' },
+      { number: 2, direction: 'Down', row: 0, column: 7, answer: 'SYNONYM', text: 'What do we call a word such as “begin” that has nearly the same meaning as “start”?', short: 'A word with a similar meaning', why: 'Start and begin have nearly the same meaning here. Each is a synonym of the other.' },
+      { number: 3, direction: 'Across', row: 3, column: 0, answer: 'CAUSE', text: 'Cold makes you shiver. What role does the cold play in the pair?', short: 'What brings about a result', why: 'Cold brings about shivering, so cold is the cause.' },
+      { number: 4, direction: 'Across', row: 5, column: 2, answer: 'ANTONYM', text: 'What do we call a word such as “day” whose meaning contrasts with “night”?', short: 'A word with an opposite meaning', why: 'Day and night have opposite meanings in this analogy. Each is an antonym of the other.' },
+    ];
+    const get = (id) => document.getElementById(id);
+    const cols = 9;
+    const rows = 7;
+    const grid = get('grid');
+    const cells = new Map();
+    let active = clues[0];
+    let cursor = active.row * cols + active.column;
+
+    for (const clue of clues) {
+      clue.cells = Array.from(clue.answer, (letter, index) => {
+        const key = clue.row * cols + clue.column + index * (clue.direction === 'Across' ? 1 : cols);
+        let cell = cells.get(key);
+        if (!cell) {
+          cell = { key, letter, clues: [] };
+          cells.set(key, cell);
+        }
+        if (cell.letter !== letter) throw new Error('Crossing letters must match');
+        cell.clues.push(clue);
+        if (index === 0) cell.number = clue.number;
+        return cell;
+      });
+    }
+    for (let key = 0; key < cols * rows; key++) {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      const cell = cells.get(key);
+      if (!cell) {
+        tile.dataset.block = '';
+        tile.setAttribute('aria-hidden', 'true');
+      } else {
+        cell.tile = tile;
+        if (cell.number) {
+          const number = document.createElement('span');
+          number.className = 'tile-number';
+          number.setAttribute('aria-hidden', 'true');
+          number.textContent = cell.number;
+          tile.append(number);
+        }
+        const input = document.createElement('input');
+        cell.input = input;
+        input.type = 'text';
+        input.maxLength = 1;
+        input.autocomplete = 'off';
+        input.autocapitalize = 'characters';
+        input.spellcheck = false;
+        const itsClues = cell.clues.map(clue => `${clue.number} ${clue.direction}`).join(' and ');
+        input.setAttribute('aria-label', `Row ${Math.floor(key / cols) + 1}, column ${key % cols + 1}, ${itsClues}`);
+        tile.append(input);
+        input.addEventListener('focus', () => {
+          if (!cell.clues.includes(active)) active = cell.clues[0];
+          cursor = key;
+          update();
+          input.select();
+        });
+        input.addEventListener('click', () => {
+          if (lastClicked === key && cell.clues.length > 1) {
+            select(cell.clues.find(clue => clue !== active), cell, false);
+          }
+          lastClicked = key;
+        });
+        input.addEventListener('input', () => {
+          input.value = input.value.replace(/[^a-z]/gi, '').slice(-1).toUpperCase();
+          setFeedback('');
+          if (input.value) move(1);
+        });
+        input.addEventListener('keydown', (event) => {
+          const directions = { ArrowLeft: ['Across', -1], ArrowRight: ['Across', 1], ArrowUp: ['Down', -1], ArrowDown: ['Down', 1] };
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            check();
+          } else if (directions[event.key]) {
+            event.preventDefault();
+            const [direction, step] = directions[event.key];
+            const nextClue = cell.clues.find(clue => clue.direction === direction);
+            if (nextClue) {
+              select(nextClue, cell, false);
+              move(step);
+            }
+          } else if (event.key === 'Backspace' && !input.value) {
+            event.preventDefault();
+            move(-1);
+          } else if (event.key === ' ' && cell.clues.length > 1) {
+            event.preventDefault();
+            select(cell.clues.find(clue => clue !== active), cell, false);
+          }
+        });
+      }
+      grid.append(tile);
+    }
+
+    let lastClicked;
+    for (const clue of clues) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      const number = document.createElement('span');
+      button.type = 'button';
+      button.className = 'clue';
+      number.className = 'num';
+      number.textContent = clue.number;
+      button.append(number, document.createTextNode(clue.short));
+      button.setAttribute('aria-label', `${clue.number} ${clue.direction}, ${clue.short}`);
+      button.addEventListener('click', () => select(clue));
+      item.append(button);
+      get(clue.direction.toLowerCase()).append(item);
+      clue.button = button;
+    }
+
+    function update() {
+      const solved = clues.filter(clue => clue.solved).length;
+      for (const cell of cells.values()) {
+        const fixed = cell.clues.some(clue => clue.solved);
+        cell.tile.toggleAttribute('data-solved', fixed);
+        cell.tile.toggleAttribute('data-active', cell.clues.includes(active));
+        cell.tile.toggleAttribute('data-cursor', cell.key === cursor);
+        cell.input.readOnly = fixed;
+        cell.input.tabIndex = cell.key === cursor ? 0 : -1;
+      }
+      for (const clue of clues) {
+        clue.button.setAttribute('aria-pressed', clue === active);
+        clue.button.toggleAttribute('data-solved', Boolean(clue.solved));
+        const label = `${clue.number} ${clue.direction}, ${clue.short}${clue.solved ? ', solved' : ''}`;
+        clue.button.setAttribute('aria-label', label);
+        clue.button.querySelector('.num').textContent = clue.solved ? '✓' : clue.number;
+      }
+      get('active-label').textContent = `${active.number} ${active.direction} · ${active.answer.length} letters`;
+      get('active-prompt').textContent = active.text;
+      get('count').textContent = `${solved} of ${clues.length} solved`;
+      get('progress').value = solved;
+      get('check').disabled = Boolean(active.solved);
+      get('complete').hidden = solved < clues.length;
+    }
+
+    function setFeedback(message, state = '') {
+      get('feedback').textContent = message;
+      get('feedback').dataset.state = state;
+    }
+
+    function select(clue, cell = clue.cells.find(item => !item.input.value) ?? clue.cells[0], focus = true) {
+      active = clue;
+      cursor = cell.key;
+      update();
+      setFeedback(clue.solved ? clue.why : '', clue.solved ? 'correct' : '');
+      if (focus) {
+        const bounds = cell.input.getBoundingClientRect();
+        if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+          grid.scrollIntoView({ block: 'nearest' });
+        }
+        cell.input.focus({ preventScroll: true });
+      }
+    }
+
+    function move(step) {
+      const index = active.cells.findIndex(cell => cell.key === cursor);
+      for (let next = index + step; next >= 0 && next < active.cells.length; next += step) {
+        if (!active.cells[next].input.readOnly) {
+          active.cells[next].input.focus({ preventScroll: true });
+          return;
+        }
+      }
+    }
+
+    function check() {
+      if (active.solved) return;
+      const letters = active.cells.map(cell => cell.input.value);
+      if (letters.some(letter => !letter)) {
+        setFeedback('Fill the highlighted squares before checking.');
+        active.cells[letters.indexOf('')].input.focus({ preventScroll: true });
+      } else if (letters.join('') !== active.answer) {
+        setFeedback('This entry needs another look. Check the clue and any crossing letters.', 'incorrect');
+      } else {
+        active.solved = true;
+        update();
+        setFeedback(active.why, 'correct');
+      }
+    }
+
+    get('check').addEventListener('click', check);
+    get('reset').addEventListener('click', () => {
+      for (const clue of clues) clue.solved = false;
+      for (const cell of cells.values()) cell.input.value = '';
+      lastClicked = undefined;
+      select(clues[0], clues[0].cells[0], false);
+      setFeedback('Puzzle reset.');
+    });
+    select(clues[0], clues[0].cells[0], false);
+  </script>
+</body>
+</html>

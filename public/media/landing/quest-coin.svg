@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <title>Quest Coin</title>
+  <g stroke="#14263a" stroke-width="2.6" stroke-linejoin="round">
+    <ellipse cx="38" cy="38" rx="25" ry="27" fill="#b36a27" transform="rotate(13 38 38)"/>
+    <ellipse cx="33" cy="34" rx="25" ry="27" fill="#ffd369" transform="rotate(13 33 34)"/>
+    <ellipse cx="33" cy="34" rx="18.5" ry="20" fill="#f9ae41" stroke="#bc702b" transform="rotate(13 33 34)"/>
+    <path d="m36 20 2 10 9 5-10 2-6 10-2-11-9-5 11-2z" fill="#fff3b3" stroke="#995521" stroke-width="1.6"/>
+    <path d="M16 27a19 19 0 0 1 12-12M54 51l4 3m-9 2 4 3" stroke="#fff4c5" stroke-width="2" stroke-linecap="round" fill="none"/>
+  </g>
+  <path d="M60 9v10m-5-5h10M8 54v6m-3-3h6" fill="none" stroke="#ffe7a5" stroke-width="2" stroke-linecap="round"/>
+</svg>

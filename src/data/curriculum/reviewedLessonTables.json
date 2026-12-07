@@ -1,0 +1,1982 @@
+{
+  "0a33abf842eca653aaf5": {
+    "kind": "table",
+    "headers": [
+      "Tense or form",
+      "Active voice",
+      "Passive voice"
+    ],
+    "rows": [
+      [
+        "Simple present",
+        "Lia checks the lists.",
+        "The lists are checked by Lia."
+      ],
+      [
+        "Present continuous",
+        "Lia is checking the lists.",
+        "The lists are being checked by Lia."
+      ],
+      [
+        "Simple past",
+        "Lia checked the lists.",
+        "The lists were checked by Lia."
+      ],
+      [
+        "Past continuous",
+        "Lia was checking the lists.",
+        "The lists were being checked by Lia."
+      ],
+      [
+        "Present perfect",
+        "Lia has checked the lists.",
+        "The lists have been checked by Lia."
+      ],
+      [
+        "Past perfect",
+        "Lia had checked the lists.",
+        "The lists had been checked by Lia."
+      ],
+      [
+        "Simple future",
+        "Lia will check the lists.",
+        "The lists will be checked by Lia."
+      ],
+      [
+        "With a modal",
+        "Lia can check the lists.",
+        "The lists can be checked by Lia."
+      ]
+    ]
+  },
+  "d1889e7b08589f0ca490": {
+    "kind": "table",
+    "headers": [
+      "Present Form",
+      "Past Form"
+    ],
+    "rows": [
+      [
+        "I write a letter today.",
+        "I wrote a letter yesterday."
+      ],
+      [
+        "The boy rides his bicycle every day.",
+        "The boy rode his bicycle a few minutes ago."
+      ],
+      [
+        "Baby Tina shakes the toy frequently.",
+        "Baby Tina shook the toy just an hour ago."
+      ],
+      [
+        "Terry goes to the cinema alone now.",
+        "Terry went to the cinema alone last night."
+      ]
+    ]
+  },
+  "53aaa47c7e606a77ca94": {
+    "kind": "table",
+    "headers": [
+      "Original time reference",
+      "Possible later report"
+    ],
+    "rows": [
+      [
+        "now",
+        "then or at that time"
+      ],
+      [
+        "today",
+        "that day"
+      ],
+      [
+        "tonight",
+        "that night"
+      ],
+      [
+        "yesterday",
+        "the day before"
+      ],
+      [
+        "last night",
+        "the night before"
+      ],
+      [
+        "this week",
+        "that week"
+      ],
+      [
+        "last month",
+        "the month before"
+      ],
+      [
+        "tomorrow",
+        "the next day"
+      ]
+    ],
+    "title": "Time words when the reporting situation changes"
+  },
+  "8f62180b33d4b48f00ae": {
+    "kind": "table",
+    "headers": [
+      "Direct speech",
+      "Later reported speech",
+      "Change"
+    ],
+    "rows": [
+      [
+        "Mara said, “I bake cupcakes.”",
+        "Mara said that she baked cupcakes.",
+        "Simple present to simple past"
+      ],
+      [
+        "Mara said, “I baked cupcakes.”",
+        "Mara said that she had baked cupcakes.",
+        "Simple past to past perfect"
+      ],
+      [
+        "Mara said, “I have baked cupcakes.”",
+        "Mara said that she had baked cupcakes.",
+        "Present perfect to past perfect"
+      ],
+      [
+        "Mara said, “I will bake cupcakes.”",
+        "Mara said that she would bake cupcakes.",
+        "Will to would"
+      ]
+    ]
+  },
+  "d408ea7c2bcb9cb7f177": {
+    "kind": "table",
+    "headers": [
+      "Phrase type",
+      "What it does",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Noun",
+        "Names a person, place, thing or idea.",
+        "The blue canvas bag fell."
+      ],
+      [
+        "Verb",
+        "Groups a main verb with its helping verbs.",
+        "The children have been waiting."
+      ],
+      [
+        "Gerund",
+        "Uses a verb ending in -ing as a noun.",
+        "Collecting maps takes patience."
+      ],
+      [
+        "Infinitive",
+        "Uses to and the base verb.",
+        "Jo paused to tie a shoelace."
+      ]
+    ]
+  },
+  "8841532263ccbd43e913": {
+    "kind": "table",
+    "headers": [
+      "Phrase type",
+      "What it does",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Appositive",
+        "Renames a noun beside it.",
+        "Mila, the team captain, arrived."
+      ],
+      [
+        "Participial",
+        "Begins with a participle and describes a noun.",
+        "Wrapped in paper, the parcel stayed dry."
+      ],
+      [
+        "Prepositional",
+        "Begins with a preposition and includes its object.",
+        "We waited near the gate."
+      ],
+      [
+        "Absolute",
+        "Adds information about the whole clause.",
+        "Her work finished, Ana put away the tools."
+      ]
+    ]
+  },
+  "1c6643c4aff197936764": {
+    "kind": "table",
+    "headers": [
+      "Conjunction",
+      "Relationship",
+      "Example"
+    ],
+    "rows": [
+      [
+        "For",
+        "Gives a reason.",
+        "We stayed inside, for the yard was wet."
+      ],
+      [
+        "And",
+        "Adds information.",
+        "Ana drew a map, and Jo added labels."
+      ],
+      [
+        "Nor",
+        "Adds a negative alternative.",
+        "He did not call, nor did he send a message."
+      ],
+      [
+        "But",
+        "Shows a contrast.",
+        "The hall was full, but the doors stayed open."
+      ],
+      [
+        "Or",
+        "Offers a choice.",
+        "We can wait here, or we can meet at the gate."
+      ],
+      [
+        "Yet",
+        "Shows an unexpected contrast.",
+        "The route was long, yet we arrived early."
+      ],
+      [
+        "So",
+        "Gives a result.",
+        "It rained, so we moved indoors."
+      ]
+    ]
+  },
+  "e4c5eacc47366aef8c6c": {
+    "kind": "notes",
+    "title": "Linking independent clauses",
+    "paragraphs": [
+      "A transition such as however can connect the meaning of two complete sentences. In “The room was full. However, we found seats outside,” each sentence can stand alone. Use a period before however in this form."
+    ]
+  },
+  "27088d87c8274ed8e923": {
+    "kind": "notes",
+    "title": "Independent and dependent clauses",
+    "paragraphs": [
+      "“The doors closed” expresses a complete thought. “After the doors closed” has a subject and a verb, but it needs another clause. “After the doors closed, we went to the side gate” combines the two."
+    ]
+  },
+  "f3e66cef75e622e994c6": {
+    "kind": "notes",
+    "title": "Building a complex sentence",
+    "paragraphs": [
+      "A subordinating conjunction introduces a dependent clause. Common choices include because for reasons, although for contrast, and when or after for time. “We waited because it rained” explains why we waited. “Because it rained, we waited” puts the explanation first."
+    ]
+  },
+  "ba0b1825db4ff009cd5f": {
+    "kind": "table",
+    "headers": [
+      "Subject",
+      "Predicate"
+    ],
+    "rows": [
+      [
+        "Smoke",
+        "rises."
+      ]
+    ],
+    "title": "Finding the subject and predicate"
+  },
+  "1df1ededbc2ce90a2ae3": {
+    "kind": "table",
+    "headers": [
+      "Subject",
+      "Complete predicate"
+    ],
+    "rows": [
+      [
+        "Jean and Troy",
+        "speak English when they are working."
+      ]
+    ]
+  },
+  "7d63751cd2077c44e08f": {
+    "kind": "table",
+    "headers": [
+      "Subject",
+      "Predicate"
+    ],
+    "rows": [
+      [
+        "You",
+        "speak English."
+      ]
+    ]
+  },
+  "5de51e485c4d9413ba90": {
+    "kind": "table",
+    "headers": [
+      "Programs",
+      "Time Starts"
+    ],
+    "rows": [
+      [
+        "Batibot",
+        "6:30"
+      ],
+      [
+        "Codename Kids Next Door",
+        "7:30"
+      ],
+      [
+        "Dexter’s Lab",
+        "8:00"
+      ],
+      [
+        "Courage the Cowardly Dog",
+        "8:30"
+      ],
+      [
+        "PowerPuff Girls (Tagalized)",
+        "9:00"
+      ]
+    ],
+    "title": "Sample television schedule"
+  },
+  "6bb64390d420d56590fc": {
+    "kind": "table",
+    "headers": [
+      "Search Engine",
+      "Address"
+    ],
+    "rows": [
+      [
+        "Google",
+        "www.google.com"
+      ],
+      [
+        "Yahoo",
+        "www.yahoo.com"
+      ],
+      [
+        "Yandex",
+        "www.yandex.com"
+      ],
+      [
+        "Aol",
+        "www.aol.com"
+      ],
+      [
+        "Ask",
+        "www.ask.com"
+      ],
+      [
+        "Baidu",
+        "www.baidu.com"
+      ]
+    ]
+  },
+  "4abd650599bdff0848f9": {
+    "kind": "table",
+    "headers": [
+      "Affirmative with no auxiliary",
+      "Negative with auxiliary do"
+    ],
+    "rows": [
+      [
+        "Who wants an ice cream?",
+        "Who doesn’t want an ice cream?"
+      ],
+      [
+        "Which door opened?",
+        "Which door didn’t open?"
+      ]
+    ]
+  },
+  "e0421f0e4fec8fcbd23a": {
+    "kind": "table",
+    "headers": [
+      "Listening strategy",
+      "How to use it"
+    ],
+    "rows": [
+      [
+        "Pay attention",
+        "Listen for the speaker’s main point and put away distractions."
+      ],
+      [
+        "Show you are listening",
+        "Use a short acknowledgment or an appropriate gesture."
+      ],
+      [
+        "Check your understanding",
+        "Restate a key detail or ask a focused question."
+      ],
+      [
+        "Wait before judging",
+        "Let the speaker finish before deciding how to respond."
+      ],
+      [
+        "Respond clearly",
+        "Connect your answer to what the speaker just said."
+      ]
+    ]
+  },
+  "0a037ea61de81ae85a9b": {
+    "kind": "table",
+    "headers": [
+      "Source",
+      "Good for",
+      "What to check"
+    ],
+    "rows": [
+      [
+        "Book",
+        "Detailed discussion of a topic",
+        "Author, edition and publication date"
+      ],
+      [
+        "Encyclopedia",
+        "A first overview or definition",
+        "Who wrote or reviewed the entry"
+      ],
+      [
+        "Scholarly journal",
+        "Research and evidence about a specific question",
+        "Article type, methods and publication date"
+      ],
+      [
+        "Newspaper",
+        "Events and reporting from the time",
+        "Date, source of claims and corrections"
+      ],
+      [
+        "Official website",
+        "Rules, schedules or statements from an organization",
+        "Organization, date and purpose"
+      ],
+      [
+        "Interview",
+        "Firsthand experience or a specialist’s view",
+        "What the person knows directly"
+      ],
+      [
+        "Government record",
+        "Official statistics, documents or decisions",
+        "Meaning, coverage and date of the data"
+      ]
+    ]
+  },
+  "90705bdbce48cb563bd0": {
+    "kind": "table",
+    "headers": [
+      "Step",
+      "What to do"
+    ],
+    "rows": [
+      [
+        "1",
+        "Read the entire source and find its main point."
+      ],
+      [
+        "2",
+        "Note the ideas needed to explain that point."
+      ],
+      [
+        "3",
+        "Write a short opening that identifies the subject."
+      ],
+      [
+        "4",
+        "Present the key ideas in a clear order."
+      ],
+      [
+        "5",
+        "Put the ideas in your own words and credit the source."
+      ],
+      [
+        "6",
+        "Compare your draft with the original for accuracy."
+      ],
+      [
+        "7",
+        "Remove repetition and check punctuation."
+      ]
+    ]
+  },
+  "6b76e6b26a71bbd99583": {
+    "kind": "table",
+    "headers": [
+      "Format",
+      "How readers use it",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Linear",
+        "Follow sentences in order to understand a sequence or explanation.",
+        "The art club meets Tuesday. The chess club meets Thursday."
+      ],
+      [
+        "Nonlinear",
+        "Find a label, row or connection without reading every entry in order.",
+        "A table with Club and Meeting day columns."
+      ]
+    ]
+  },
+  "2814338b1c1dc2b9e262": {
+    "kind": "notes",
+    "title": "The Good Prince Bantugan · The conflict begins",
+    "paragraphs": [
+      "In the Maranao epic, the people praise Prince Bantugan for his courage and goodness. His older brother, the king of Bumbaran, becomes jealous and orders people to stop speaking to the prince. Bantugan leaves the kingdom and dies far from home."
+    ]
+  },
+  "ceae2f5790dc361f389d": {
+    "kind": "notes",
+    "title": "Bantugan is recognized",
+    "paragraphs": [
+      "The ruler and Princess Datimbang mourn the stranger. A parrot from Bumbaran recognizes Bantugan and carries the news home. The ruler and the princess bring the prince’s body back to his kingdom."
+    ]
+  },
+  "306ca326c0252c276f0d": {
+    "kind": "notes",
+    "title": "Bantugan returns",
+    "paragraphs": [
+      "Bantugan’s brother regrets how he treated the prince and helps bring him back to life. When enemies attack Bumbaran, Bantugan leads its defense. His decision to protect the kingdom provides evidence of courage and loyalty."
+    ]
+  },
+  "2fd57833494f0b684a35": {
+    "kind": "table",
+    "headers": [
+      "Clear visual choices",
+      "Common distractions"
+    ],
+    "rows": [
+      [
+        "Use readable labels and strong contrast.",
+        "Small or faint type."
+      ],
+      [
+        "Keep the key information easy to find.",
+        "A busy background behind important text."
+      ],
+      [
+        "Move or animate something when motion explains an idea.",
+        "Decorative movement that competes with the speaker."
+      ]
+    ]
+  },
+  "8c09f6c3427a7b10bf18": {
+    "kind": "table",
+    "headers": [
+      "Statement",
+      "What makes it different"
+    ],
+    "rows": [
+      [
+        "Factual claim",
+        "You can check it against a reliable record or observation."
+      ],
+      [
+        "Opinion",
+        "It expresses a preference or judgment. Evidence can support the reasons for it."
+      ],
+      [
+        "“The meeting began at three.”",
+        "Check the schedule or the meeting record."
+      ],
+      [
+        "“The meeting was too long.”",
+        "Ask what makes the length seem excessive to that person."
+      ]
+    ]
+  },
+  "49d2756db428d1e59cdd": {
+    "kind": "table",
+    "headers": [
+      "Helping verb",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Be",
+        "When are you leaving?"
+      ],
+      [
+        "Do",
+        "Where do they live?"
+      ],
+      [
+        "Have",
+        "What has she done?"
+      ],
+      [
+        "Modal",
+        "Where should I park?"
+      ]
+    ]
+  },
+  "9a71495cbfd764ba62cf": {
+    "kind": "table",
+    "headers": [
+      "Question",
+      "What it asks"
+    ],
+    "rows": [
+      [
+        "Who owns this bag?",
+        "Who is the subject of owns."
+      ],
+      [
+        "Who do you call first?",
+        "Who is the object of call. You is the subject."
+      ]
+    ]
+  },
+  "086910855004aabbe6b2": {
+    "kind": "table",
+    "headers": [
+      "Question for a detail",
+      "Question that invites analysis"
+    ],
+    "rows": [
+      [
+        "What time does the library close?",
+        "How would later hours change who can visit?"
+      ],
+      [
+        "Which route stops near the school?",
+        "What could make that route easier to use?"
+      ],
+      [
+        "How many readers signed in?",
+        "What additional information would show whether visits increased?"
+      ]
+    ]
+  },
+  "cf9b9ab29257855d9e88": {
+    "kind": "notes",
+    "title": "Features of academic writing",
+    "paragraphs": [
+      "Use precise, even-handed language and organize information for the reader. A statement such as “Eighteen students completed the survey” is more informative than “Lots of students helped.” Identify the source and limits of your evidence."
+    ]
+  },
+  "79426fde4c3583ab5697": {
+    "kind": "table",
+    "headers": [
+      "Strategy",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Ask for repetition",
+        "Could you repeat the question, please?"
+      ],
+      [
+        "Confirm a detail",
+        "Do you mean the meeting on Friday?"
+      ],
+      [
+        "Ask for clarification",
+        "Could you explain how the change will work?"
+      ],
+      [
+        "Show that you are listening",
+        "I see. What happened next?"
+      ],
+      [
+        "Acknowledge uncertainty",
+        "I’m not sure about that yet."
+      ]
+    ]
+  },
+  "d3cb078fe3b9a1214d3a": {
+    "kind": "table",
+    "headers": [
+      "SOAPSTone element",
+      "Question to ask"
+    ],
+    "rows": [
+      [
+        "Speaker",
+        "Who is speaking or supplying the information?"
+      ],
+      [
+        "Occasion",
+        "What event or situation prompted the message?"
+      ],
+      [
+        "Audience",
+        "Who is expected to receive it?"
+      ],
+      [
+        "Purpose",
+        "What does the creator want the audience to know, feel or do?"
+      ]
+    ]
+  },
+  "baf7019ebffcb94f0542": {
+    "kind": "table",
+    "headers": [
+      "SOAPSTone element",
+      "Question to ask"
+    ],
+    "rows": [
+      [
+        "Subject",
+        "What is the main issue or topic?"
+      ],
+      [
+        "Tone",
+        "What attitude do the words, images and delivery convey?"
+      ]
+    ]
+  },
+  "21f5c955ae085edd34d3": {
+    "kind": "notes",
+    "title": "What a bibliography tells readers",
+    "paragraphs": [
+      "A bibliography lists the sources a writer used. It gives enough information to find each source, such as the author, title, publisher or journal, and date."
+    ]
+  },
+  "d9098cf9727b93ad69f5": {
+    "kind": "table",
+    "headers": [
+      "Meaning",
+      "Modal or expression",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Deduction",
+        "must",
+        "The room is dark and empty. The meeting must be over."
+      ],
+      [
+        "Expectation",
+        "should",
+        "Traffic is light. We should arrive on time."
+      ],
+      [
+        "Possibility",
+        "may or might",
+        "It might rain this afternoon."
+      ],
+      [
+        "Obligation",
+        "must or have to",
+        "Visitors must sign in at the front desk."
+      ],
+      [
+        "Advice",
+        "should or ought to",
+        "You should check the route before leaving."
+      ],
+      [
+        "No obligation",
+        "need not or do not have to",
+        "You do not have to bring a printed copy."
+      ]
+    ]
+  },
+  "0646c60144ba9a5bedcf": {
+    "kind": "table",
+    "headers": [
+      "Use",
+      "Modal",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Permission",
+        "may or can",
+        "May I use this chair?"
+      ],
+      [
+        "Prohibition",
+        "must not",
+        "You must not block the exit."
+      ],
+      [
+        "Offer",
+        "will",
+        "I’ll carry the box for you."
+      ],
+      [
+        "Request",
+        "could or would",
+        "Could you open the window?"
+      ],
+      [
+        "Promise",
+        "will",
+        "I will return the book today."
+      ],
+      [
+        "Prediction",
+        "may or will",
+        "The next bus may be late."
+      ]
+    ]
+  },
+  "537184811d44f2cdc653": {
+    "kind": "table",
+    "headers": [
+      "Modal noun",
+      "Meaning",
+      "Example"
+    ],
+    "rows": [
+      [
+        "possibility",
+        "Something could happen.",
+        "There is a possibility of rain."
+      ],
+      [
+        "likelihood",
+        "How probable something is.",
+        "The clouds increase the likelihood of rain."
+      ],
+      [
+        "certainty",
+        "Something is considered sure.",
+        "No one can say with certainty when it will start."
+      ],
+      [
+        "obligation",
+        "A duty or requirement.",
+        "Drivers have an obligation to follow the signs."
+      ],
+      [
+        "ability",
+        "Being able to do something.",
+        "She has the ability to explain the steps clearly."
+      ],
+      [
+        "willingness",
+        "Readiness to do something.",
+        "The team showed a willingness to help."
+      ]
+    ]
+  },
+  "fad8cafe058cb6c3e30a": {
+    "kind": "table",
+    "headers": [
+      "Relationship",
+      "Signal words",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Similarity",
+        "similarly, likewise",
+        "The old map uses blue for rivers. Similarly, the new map marks rivers in blue."
+      ],
+      [
+        "Contrast",
+        "however, but, although",
+        "The old map lists roads. However, the new map also shows footpaths."
+      ]
+    ]
+  },
+  "ce2929d637ea44fd4c34": {
+    "kind": "table",
+    "headers": [
+      "Relationship",
+      "Signal words",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Cause",
+        "because, since, due to",
+        "The game started late because the bus was delayed."
+      ],
+      [
+        "Effect",
+        "therefore, consequently, as a result",
+        "The bus was delayed. As a result, the game started late."
+      ]
+    ]
+  },
+  "c2ae6fcc0435629c624c": {
+    "kind": "table",
+    "headers": [
+      "Relationship",
+      "Signal words",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Example or illustration",
+        "for example, for instance, such as",
+        "Bring a useful tool, such as a ruler."
+      ]
+    ]
+  },
+  "ccfac0dbe52a4b0456b9": {
+    "kind": "table",
+    "headers": [
+      "Response",
+      "Example verbs",
+      "Example sentence"
+    ],
+    "rows": [
+      [
+        "Approval or gratitude",
+        "appreciate, welcome",
+        "We appreciate the extra reading time."
+      ],
+      [
+        "Concern or disapproval",
+        "worry, oppose",
+        "We worry that the new route is longer."
+      ],
+      [
+        "Belief or preference",
+        "believe, prefer",
+        "I prefer the quieter room because it is easier to hear there."
+      ]
+    ]
+  },
+  "6ab92399e938bb1f4c42": {
+    "kind": "table",
+    "headers": [
+      "Modal",
+      "Effect on the suggestion",
+      "Example"
+    ],
+    "rows": [
+      [
+        "could",
+        "Presents one option.",
+        "We could move the meeting outside."
+      ],
+      [
+        "should",
+        "Gives advice or a recommendation.",
+        "We should tell visitors about the change."
+      ]
+    ]
+  },
+  "a34f9d0bf19ef55a5524": {
+    "kind": "table",
+    "headers": [
+      "Expression",
+      "Force",
+      "Example"
+    ],
+    "rows": [
+      [
+        "ought to",
+        "Recommends an action.",
+        "We ought to tell visitors about the change."
+      ],
+      [
+        "had better",
+        "Gives strong advice, often with a consequence.",
+        "We had better close the windows before it rains."
+      ],
+      [
+        "must",
+        "Expresses a requirement.",
+        "Visitors must keep the stairs clear."
+      ]
+    ]
+  },
+  "700364a48f8a048870bf": {
+    "kind": "table",
+    "headers": [
+      "Response",
+      "Example adjectives",
+      "Example sentence"
+    ],
+    "rows": [
+      [
+        "Positive",
+        "glad, hopeful, grateful",
+        "I am grateful for the team’s help."
+      ],
+      [
+        "Negative",
+        "anxious, disappointed, discouraged",
+        "We are disappointed that the fair was postponed."
+      ]
+    ]
+  },
+  "d8d9617081c36ec21c9f": {
+    "kind": "table",
+    "headers": [
+      "Grade 8 section",
+      "Male students",
+      "Female students",
+      "Total"
+    ],
+    "rows": [
+      [
+        "Gumamela",
+        "20",
+        "30",
+        "50"
+      ],
+      [
+        "Rose",
+        "25",
+        "20",
+        "45"
+      ],
+      [
+        "Sampaguita",
+        "20",
+        "28",
+        "48"
+      ],
+      [
+        "Total",
+        "65",
+        "78",
+        "143"
+      ]
+    ],
+    "title": "Enrollment data used in the source module"
+  },
+  "f536df9f0ddd96a50580": {
+    "kind": "notes",
+    "title": "Combining agreement and contrast",
+    "paragraphs": [
+      "“Both students favor a longer reading period” identifies where two views agree. “Pia prefers the morning, while Ana prefers the afternoon” identifies where they differ. Use each signal to describe the actual relationship between the opinions."
+    ]
+  },
+  "cf6f8558356dbc7b43d8": {
+    "kind": "table",
+    "headers": [
+      "Literal purpose",
+      "Signal",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Gratitude",
+        "thank, appreciate",
+        "Thank you for packing the displays."
+      ],
+      [
+        "Praise",
+        "excellent, well done",
+        "You explained those steps clearly. Well done!"
+      ],
+      [
+        "Agreement",
+        "I agree",
+        "I agree that the sign is easier to read now."
+      ]
+    ]
+  },
+  "e32d78017d31968451a0": {
+    "kind": "table",
+    "headers": [
+      "Literal purpose",
+      "Signal",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Negation",
+        "not, never, no one",
+        "No one has returned the key yet."
+      ],
+      [
+        "Disappointment",
+        "disappointed, dismayed",
+        "I am disappointed that the event was canceled."
+      ],
+      [
+        "Limitation",
+        "only",
+        "Only one seat remains."
+      ]
+    ]
+  },
+  "e2abf4121e3929b3529f": {
+    "kind": "table",
+    "headers": [
+      "Hyperbole",
+      "Intended meaning"
+    ],
+    "rows": [
+      [
+        "I’ve read that letter a million times.",
+        "The speaker has read it many times."
+      ],
+      [
+        "I’m drowning in tears.",
+        "The speaker is extremely sad."
+      ]
+    ]
+  },
+  "85c0af7260f2ca447bb6": {
+    "kind": "table",
+    "headers": [
+      "Simile",
+      "What the comparison implies"
+    ],
+    "rows": [
+      [
+        "Norman is like a walking dictionary.",
+        "He knows a great many words."
+      ],
+      [
+        "Her idea shone like a light in a dark room.",
+        "Her idea made a confusing matter clearer."
+      ]
+    ]
+  },
+  "55d94603e9f1a0590aa7": {
+    "kind": "table",
+    "headers": [
+      "Metaphor",
+      "What the comparison implies"
+    ],
+    "rows": [
+      [
+        "Norman is a walking dictionary.",
+        "He knows a great many words."
+      ],
+      [
+        "Her idea was a light in a dark room.",
+        "Her idea made a confusing matter clearer."
+      ]
+    ]
+  },
+  "935873ecac51e003f4ec": {
+    "kind": "table",
+    "headers": [
+      "Figure of speech",
+      "Example",
+      "Intended meaning"
+    ],
+    "rows": [
+      [
+        "Irony",
+        "“Perfect timing,” said a student as the last bus pulled away.",
+        "The student is frustrated that the bus left before they could catch it."
+      ],
+      [
+        "Euphemism",
+        "“He passed away.”",
+        "This is a gentler way to say that he died."
+      ]
+    ]
+  },
+  "39747faec5099cd3b54d": {
+    "kind": "notes",
+    "title": "Sarcasm and context",
+    "paragraphs": [
+      "“I love waiting forever” might sound positive in isolation. After a long delay, it can express annoyance. Use the situation and tone to explain the difference between the words on the surface and the attitude they convey."
+    ]
+  },
+  "31b6291fc8084858a0db": {
+    "kind": "table",
+    "headers": [
+      "Idiom",
+      "Meaning in context"
+    ],
+    "rows": [
+      [
+        "“Break a leg!” before a performance",
+        "Good luck."
+      ],
+      [
+        "“We’re in the same boat” during a difficult task",
+        "We are facing the same situation."
+      ],
+      [
+        "“Let’s call it a day” after rehearsal",
+        "Let’s stop working for today."
+      ]
+    ]
+  },
+  "60cddf638dcfbbad0327": {
+    "kind": "notes",
+    "title": "Follow the message across sentences",
+    "paragraphs": [
+      "Read “The team expected an easy rehearsal. Instead, it had to repeat the last scene four times.” Instead signals a contrast with the expectation. The writer can suggest that the rehearsal was difficult without saying “It was difficult.”"
+    ]
+  },
+  "1cab47debddd8a06762d": {
+    "kind": "notes",
+    "title": "Recognizing a social issue",
+    "paragraphs": [
+      "A social issue affects people’s lives or their participation in a community. An unsafe crossing may affect many learners. Travel counts and reports can help establish the extent of the problem. A solution might need people and institutions to act together."
+    ]
+  },
+  "421f6df73988c23ba0bf": {
+    "kind": "table",
+    "headers": [
+      "Coordinating conjunction",
+      "Connection",
+      "Example"
+    ],
+    "rows": [
+      [
+        "and",
+        "addition",
+        "The map names the streets, and the key explains the symbols."
+      ],
+      [
+        "but",
+        "contrast",
+        "The road is short, but it has no footpath."
+      ],
+      [
+        "so",
+        "result",
+        "The hall was full, so the group opened a second room."
+      ],
+      [
+        "or",
+        "alternative",
+        "You may leave a note, or you can send an email."
+      ]
+    ]
+  },
+  "4aa621499cf0e0af13a9": {
+    "kind": "table",
+    "headers": [
+      "Link",
+      "Relationship",
+      "Example"
+    ],
+    "rows": [
+      [
+        "when",
+        "time",
+        "Call when the meeting ends."
+      ],
+      [
+        "if",
+        "condition",
+        "If the rain stops, we will go outside."
+      ],
+      [
+        "because",
+        "cause",
+        "We stayed inside because the yard was wet."
+      ],
+      [
+        "although",
+        "contrast",
+        "Although the route is long, it is easy to follow."
+      ]
+    ]
+  },
+  "1b5515751f7f4cef189d": {
+    "kind": "table",
+    "headers": [
+      "Purpose",
+      "Signal",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Introduce an example",
+        "for instance",
+        "The library has many guides. For instance, it has a book on local trees."
+      ],
+      [
+        "Summarize",
+        "in short",
+        "In short, the group needs two extra tables."
+      ],
+      [
+        "Pair matched ideas",
+        "both … and",
+        "Both the poster and the notice give the time."
+      ]
+    ]
+  },
+  "a36e10d62f61ae337b0f": {
+    "kind": "notes",
+    "title": "How purpose shapes connections",
+    "paragraphs": [
+      "A demonstration often uses first, next and finally to guide actions. A persuasive speech can use because to connect a claim with its reason. In either kind of text, make sure the linking words show how the ideas really relate."
+    ]
+  },
+  "3d7bd0f61c6da830fded": {
+    "kind": "notes",
+    "title": "Linking events in a narrative",
+    "paragraphs": [
+      "“When the rain began, Liza moved the signs inside. Afterward, she checked the doorway.” The time words put events in order. She refers back to Liza, which helps readers follow who carried out the second action."
+    ]
+  },
+  "b253d4a5822321c25e6c": {
+    "kind": "outline",
+    "title": "Sentence outline",
+    "thesis": "Opening the school library later on Fridays could help students find a quiet place to study.",
+    "sections": [
+      {
+        "topic": "Students who finish clubs late need enough time to use the library.",
+        "subtopic": "The current closing time overlaps with some club schedules.",
+        "details": [
+          "Compare the library’s posted closing time with the club timetable.",
+          "Ask students which library services they would use after practice."
+        ]
+      },
+      {
+        "topic": "A short trial could show whether a later closing time is practical.",
+        "subtopic": "The school can test demand before changing the regular schedule.",
+        "details": [
+          "Record the number of late visits each Friday during the trial.",
+          "Ask library staff what supervision the trial would require."
+        ]
+      }
+    ]
+  },
+  "73875f1fd06c5d108057": {
+    "kind": "outline",
+    "title": "Topic outline",
+    "topic": "Later Friday library hours",
+    "sections": [
+      {
+        "topic": "Student access",
+        "subtopic": "Club schedules and closing time",
+        "details": [
+          "Posted schedules",
+          "Student feedback"
+        ]
+      },
+      {
+        "topic": "Short trial",
+        "subtopic": "Demand and staffing",
+        "details": [
+          "Friday visit counts",
+          "Staff availability"
+        ]
+      }
+    ]
+  },
+  "2f34a044bd58d00be5c0": {
+    "kind": "table",
+    "headers": [
+      "Part of an outline",
+      "Purpose"
+    ],
+    "rows": [
+      [
+        "Thesis statement",
+        "States the main claim or controlling idea."
+      ],
+      [
+        "Major topic",
+        "Groups a main point that supports the thesis."
+      ],
+      [
+        "Subtopic",
+        "Develops one part of a major topic."
+      ],
+      [
+        "Supporting detail",
+        "Adds evidence, an example or an explanation under the appropriate subtopic."
+      ]
+    ]
+  },
+  "9e03646fcf7c473307d1": {
+    "kind": "notes",
+    "title": "Order of the conditional clauses",
+    "paragraphs": [
+      "A conditional contains a condition and a result. “If you heat ice, it melts” puts the condition first. “Ice melts if you heat it” gives the result first. The relationship stays the same."
+    ]
+  },
+  "4aba4eaa0f0f7f028adc": {
+    "kind": "table",
+    "headers": [
+      "Part of a zero conditional",
+      "Common verb form",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Condition",
+        "if plus simple present",
+        "If the timer reaches zero,"
+      ],
+      [
+        "Result",
+        "simple present",
+        "the buzzer sounds."
+      ]
+    ]
+  },
+  "370c03faa29b02ee3507": {
+    "kind": "table",
+    "headers": [
+      "Part of a first conditional",
+      "Common verb form",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Condition",
+        "if plus simple present",
+        "If it rains tomorrow,"
+      ],
+      [
+        "Result",
+        "will plus base verb",
+        "the group will rehearse indoors."
+      ]
+    ]
+  },
+  "cf0735194cb5828ba52c": {
+    "kind": "table",
+    "headers": [
+      "Imagined condition",
+      "Imagined result"
+    ],
+    "rows": [
+      [
+        "If the club had another room,",
+        "it could open a reading corner."
+      ],
+      [
+        "If the route were shorter,",
+        "we would walk to school."
+      ],
+      [
+        "If I had a spare ticket,",
+        "I might invite my cousin."
+      ]
+    ]
+  },
+  "339e5df84868b38b4772": {
+    "kind": "table",
+    "headers": [
+      "Imagined past condition",
+      "Imagined past result"
+    ],
+    "rows": [
+      [
+        "If I had phoned you last night,",
+        "I would have reminded you about the meeting."
+      ],
+      [
+        "If it had rained heavily,",
+        "I might not have visited."
+      ],
+      [
+        "If the group had left earlier,",
+        "it could have caught the bus."
+      ]
+    ]
+  },
+  "2ab424ed599f6601b0d3": {
+    "kind": "table",
+    "headers": [
+      "Part of a third conditional",
+      "Common verb form",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Condition",
+        "if plus had and a past participle",
+        "If the group had sent the file before noon,"
+      ],
+      [
+        "Result",
+        "would, could or might have plus a past participle",
+        "it could have arrived on time."
+      ]
+    ]
+  },
+  "2999d78c083faa71ab6c": {
+    "kind": "table",
+    "headers": [
+      "Feature",
+      "Prose",
+      "Poetry"
+    ],
+    "rows": [
+      [
+        "Common organization",
+        "Sentences and paragraphs",
+        "Lines, sometimes arranged in stanzas"
+      ],
+      [
+        "Typical examples",
+        "Essays, short stories and novels",
+        "Lyrics, odes and sonnets"
+      ],
+      [
+        "How readers make meaning",
+        "Follow the ideas, sentences and changes in paragraph.",
+        "Notice wording, line breaks and patterns of sound."
+      ]
+    ]
+  },
+  "43d56169d7360f28aa0f": {
+    "kind": "notes",
+    "title": "Reading a poem’s form",
+    "paragraphs": [
+      "A stanza is a group of lines. A couplet contains two lines. Imagery helps readers imagine a sight, sound or other sensation. Sound patterns such as rhyme can draw attention to words that carry the poem’s meaning."
+    ]
+  },
+  "52ee55e3f6d5eea54142": {
+    "kind": "table",
+    "headers": [
+      "Device",
+      "What to look for",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Metaphor",
+        "A direct comparison that suggests a new meaning.",
+        "“Her idea was a light in a dark room.”"
+      ],
+      [
+        "Analogy",
+        "A comparison that explains how two things work or relate.",
+        "A plant’s roots take in water as a sponge draws it in."
+      ],
+      [
+        "Parallelism",
+        "Similar grammatical patterns in related words or clauses.",
+        "“We came to listen, to learn, and to help.”"
+      ],
+      [
+        "Repetition",
+        "A word or phrase that returns to emphasize an idea.",
+        "“We need safer paths. We need clearer signs.”"
+      ]
+    ]
+  },
+  "14a529b2f2f32b33d81d": {
+    "kind": "table",
+    "headers": [
+      "Kind of tone",
+      "Possible descriptions",
+      "Evidence to look for"
+    ],
+    "rows": [
+      [
+        "Positive",
+        "admiring, affectionate, hopeful",
+        "Praise or confidence about what can happen"
+      ],
+      [
+        "Neutral",
+        "matter-of-fact, impartial",
+        "Precise wording that avoids obvious praise or blame"
+      ],
+      [
+        "Negative",
+        "annoyed, bitter, critical",
+        "Frustration, disapproval or sharp criticism"
+      ]
+    ]
+  },
+  "cccf7287ed09a3147bdc": {
+    "kind": "table",
+    "headers": [
+      "Possible mood",
+      "Details that could help create it"
+    ],
+    "rows": [
+      [
+        "Peaceful",
+        "Gentle sounds and an unhurried description."
+      ],
+      [
+        "Hopeful",
+        "An obstacle lifts or a character finds a way forward."
+      ],
+      [
+        "Tense",
+        "Short phrases, an unexplained noise or an approaching deadline."
+      ],
+      [
+        "Gloomy",
+        "Dim surroundings and repeated images of loss."
+      ]
+    ]
+  },
+  "e67b67c5f5ebd086bc01": {
+    "kind": "notes",
+    "title": "Finding the topic and main idea",
+    "paragraphs": [
+      "The topic names what a text or video is about. The main idea says what the creator wants you to understand about that topic. Important details help you test that idea. When a detail is checkable, compare it with a current source before treating it as evidence."
+    ]
+  },
+  "a0b00ff47dc60cb7031c": {
+    "kind": "table",
+    "headers": [
+      "Response",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Agreement",
+        "I agree that the room needs more seats because several readers had to stand."
+      ],
+      [
+        "Disagreement",
+        "I see your point, but the current notice gives a different time."
+      ],
+      [
+        "Uncertainty",
+        "I’m not sure the clip gives enough information. Can we check the date?"
+      ]
+    ]
+  },
+  "e5f944abdc9c904e1245": {
+    "kind": "table",
+    "headers": [
+      "Plain description",
+      "Description with evaluation"
+    ],
+    "rows": [
+      [
+        "The group rehearsed the routine.",
+        "The group’s careful timing made the routine easy to follow."
+      ],
+      [
+        "My friend wrote a song.",
+        "My friend wrote a memorable song with a chorus that was easy to sing along to."
+      ]
+    ]
+  },
+  "efff8a65c6b6643bbe66": {
+    "kind": "table",
+    "headers": [
+      "Overgeneralization",
+      "Claim limited to the evidence"
+    ],
+    "rows": [
+      [
+        "All students prefer the morning session.",
+        "Most respondents in this survey preferred the morning session."
+      ],
+      [
+        "Practice always starts late.",
+        "All three sessions observed this week started late."
+      ],
+      [
+        "Every library user wants later hours.",
+        "Several Friday visitors said they wanted later hours."
+      ]
+    ]
+  },
+  "c2695fdc98c8089ace4b": {
+    "kind": "table",
+    "headers": [
+      "Line or moment from the balcony scene",
+      "Device",
+      "Effect"
+    ],
+    "rows": [
+      [
+        "“It is the east, and Juliet is the sun.”",
+        "Metaphor",
+        "Romeo compares Juliet to the sun to show how she dominates his attention."
+      ],
+      [
+        "Juliet compares their love to lightning.",
+        "Simile",
+        "The comparison emphasizes how suddenly their feelings have developed."
+      ],
+      [
+        "Juliet describes their love as a bud that could grow into a flower.",
+        "Metaphor",
+        "The image suggests that the relationship needs time to mature."
+      ]
+    ],
+    "title": "How language develops an idea in Romeo and Juliet"
+  },
+  "4257b892bed784648860": {
+    "kind": "table",
+    "headers": [
+      "Textual aid",
+      "What it helps you do",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Title and headings",
+        "Identify the topic and find a section.",
+        "A heading labeled “Emergency exits” takes readers to the relevant instructions."
+      ],
+      [
+        "Illustration",
+        "See an object, event or process described in the text.",
+        "A labeled drawing shows where a thermometer’s sensor goes."
+      ],
+      [
+        "Map",
+        "Locate places and compare routes.",
+        "A campus map shows how to reach the library from the gate."
+      ]
+    ]
+  },
+  "42a80b8cc4c02f276b8d": {
+    "kind": "table",
+    "headers": [
+      "Textual aid",
+      "What it helps you do",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Table",
+        "Compare exact values or categories.",
+        "A departure table lists each route and its time."
+      ],
+      [
+        "Graph",
+        "See a pattern or compare amounts at a glance.",
+        "A line graph shows changes in library visits across several weeks."
+      ]
+    ]
+  },
+  "3bd28aa61d6a71c8f876": {
+    "kind": "table",
+    "headers": [
+      "Film genre",
+      "Typical purpose or feature"
+    ],
+    "rows": [
+      [
+        "Comedy",
+        "Uses situations, characters or timing to amuse."
+      ],
+      [
+        "Horror",
+        "Builds fear, dread or suspense."
+      ],
+      [
+        "Action",
+        "Emphasizes high-energy conflict, movement or danger."
+      ],
+      [
+        "Drama",
+        "Develops character decisions and relationships."
+      ],
+      [
+        "Documentary",
+        "Investigates or explains real events or experiences."
+      ],
+      [
+        "Science fiction",
+        "Imagines situations shaped by science or technology."
+      ],
+      [
+        "Fantasy",
+        "Uses imagined worlds, magic or supernatural elements."
+      ]
+    ]
+  },
+  "b89286b781060b9a5b78": {
+    "kind": "table",
+    "headers": [
+      "Web address ending",
+      "What it can suggest",
+      "What to verify"
+    ],
+    "rows": [
+      [
+        ".gov.ph",
+        "A Philippine government site.",
+        "Which office published the page, when it was updated and what it covers."
+      ],
+      [
+        ".edu.ph",
+        "An educational institution in the Philippines.",
+        "Whether the institution or an individual posted the information."
+      ],
+      [
+        ".org",
+        "Often used by organizations, including nonprofits.",
+        "Who runs the site, its purpose and sources."
+      ],
+      [
+        ".com",
+        "A widely used address ending.",
+        "The publisher, evidence and any commercial interest."
+      ]
+    ],
+    "title": "A web address gives a clue about the source"
+  },
+  "fa90c434236fd32b284e": {
+    "kind": "notes",
+    "title": "Checking a public data update",
+    "paragraphs": [
+      "Find the agency that published the update. Read its date, labels and units. Compare the claim with the original figures so you can tell whether it describes the same place, time and measure."
+    ]
+  },
+  "60a9cefd65d85255fff1": {
+    "kind": "table",
+    "headers": [
+      "Source type",
+      "Useful for",
+      "What to verify"
+    ],
+    "rows": [
+      [
+        "Book",
+        "A detailed explanation or history.",
+        "Publication date, author and references."
+      ],
+      [
+        "Encyclopedia",
+        "A broad introduction to a subject.",
+        "Author or editor, update date and cited sources."
+      ],
+      [
+        "Magazine",
+        "A report or explanation for general readers.",
+        "Evidence, date and purpose."
+      ],
+      [
+        "Trade publication",
+        "Current information in a field or industry.",
+        "Specialist credentials and possible conflicts of interest."
+      ],
+      [
+        "Scholarly journal",
+        "Research evidence and methods.",
+        "Publication process, sample and strength of evidence."
+      ]
+    ]
+  },
+  "e29d2a8f6f91796face2": {
+    "kind": "table",
+    "headers": [
+      "Source type",
+      "Useful for",
+      "What to verify"
+    ],
+    "rows": [
+      [
+        "Video",
+        "Seeing a process or hearing an account.",
+        "Original creator, date and context."
+      ],
+      [
+        "Website",
+        "Finding current documents or reference information.",
+        "Who maintains the site and where its claims come from."
+      ],
+      [
+        "Social media",
+        "Finding firsthand posts or recent announcements.",
+        "Whether the account, date and original material can be verified."
+      ]
+    ]
+  },
+  "f534d501f34c3e8856c8": {
+    "kind": "table",
+    "headers": [
+      "Research term",
+      "Meaning"
+    ],
+    "rows": [
+      [
+        "Design",
+        "The plan for answering a research question."
+      ],
+      [
+        "Data",
+        "Information collected for the study."
+      ],
+      [
+        "Significance",
+        "Why the study matters or whom its findings may help."
+      ],
+      [
+        "Sample",
+        "The people, objects or events selected to study."
+      ],
+      [
+        "Method",
+        "The procedure used for collecting or examining data."
+      ],
+      [
+        "Statistics",
+        "Methods for organizing and interpreting numerical data."
+      ]
+    ]
+  },
+  "c2be4c6d5aef80cf586c": {
+    "kind": "table",
+    "headers": [
+      "Modal use",
+      "Common form",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Ability",
+        "can or could",
+        "Lina can explain the process."
+      ],
+      [
+        "Possibility",
+        "may, might or could",
+        "The new route might be faster."
+      ],
+      [
+        "Strong deduction",
+        "must",
+        "The classroom is empty and the door is locked. The meeting must be over."
+      ],
+      [
+        "Advice",
+        "should",
+        "The group should compare both routes."
+      ],
+      [
+        "Obligation",
+        "must or have to",
+        "Visitors must sign in."
+      ]
+    ]
+  },
+  "ba7450f19ca840e423e5": {
+    "kind": "table",
+    "headers": [
+      "Degree of confidence",
+      "Modal adverb",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Possible",
+        "possibly, perhaps, maybe",
+        "Perhaps the trial will work."
+      ],
+      [
+        "Likely",
+        "probably",
+        "The trial will probably take a week."
+      ],
+      [
+        "Very confident",
+        "certainly, definitely",
+        "We will definitely publish the results on Friday."
+      ]
+    ]
+  },
+  "24c04f7daa980493a974": {
+    "kind": "notes",
+    "title": "Hypothesis, population and sample",
+    "paragraphs": [
+      "A hypothesis is a statement the research can test. In a study of wait times, a hypothesis might predict shorter waits when both counters open. The population is the whole group the study concerns. The sample is the part actually observed. Record which visits your sample covers."
+    ]
+  },
+  "a3fb04448a1a0e1af4ee": {
+    "kind": "notes",
+    "title": "From a research question to a report",
+    "paragraphs": [
+      "Ask a focused question, choose a method, collect the relevant data, and explain what you found. For a wait-time study, record arrival and service times. State how many visits you observed and when. Discuss what the results can support and which questions still need evidence."
+    ]
+  }
+}

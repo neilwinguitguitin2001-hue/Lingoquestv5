@@ -1,0 +1,173 @@
+{
+ "g8-q1-m2": {
+  "fileId": "1klN3fLuIAtlkp29tlUQlBNJhf_AA_Yvx",
+  "sha256": "050b788edf883e83238a5b32718d018708270813af76c581fbfd1a8326781566",
+  "questions": [
+   {
+    "number": 1,
+    "page": 24,
+    "keyPage": 28,
+    "keyQuote": "D 1.",
+    "prompt": "The word \"bibliography\" originates from the Greek words ‘biblion’, meaning a book and ‘graphia’, meaning to _______.",
+    "choices": [
+     "copy",
+     "listen",
+     "read",
+     "write"
+    ],
+    "answer": "write",
+    "evidence": "The word \"bibliography\" originates from the Greek words ‘biblion’, meaning a book and ‘graphia’, meaning to _______. A. copy B. listen C. read D. write"
+   },
+   {
+    "number": 2,
+    "page": 24,
+    "keyPage": 28,
+    "keyQuote": "C 2.",
+    "prompt": "Which of the following print materials that refers to a publication with stories, essays, pictures, and is usually published every week or month?",
+    "choices": [
+     "books",
+     "journals",
+     "magazines",
+     "newspapers"
+    ],
+    "answer": "magazines",
+    "evidence": "Which of the following print materials that refers to a publication with stories, essays, pictures, and is usually published every week or month? A. books B. journals C. magazines D. newspapers"
+   },
+   {
+    "number": 3,
+    "page": 25,
+    "keyPage": 28,
+    "keyQuote": "B 3.",
+    "prompt": "Which of the following refers to any materials or information taken from the internet?",
+    "choices": [
+     "broadcast media",
+     "online source",
+     "print source",
+     "social media"
+    ],
+    "answer": "online source",
+    "evidence": "Which of the following refers to any materials or information taken from the internet? A. broadcast media B. online source C. print source D. social media"
+   },
+   {
+    "number": 4,
+    "page": 25,
+    "keyPage": 28,
+    "keyQuote": "4.C",
+    "prompt": "What punctuation is used to separate the information in a bibliography entry?",
+    "choices": [
+     "comma",
+     "exclamation point",
+     "period",
+     "quotation mark"
+    ],
+    "answer": "period",
+    "evidence": "What punctuation is used to separate the information in a bibliography entry? A. comma B. exclamation point C. period D. quotation mark"
+   },
+   {
+    "number": 5,
+    "page": 25,
+    "keyPage": 28,
+    "keyQuote": "B 5.",
+    "prompt": "What Latin phrase must be used when an article cited has 10 authors?",
+    "choices": [
+     "etc.",
+     "et.al.",
+     "e.g.",
+     "i.e."
+    ],
+    "answer": "et.al.",
+    "evidence": "What Latin phrase must be used when an article cited has 10 authors? A. etc. B. et.al. C. e.g. D. i.e."
+   },
+   {
+    "number": 6,
+    "page": 25,
+    "keyPage": 28,
+    "keyQuote": "B 6.",
+    "prompt": "Which of the following statements is TRUE about bibliography? It is a ________.",
+    "choices": [
+     "sample of books to read later",
+     "list of sources used in a research",
+     "place to go and check out books",
+     "list of books students need to buy"
+    ],
+    "answer": "list of sources used in a research",
+    "evidence": "Which of the following statements is TRUE about bibliography? It is a ________. A. sample of books to read later B. list of sources used in a research C. place to go and check out books D. list of books students need to buy"
+   },
+   {
+    "number": 7,
+    "page": 25,
+    "keyPage": 28,
+    "keyQuote": "C 7.",
+    "prompt": "Which should NOT be a purpose for creating an annotated bibliography? It should not be created to _________.",
+    "choices": [
+     "avoid plagiarism",
+     "help other researchers",
+     "burden writers in doing their research",
+     "show respect to the author of the source used"
+    ],
+    "answer": "burden writers in doing their research",
+    "evidence": "Which should NOT be a purpose for creating an annotated bibliography? It should not be created to _________. A. avoid plagiarism B. help other researchers C. burden writers in doing their research D. show respect to the author of the source used"
+   },
+   {
+    "number": 8,
+    "page": 25,
+    "keyPage": 28,
+    "keyQuote": "A 8.",
+    "prompt": "Why is it important to cite the sources of information that you used in your research? It is important because it ___________.",
+    "choices": [
+     "gives credit to the author",
+     "is required by the teacher",
+     "is generally a part of an essay",
+     "shows you made an effort in doing your assignment"
+    ],
+    "answer": "gives credit to the author",
+    "evidence": "Why is it important to cite the sources of information that you used in your research? It is important because it ___________. A. gives credit to the author B. is required by the teacher C. is generally a part of an essay D. shows you made an effort in doing your assignment"
+   },
+   {
+    "number": 9,
+    "page": 25,
+    "keyPage": 28,
+    "keyQuote": "B 9.",
+    "prompt": "One of the reasons why a learner needs to cite sources of information used in his/her research is to show his/her credibility as a writer. This means that the learner_______.",
+    "choices": [
+     "made his/her own research",
+     "used reliable information in his/her research",
+     "copied his/her work from his/her classmates",
+     "read a lot of books to include in his/her research 10-11. Identify what bibliographic information is being underlined in the bibliographic entries of each item."
+    ],
+    "answer": "used reliable information in his/her research",
+    "evidence": "One of the reasons why a learner needs to cite sources of information used in his/her research is to show his/her credibility as a writer. This means that the learner_______. A. made his/her own research B. used reliable information in his/her research C. copied his/her work from his/her classmates D. read a lot of books to include in his/her research 10-11. Identify what bibliographic information is being underlined in the bibliographic entries of each item."
+   },
+   {
+    "number": 10,
+    "page": 25,
+    "keyPage": 28,
+    "keyQuote": "A 10.",
+    "prompt": "Janiola, Bernard. “Improving Critical Thinking Skills Through Multi-Media.” Research Journal of Filipino Educators 10, no. 2 (2017): 21-28.",
+    "choices": [
+     "Article title",
+     "Name of author",
+     "Journal Title",
+     "Year of Publication"
+    ],
+    "answer": "Article title",
+    "evidence": "Janiola, Bernard. “Improving Critical Thinking Skills Through Multi-Media.” Research Journal of Filipino Educators 10, no. 2 (2017): 21-28. A. Article title B. Name of author C. Journal Title D. Year of Publication"
+   },
+   {
+    "number": 14,
+    "page": 26,
+    "keyPage": 28,
+    "keyQuote": "D 14.",
+    "prompt": "Which of the following bibliography entries contains a complete information of the source?",
+    "choices": [
+     "Amparo, Elmer. The Government of Early Philippine Society. Lipad Publishing Group.",
+     "Pamano, Alma, and Burdeos, Kris. “The Beautiful Islands of Dinagat.” One Mindanao.",
+     "Yagong, Michelle and Pineda Alfonso. “Festivals in the Philippines.”",
+     "Zapico, Leo. “First Filipino Bags Gold in Olympics.” National Press, August 17, 2018."
+    ],
+    "answer": "Zapico, Leo. “First Filipino Bags Gold in Olympics.” National Press, August 17, 2018.",
+    "evidence": "Which of the following bibliography entries contains a complete information of the source? A. Amparo, Elmer. The Government of Early Philippine Society. Lipad Publishing Group. B. Pamano, Alma, and Burdeos, Kris. “The Beautiful Islands of Dinagat.” One Mindanao. C. Yagong, Michelle and Pineda Alfonso. “Festivals in the Philippines.” D. Zapico, Leo. “First Filipino Bags Gold in Olympics.” National Press, August 17, 2018."
+   }
+  ]
+ }
+}

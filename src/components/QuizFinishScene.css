@@ -1,0 +1,115 @@
+.lq-quiz-finish-scene {
+  overflow: hidden;
+  border: 2px solid #231f20;
+  border-radius: .875rem;
+  background: #07536d;
+  box-shadow: 3px 4px 0 #231f20;
+}
+
+.lq-quiz-finish-confetti-piece {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lq-quiz-finish-far-waves {
+    --wave-tile-width: 180px;
+    animation: lq-quiz-current 26s linear infinite;
+  }
+
+  .lq-quiz-finish-near-waves {
+    --wave-tile-width: 240px;
+    animation: lq-quiz-current 18s linear infinite;
+  }
+
+  .lq-quiz-finish-wake {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: lq-quiz-wake 3.2s ease-in-out infinite;
+  }
+
+  .lq-quiz-finish-arrival {
+    animation: lq-quiz-landing 1.55s cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  .lq-quiz-finish-span {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lq-quiz-bridge-arrival .8s .2s cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  .lq-quiz-finish-pennants {
+    transform-box: fill-box;
+    transform-origin: top;
+    animation: lq-quiz-flag-raise .55s .85s ease-out both;
+  }
+
+  .lq-quiz-finish-sparkles {
+    animation: lq-quiz-sparkle-arrival .6s 1.1s ease-out both;
+  }
+
+  .lq-quiz-finish-confetti-piece {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lq-quiz-confetti 1.05s var(--confetti-delay) both;
+  }
+
+  .lq-quiz-finish-scene[data-quiz-outcome='practice'] .lq-quiz-finish-arrival {
+    animation-name: lq-quiz-practice-landing;
+  }
+
+  .lq-quiz-finish-scene[data-paused='true'] svg * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes lq-quiz-current {
+  to { transform: translateX(calc(-1 * var(--wave-tile-width))); }
+}
+
+@keyframes lq-quiz-wake {
+  0%, 100% { transform: translateY(1px) scaleX(.9); opacity: .65; }
+  50% { transform: translateY(-1px) scaleX(1.12); opacity: 1; }
+}
+
+@keyframes lq-quiz-landing {
+  from { transform: translateX(-204px) translateY(9px); }
+  to { transform: translateX(0) translateY(0); }
+}
+
+@keyframes lq-quiz-practice-landing {
+  from { transform: translateX(-70px) translateY(5px); }
+  to { transform: translateX(0) translateY(0); }
+}
+
+@keyframes lq-quiz-bridge-arrival {
+  from { transform: scaleX(.12); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes lq-quiz-flag-raise {
+  from { transform: scaleY(.2); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes lq-quiz-sparkle-arrival {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes lq-quiz-confetti {
+  0% {
+    transform: translate(0, 0) scale(.5);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(.18, .64, .4, 1);
+  }
+  12% { opacity: 1; }
+  45% {
+    transform: translate(calc(var(--confetti-x) * .62), var(--confetti-rise)) rotate(calc(var(--confetti-turn) * .5));
+    animation-timing-function: cubic-bezier(.42, .05, .67, .78);
+  }
+  76% { opacity: 1; }
+  100% {
+    transform: translate(var(--confetti-x), var(--confetti-drop)) rotate(var(--confetti-turn));
+    opacity: 0;
+  }
+}

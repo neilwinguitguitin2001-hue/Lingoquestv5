@@ -1,0 +1,147 @@
+/* Module reading styles only: retain the existing theme, content, and controls. */
+.pdf-source-module .lq-lesson-reading {
+  --lesson-ink: #334155;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  color: var(--lesson-ink);
+}
+.pdf-source-module .lq-lesson-reading :where(p, li, td, th) {
+  font-size: 1rem;
+  line-height: 1.85;
+  letter-spacing: normal;
+  word-spacing: normal;
+  overflow-wrap: anywhere;
+}
+.pdf-source-module .lq-lesson-reading p {
+  max-inline-size: 70ch;
+  margin-block: 0 1.1em;
+  text-align: start;
+  text-wrap: pretty;
+}
+.pdf-source-module .lq-lesson-reading h2 {
+  font-size: clamp(1.35rem, 1.1rem + .6vw, 1.65rem);
+  line-height: 1.35;
+  color: #0f172a;
+}
+.pdf-source-module .lq-lesson-reading h3 {
+  font-size: clamp(1.2rem, 1rem + .5vw, 1.45rem);
+  line-height: 1.4;
+  margin-block: 1.35em .65em;
+  color: #083344;
+  text-wrap: balance;
+  white-space: normal;
+}
+.pdf-source-module .lq-lesson-reading h4 {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  margin-block: .25em .65em;
+  font-weight: 700;
+  color: #0c4a6e;
+}
+.pdf-source-module .lq-lesson-reading :where(h2,h3,h4) {
+  overflow-wrap: anywhere;
+}
+.pdf-source-module .lq-source-discussion article {
+  padding-block-start: 1rem;
+  margin-block-start: 1rem;
+}
+.pdf-source-module .lq-source-discussion article > div > h3 {
+  margin-block: .25em .65em;
+}
+.pdf-source-module .lq-source-discussion article > div:empty {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .pdf-source-module .lq-source-discussion article p {
+    text-align: justify;
+    text-align-last: start;
+    text-wrap: wrap;
+    hyphens: auto;
+  }
+}
+.pdf-source-module .lq-lesson-reading :where(ul,ol) {
+  margin-block: 1rem;
+}
+.pdf-source-module .lq-lesson-reading :where(td,th) {
+  padding: .8rem 1rem;
+  font-size: .9375rem;
+  line-height: 1.65;
+  min-inline-size: 8rem;
+}
+.pdf-source-module .lq-lesson-reading :where(p:last-child) {
+  margin-block-end: 0;
+}
+.pdf-source-module .lq-lesson-support :where(p,li) {
+  font-size: .9375rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  .pdf-source-module .lq-lesson-reading :where(p,li) { font-size: 1.0625rem; }
+}
+@media (max-width: 480px) {
+  .pdf-source-module .lq-lesson-reading section { padding: 1rem; }
+}
+
+.pdf-source-module .lq-source-discussion .lq-discussion-list {
+  padding-inline-start: 1.65rem;
+  margin-block: .35rem .85rem;
+  text-align: start;
+}
+.pdf-source-module .lq-discussion-list li + li {
+  margin-block-start: .35rem;
+}
+.pdf-source-module .lq-discussion-list li::marker {
+  color: #036879;
+  font-weight: 700;
+}
+
+.pdf-source-module .lq-lesson-table {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border: 1px solid #c4dbe6;
+  border-radius: .75rem;
+  margin-block: .75rem;
+}
+.pdf-source-module .lq-lesson-table table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+.pdf-source-module .lq-lesson-table caption {
+  background: #eaf6fb;
+  padding: .65rem .85rem;
+  text-align: start;
+  font-weight: 700;
+}
+.pdf-source-module .lq-lesson-table :is(th,td) {
+  border-block-end: 1px solid #dce8ef;
+  border-inline-end: 1px solid #dce8ef;
+  padding: .65rem .8rem;
+  min-inline-size: 4.5rem;
+  vertical-align: top;
+  white-space: pre-line;
+}
+.pdf-source-module .lq-lesson-table th { background: #123b56; color: white; }
+.pdf-source-module .lq-lesson-table tbody tr:nth-child(even) { background: #f1f8fa; }
+.pdf-source-module .lq-source-discussion .lq-reviewed-note {
+  padding: 1rem;
+}
+.pdf-source-module .lq-source-discussion .lq-reviewed-note :is(p, li) {
+  text-align: start;
+  hyphens: none;
+}
+.pdf-source-module .lq-reviewed-note ol {
+  margin-block: .4rem .7rem;
+}
+
+
+/* Keep fragment destinations below the app's sticky header. */
+.pdf-source-module .lq-lesson-jump-target {
+  scroll-margin-block-start: 10rem;
+}
+
+.pdf-source-module .lq-lesson-jump-target:target {
+  outline: 2px solid #0369a1;
+  outline-offset: 4px;
+  border-radius: .5rem;
+}

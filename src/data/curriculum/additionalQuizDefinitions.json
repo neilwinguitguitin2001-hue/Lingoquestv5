@@ -1,0 +1,136 @@
+{
+ "g10-q1-m8": {
+  "pdfSha256": "4871c1135e49f092219a4d7d406221245c28232a2e5e09f17ade80f891fa442d",
+  "anchors": [
+   {
+    "term": "Cohesion",
+    "quote": "Cohesion is the linking of words and sentences by using correct transitional/cohesive devices, such as conjunctions (e.g., FANBOYS), and adverbial conjunctions (e.g., even, although, and instead).",
+    "page": 10,
+    "selection": "reviewed-additional-definition"
+   }
+  ]
+ },
+ "g10-q3-m2b": {
+  "pdfSha256": "32f4f6b674ce8a376904db973b918e5154f8f2698970e0a8a2824cc6a01745ab",
+  "anchors": [
+   {
+    "term": "Argumentative writing",
+    "quote": "Argumentative writing is a type of writing wherein the writer aims at presenting an issue (be it scientific, political, social, etc.) and then taking side or making a stand, which he will have to support by giving proof or evidence.",
+    "page": 13,
+    "selection": "reviewed-additional-definition"
+   }
+  ]
+ },
+ "g7-q1-m6": {
+  "pdfSha256": "543597484daf4d5f9527222d80b068a57e8418b3272e6c82aef0ea4b3c62e3e5",
+  "anchors": [
+   {
+    "term": "Reported Speech",
+    "quote": "Reported Speech is usually introduced by a verb in the past tense but it can also be introduced by a verb in present tense: He says that ...",
+    "page": 11,
+    "selection": "reviewed-additional-definition"
+   }
+  ]
+ },
+ "g7-q4-m2": {
+  "pdfSha256": "877422b66ffe55f6273fc781257496f4e6c22ed9e20b3f48cbe22b37b077e440",
+  "anchors": [
+   {
+    "term": "Conversation or dialogue",
+    "quote": "Conversation or dialogue is a natural part of life in which people can exchange information and maintain social relationships with friends, family members and others.",
+    "page": 10,
+    "selection": "reviewed-additional-definition"
+   }
+  ]
+ },
+ "g7-q4-m5": {
+  "pdfSha256": "50beedf34e2512254fee2c0162dc6d8721da89b9b5fc90be23c447b141582902",
+  "anchors": [
+   {
+    "term": "society conflict",
+    "quote": "society conflict is an external conflict that occurs in literature when the protagonist is placed in opposition with the society, the government, or a cultural tradition or societal norm of some kind.",
+    "page": 11,
+    "selection": "reviewed-additional-definition"
+   }
+  ]
+ },
+ "g7-q4-m8": {
+  "pdfSha256": "421c92d53da7010f042ab14126e7d03f62ca29228414124133595457b29b4d5b",
+  "anchors": [
+   {
+    "term": "Informative essay",
+    "quote": "Informative essay is written as literary essay piece with the purpose of educating a target audience or readers regarding a certain topic or subject.",
+    "page": 11,
+    "selection": "reviewed-additional-definition"
+   }
+  ]
+ },
+ "g8-q2-m2": {
+  "pdfSha256": "365ef892fbaa44169607a5dbc929a16ce5d06b5f0f68624db1d9f85f47fdc953",
+  "anchors": [
+   {
+    "term": "Opinion-marking signals",
+    "quote": "Opinion-marking signals are usually written at the beginning part of the sentence.",
+    "page": 12,
+    "selection": "reviewed-additional-definition"
+   }
+  ]
+ },
+ "g8-q2-m5": {
+  "pdfSha256": "cc9346ca0a44b78c16cc03e719cfb711674ccd5d5dd2a054384a5ff89e8cffb1",
+  "anchors": [
+   {
+    "term": "Euphemism",
+    "quote": "Euphemism is a mild or indirect expression or word that substitutes a crude, blunt, vulgar, embarrassing, hurtful, or unpleasant word.",
+    "page": 18,
+    "selection": "reviewed-additional-definition"
+   },
+   {
+    "term": "Idiom",
+    "quote": "Idiom is a phrase or expression whose meaning is different from the individual words.",
+    "page": 20,
+    "selection": "reviewed-additional-definition"
+   },
+   {
+    "term": "Metaphor",
+    "quote": "Metaphor is a direct comparison of two different things.",
+    "page": 17,
+    "selection": "reviewed-additional-definition"
+   },
+   {
+    "term": "Sarcasm",
+    "quote": "Sarcasm is used to either annoy or mock someone.",
+    "page": 19,
+    "selection": "reviewed-additional-definition"
+   },
+   {
+    "term": "Simile",
+    "quote": "Simile is a comparison of two different things using as and like.",
+    "page": 17,
+    "selection": "reviewed-additional-definition"
+   }
+  ]
+ },
+ "g8-q3-m3": {
+  "pdfSha256": "7251b5af10835d03221a7a0d6434ac1f818bd4fcbdd05229ad9dc5df88983033",
+  "anchors": [
+   {
+    "term": "issue",
+    "quote": "An issue is an important problem or topic that people in the society argue about or discuss since it negatively affects many people in the society.",
+    "page": 12,
+    "selection": "reviewed-additional-definition"
+   }
+  ]
+ },
+ "g9-q1-w6": {
+  "pdfSha256": "7af0ca9708cd481ae96a4b4fc3109d26bc5daa7836788b7e58636bc7039df8ca",
+  "anchors": [
+   {
+    "term": "Conditional sentence",
+    "quote": "A Conditional sentence is of a dependent clause and an independent clause that are put together to express the condition and the result.",
+    "page": 3,
+    "selection": "reviewed-additional-definition"
+   }
+  ]
+ }
+}
