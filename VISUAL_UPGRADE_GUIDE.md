@@ -52,7 +52,6 @@ export const VISUAL_XP_REWARDS = {
   cheatsheet: 10,
 } as const;
 ```
-XP is awarded **only once per activity per module** and persisted in `StudentAccount.progressByModule[moduleId].visualInteractionsCompleted` (synced to both `localStorage` and Firebase Firestore).
 
 ### B. Customizing a Specific Module's Visual Config
 In `src/data/moduleVisualConfigs.ts`:

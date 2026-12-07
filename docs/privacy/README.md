@@ -27,7 +27,7 @@ The local harness and its authentication fixture are tests, **not a replacement 
 - Legacy leaderboard rows remain stored but are blocked from client table queries. Restrictions also cover direct table queries and children of private quiz sessions. Legacy JSON archives cannot be selected by browser clients; checked reports return an explicit field list.
 - Retired the unauthenticated whole-user bootstrap, arbitrary-user endpoints and locally minted sessions. Removed embedded sample account/credential/performance arrays from the shipped client; stopped loading shared multi-user browser caches. Browser state is hydrated only from a verified, scoped response and cleared on sign-out/account switch.
 - Removed numeric ranks and medal-style rank emphasis from the teacher-only diagnostic roster; assigned student diagnostics remain private.
-- A failed Supabase profile lookup now returns no profile instead of querying legacy Firebase with the Supabase account ID.
+- A failed Supabase profile lookup returns no profile.
 - Kept personal My Progress and badges. Added visibility/access explanations and supportive wording. Fixed a mobile header overflow; aliases/points wrap without horizontal scrolling.
 - Added an aggregate-only admin panel. Individual administrative views receive only records covered by a current grant. Legacy bulk account/profile mutations fail closed rather than exposing old all-user endpoints; review their secure replacement as part of rollout.
 
@@ -35,7 +35,7 @@ The local harness and its authentication fixture are tests, **not a replacement 
 
 Read the current main source, Vercel project identity, live Supabase table metadata, RLS policies, function permissions, public/storage views, storage buckets and security advisors without changing production. No public/storage views or storage buckets were present. Active target: **LingoQuest_space / lingo-questv4**, Supabase `hxkeomhutnkvtulqjbss`.
 
-Findings: legacy `leaderboard_read` allowed every authenticated user to read rows; the old client combined identifiable local/Firestore records with XP and quiz averages; source account arrays and browser caches delivered whole-user records; the legacy Node bootstrap minted a session from request-supplied identity and returned whole user lists. The privacy implementation closes these paths in the candidate source and database changes.
+Findings: legacy `leaderboard_read` allowed every authenticated user to read rows; the old client combined identifiable records from legacy data stores with XP and quiz averages; source account arrays and browser caches delivered whole-user records; the legacy Node bootstrap minted a session from request-supplied identity and returned whole user lists. The privacy implementation closes these paths in the candidate source and database changes.
 
 The live security advisor also reported leaked-password protection disabled. That unrelated Auth setting was not changed. Audit logs and question-bank tables had RLS with no client policies (default deny), not public access.
 
@@ -45,7 +45,7 @@ The live security advisor also reported leaked-password protection disabled. Tha
 2. Start the local preview, then `node --import tsx --test tests/privacy/http.test.ts` — authenticated HTTP flow passes through the actual account-login handler, private API dispatcher and database RPCs, with synthetic Auth. Checks cross-student report/export denial, cross-grade denial, teacher assignment limits, admin aggregates, token tampering, opt-in/out and absent unauthorized fields.
 3. Existing grammar regression tests: 12 pass. `npm run build` passes. `npm run lint` has the same three pre-existing errors in PictureHuntIllustration.tsx and AuthContext.tsx; changed production code introduces no additional type errors.
 4. Browser review: 1280×900 desktop and 390×844 mobile viewport overrides. No horizontal overflow in the board after the header fix (document scroll width equals client width: 1265/1265 desktop; 375/375 mobile). Confirmed hidden default, explicit opt-in dialog, visible alias, successful withdrawal and mobile navigation. Screenshots: desktop.png, mobile.png.
-5. At the initial local-only checkpoint, no live database privacy migration or live role tests had been run. Supabase branch creation was declined; no production fallback was used. Firebase rules are a reviewed candidate only; no Firebase emulator or remote rules deployment was performed.
+5. At the initial local-only checkpoint, no live database privacy migration or live role tests had been run. Supabase branch creation was declined; no production fallback was used.
 
 ## Consent and methodology revisions
 
@@ -70,9 +70,8 @@ For the methodology/protocol amendment, specify:
 3. Arrange purpose/expiry-based staff grants through a trusted administrative process. No public grant-creation endpoint is supplied.
 4. Preserve/reconcile any unsynced historical browser records before a controlled cache-cleanup rollout. New code ignores those old caches but does not silently delete them; old copies on previously used devices require a separate retention/cleanup decision.
 5. Apply `supabase/changes/privacy_grade_leaderboard.sql` to an authorized isolated Supabase staging project first. Run role tests against actual Supabase Auth/REST, review advisors, and verify ongoing game/progress writes and the server completion trigger. Generate the final migration through the Supabase CLI after that review; this SQL file is a pending change script, not an applied migration.
-6. Validate any still-active Firebase deployment separately before applying the fail-closed candidate rules. Do not rely on untested Firebase rules as deployed protection.
-7. Review secure account/profile administration replacements: legacy bulk/personal mutation routes are intentionally retired; do not re-enable the old bootstrap as a workaround. Historical records remain in the database.
-8. Only after authorization, create a Vercel preview in **LingoQuest_space / lingo-questv4** tied to the isolated staging backend, run provider-level end-to-end checks, then request merge/production approval. Pushing a feature branch currently triggers Vercel automatically, so no remote branch or PR was created during this no-deploy task.
+6. Review secure account/profile administration replacements: legacy bulk/personal mutation routes are intentionally retired; do not re-enable the old bootstrap as a workaround. Historical records remain in the database.
+7. Only after authorization, create a Vercel preview in **LingoQuest_space / lingo-questv4** tied to the isolated staging backend, run provider-level end-to-end checks, then request merge/production approval. Pushing a feature branch currently triggers Vercel automatically, so no remote branch or PR was created during this no-deploy task.
 
 ## Authorized preview rollout — 2026-11-09
 
@@ -89,4 +88,4 @@ The earlier local-only status and rollout notes above describe the pre-authoriza
 - Existing profiles/student_progress/quiz_results row counts and content fingerprints matched before and after migration/provisioning. All four entries remained hidden after the rolled-back test.
 - Vercel deployment READY; browser sign-in page rendered; both deployed API routes reject GET with 405 and no-store. Existing credentials remain in Supabase Auth; the preview uses the project’s existing Supabase environment variables.
 - Security advisors: the five intentionally authenticated SECURITY DEFINER RPCs are flagged for review; they validate auth.uid(), roles and record scope, use fixed empty search paths and deny anonymous execution. Private tables intentionally have RLS with no client policies/grants. Existing leaked-password protection remains disabled; it was not changed.
-- The revised leaderboard still requires ethics-board review before research use. Shared database rule changes do not confer ethics approval. Firebase rules remain a source candidate only.
+- The revised leaderboard still requires ethics-board review before research use. Shared database rule changes do not confer ethics approval.

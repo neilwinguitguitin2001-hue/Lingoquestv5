@@ -1,6 +1,6 @@
 {
   "baseCommit": "26238ba2148e0ac97a708984a56dfc69ff139320",
-  "protectedFilesUnchanged": 44,
+  "protectedFilesUnchanged": 43,
   "protectedFiles": [
     {
       "path": "package-lock.json",
@@ -153,10 +153,6 @@
     {
       "path": "src/db/users.ts",
       "sha": "8b940e1e94dd615f255ebad0be1bbfe6b5062bb4"
-    },
-    {
-      "path": "src/firebase.ts",
-      "sha": "9adfc419e1b2da1af532ff9d06080c9c7d1284c9"
     },
     {
       "path": "src/lib/supabase.ts",
