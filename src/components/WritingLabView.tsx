@@ -187,7 +187,7 @@ export const WritingLabView: React.FC<WritingLabViewProps> = ({
                     <span className="font-bold text-slate-800 text-sm">{sub.promptTitle}</span>
                     <div className="flex items-center gap-3">
                       <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
-                        {sub.feedback?.checker === 'groq-ai' ? 'AI Grammar Checker' : sub.feedback?.checker === 'openquill' ? 'OpenQuill local check' : sub.feedback?.checker === 'browser-ai' ? 'Browser AI suggestion' : sub.feedback?.checker === 'local-rules' ? 'Basic local check' : 'Saved feedback'}
+                        {sub.feedback?.checker === 'groq-ai' ? 'AI Grammar Checker' : sub.feedback?.checker === 'openquill' ? 'Local grammar check' : sub.feedback?.checker === 'browser-ai' ? 'Browser AI suggestion' : sub.feedback?.checker === 'local-rules' ? 'Basic local check' : 'Saved feedback'}
                       </span>
                       <span className="text-xs text-slate-400">{sub.timestamp}</span>
                     </div>
