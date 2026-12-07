@@ -1502,6 +1502,7 @@ export default function App() {
               )}
 
               <QuickAudioToggle />
+              {currentView === 'LESSON_QUIZ' && <AudioSettings compact />}
 
               {currentUser?.role === 'teacher' && currentUser.status === 'approved' && (
                 <button
@@ -1581,7 +1582,7 @@ export default function App() {
                             setIsAccountMenuOpen(false);
                             window.location.hash = 'legal/privacy';
                           }}>{currentPrincipal ? 'Help & Privacy' : 'Privacy & Help'}</button>
-                          <AudioSettings inAccountMenu />
+                          {currentView !== 'LESSON_QUIZ' && <AudioSettings inAccountMenu />}
                           <button className="min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-white/10" onClick={() => {
                             setIsAccountMenuOpen(false);
                             handleLogOut();
@@ -2015,7 +2016,7 @@ export default function App() {
         />
       )}
       {currentUser && showFooterRecovery && <RecoveryRequest onClose={() => setShowFooterRecovery(false)} />}
-      <AudioScene study={currentView === 'LESSON_QUIZ' || currentView === 'WRITING'} />
+      <AudioScene scene={currentView === 'LESSON_QUIZ' || currentView === 'WRITING' ? 'study' : currentUser && currentView !== 'AUTH' ? 'dashboard' : 'landing'} />
       <LegalCenter user={currentUser} />
       {/* Floating Feedback, Bug Report, Feature Request & Help/FAQ Widget for Students & Teachers */}
       {currentView !== 'AUTH' && (currentStudent || currentTeacher) && (
