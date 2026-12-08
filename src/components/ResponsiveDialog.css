@@ -1,0 +1,43 @@
+.lq-visual-viewport {
+  --lq-dialog-edge: 1rem;
+  inset-block-start: var(--lq-dialog-top, 0px);
+  inset-block-end: var(--lq-dialog-bottom, 0px);
+  max-block-size: calc(100dvh - var(--lq-dialog-top, 0px) - var(--lq-dialog-bottom, 0px) - var(--lq-dialog-edge) * 2);
+}
+
+.lq-responsive-dialog {
+  width: min(calc(100% - var(--lq-dialog-edge) * 2), 36rem);
+  margin: auto;
+  border: 1px solid #244a69;
+  border-radius: 1rem;
+  background: #f8fafc;
+  color: #142b42;
+  box-shadow: 0 16px 56px #04101f55;
+  overflow: hidden;
+}
+
+.lq-responsive-dialog-wide { width: min(calc(100% - var(--lq-dialog-edge) * 2), 58rem); }
+.lq-responsive-dialog::backdrop { background: #04101fcc; }
+.lq-dialog-layout {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-block-size: inherit;
+}
+.lq-dialog-body { overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 1rem; }
+html:has(.lq-responsive-dialog[open]) { overflow: hidden; }
+
+@media (max-width: 40rem), (max-height: 35rem) {
+  .lq-responsive-dialog, .lq-account-dialog.lq-visual-viewport {
+    --lq-dialog-edge: 0px;
+    width: 100%;
+    max-width: none;
+    height: calc(100dvh - var(--lq-dialog-top, 0px) - var(--lq-dialog-bottom, 0px));
+    border-radius: 0;
+  }
+  .lq-responsive-dialog .lq-dialog-layout { height: 100%; }
+  .lq-dialog-layout > footer {
+    padding-bottom: max(.75rem, env(safe-area-inset-bottom));
+  }
+  .lq-account-dialog > header > div:last-child { padding-block: .625rem; }
+  .lq-account-dialog .lq-account-body { padding-inline: 1rem; padding-block-end: max(1rem, env(safe-area-inset-bottom)); }
+}

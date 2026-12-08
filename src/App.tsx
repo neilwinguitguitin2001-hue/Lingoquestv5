@@ -1,3 +1,4 @@
+import { DashboardLoading } from './components/DashboardLoading';
 import { AuthenticatorChallenge } from './components/AuthenticatorVerification';
 import { BADGE_DEFINITIONS } from './data/badgeDefinitions';
 import {QuickAudioToggle} from './components/QuickAudioToggle';
@@ -48,7 +49,7 @@ import { FloatingFeedbackWidget } from './components/FloatingFeedbackWidget';
 import { supabase } from './lib/supabase';
 import { loadInactiveLearners, setDivisionAccountStatus, setLearnerActivity, staffOperation } from './services/staffOperations';
 import { privateBootstrap } from './services/privacyService';
-import { loadRegistrationQueue, loadTeachingAssignments, saveClassroomStudent, saveRegistrationReview, submitRegistration, type TeachingAssignments } from './services/registrationService';
+import { loadRegistrationQueue, loadTeachingAssignments, saveClassroomStudent, saveRegistrationReview, submitTeacherEnrollment, type TeachingAssignments } from './services/registrationService';
 import { questGame } from './services/questGameService';
 import {
   InabelWovenStrip,
@@ -1391,7 +1392,7 @@ export default function App() {
           {/* Traditional Handwoven Inabel & Yakan Geometric Top Strip */}
           <InabelWovenStrip variant="crimson" height={8} />
 
-          <div className="lq-page flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
+          <div className={`lq-page flex items-center justify-between gap-y-2 py-2 ${currentStudent ? 'gap-x-1 lg:flex-wrap lg:gap-x-4' : 'flex-wrap gap-x-4'}`}>
             {/* Brand Logo & Tagline */}
             <button
               type="button"
@@ -1404,7 +1405,8 @@ export default function App() {
               }}
               className="cursor-pointer shrink-0 rounded-lg text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
             >
-              <LingoQuestLogo size="sm" textColor="light" animated={true} />
+              {currentStudent && <span className="lg:hidden"><LingoQuestLogo size={25} textColor="light" showTagline={false} /></span>}
+              <span className={currentStudent ? 'hidden lg:block' : undefined}><LingoQuestLogo size="sm" textColor="light" animated /></span>
             </button>
 
             {/* Navigation Links based on Active Role */}
@@ -1474,9 +1476,9 @@ export default function App() {
             )}
 
             {/* Right Header Controls: separate permanent XP and spendable Quest Coins */}
-            <div className="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2">
+            <div className={`ml-auto flex min-w-0 max-w-full items-center justify-end ${currentStudent ? 'gap-1 lg:flex-wrap lg:gap-2' : 'flex-wrap gap-2'}`}>
               {currentStudent && (
-                <div className="flex items-center gap-2 mr-1">
+                <div className="mr-1 hidden items-center gap-2 lg:flex">
                   {/* Permanent learning progress */}
                   <div
                     className="flex items-center gap-2 rounded-xl border border-sky-400/70 bg-gradient-to-br from-[#123B63] to-[#07192F] px-2.5 py-1 text-white shadow-[2px_2px_0px_#0284C7]"
@@ -1501,7 +1503,7 @@ export default function App() {
                 </div>
               )}
 
-              <QuickAudioToggle />
+              <span className={currentStudent ? 'hidden lg:inline-flex' : 'inline-flex'}><QuickAudioToggle /></span>
               {currentView === 'LESSON_QUIZ' && <AudioSettings compact />}
 
               {currentUser?.role === 'teacher' && currentUser.status === 'approved' && (
@@ -1529,7 +1531,7 @@ export default function App() {
                         soundFX.playClick();
                         setIsAccountMenuOpen(open=>!open);
                       }}
-                      className="flex items-center gap-2 px-2.5 py-1 rounded-xl hover:bg-white/10 transition text-left cursor-pointer group"
+                      className="flex min-h-11 items-center gap-2 rounded-xl px-1 py-1 text-left transition hover:bg-white/10 lg:px-2.5"
                       title="Open account menu"
                       aria-label="Account menu"
                       aria-expanded={isAccountMenuOpen}
@@ -1553,7 +1555,7 @@ export default function App() {
                             .toUpperCase() || (currentPrincipal ? 'P' : 'S')}
                         </div>
                       )}
-                      <div className="text-left hidden sm:block">
+                      <div className="hidden text-left lg:block">
                         <div className="text-xs font-bold text-[#FAF7F2] truncate max-w-[150px] group-hover:text-[#22C55E] transition-colors">
                           {currentUser.name}
                         </div>
@@ -1635,7 +1637,7 @@ export default function App() {
 
           {/* Mobile Dropdown */}
           {isMobileMenuOpen && currentUser && (
-            <div id="lq-compact-navigation" className="lg:hidden px-4 py-3 border-t border-white/10 bg-[#07172C] space-y-1 [&>button]:min-h-11">
+            <div id="lq-compact-navigation" className="max-h-[calc(100dvh-4.5rem)] space-y-1 overflow-y-auto border-t border-white/10 bg-[#07172C] px-4 py-3 lg:hidden [&>button]:min-h-11">
               {currentUser.role === 'student' && STUDENT_NAVIGATION.map(item=><button key={item.view} onClick={()=>navigateStudent(item.view)} aria-current={activeStudentView(item.view)?'page':undefined} className={`w-full text-left px-3 py-2 rounded-xl text-sm font-bold ${activeStudentView(item.view)?'bg-sky-900 text-white':'text-slate-200 hover:bg-white/5'}`}>{item.label}</button>)}
 
               {currentUser.role === 'teacher' && (
@@ -1704,11 +1706,11 @@ export default function App() {
           <DashboardGuide key={currentUser.id} accountId={currentUser.id} role={currentUser.role}
             currentView={currentView} onNavigate={navigateStudent} />
         )}
-        <Suspense fallback={<p role="status" className="p-6 text-center">Loading dashboard…</p>}>
+        <Suspense fallback={<DashboardLoading />}>
         {authUser && currentView !== 'AUTH' && currentView !== 'WAITING_APPROVAL' && !catalog ? (
-          <p role={catalogFailed ? 'alert' : 'status'} className="p-6 text-center">
-            {catalogFailed ? 'Lessons could not be loaded. Refresh the page to try again.' : 'Loading lessons…'}
-          </p>
+          catalogFailed
+            ? <p role="alert" className="p-6 text-center">Lessons could not be loaded. Refresh the page to try again.</p>
+            : <DashboardLoading label="Loading lessons…" />
         ) : (
         <div key={currentView} className="animate-lq-page-enter">
         {/* Authentication View */}
@@ -1761,6 +1763,8 @@ export default function App() {
             <AdminDashboardView
             schoolManagement={schoolManagement}
             currentAdmin={currentAdmin}
+            onOwnProfileSaved={settings => setAdmins(accounts => accounts.map(account => account.id === currentAdmin.id
+              ? { ...account, name: settings.display_name, email: settings.email } : account))}
             admins={admins}
             allUsers={[...admins, ...faculty, ...students]}
             modules={modules}
@@ -1801,8 +1805,9 @@ export default function App() {
             allModules={modules}
             teachingAssignments={teachingAssignments}
             onAddStudent={async (newStu) => {
-              await submitRegistration({ ...newStu, role: 'student', schoolName: currentTeacher.schoolName || '', classCode: currentTeacher.classCode }, false);
+              const result = await submitTeacherEnrollment({ ...newStu, schoolName: currentTeacher.schoolName || '', classCode: currentTeacher.classCode });
               await refreshRegistrationQueue();
+              return result;
             }}
             onToggleStudentStatus={async (id, active) => {
               try {
@@ -1952,7 +1957,7 @@ export default function App() {
         {currentView === 'MARKET' && currentStudent && <QuestMarketView />}
 
         {/* Student Dashboard View (Edit credentials, upload picture, view achievements) */}
-        {currentView === 'STUDENT_DASHBOARD' && currentStudent && <StudentHomeView student={currentStudent} modules={modules} onContinue={m=>handleSelectModule(m)} onIslands={()=>navigateStudent('MAP')} onProgress={()=>navigateStudent('PROGRESS')} onWriting={()=>navigateStudent('WRITING')}/>}
+        {currentView === 'STUDENT_DASHBOARD' && currentStudent && <StudentHomeView student={currentStudent} questCoinBalance={questCoinBalance} onMarket={()=>navigateStudent('MARKET')} modules={modules} onContinue={m=>handleSelectModule(m)} onIslands={()=>navigateStudent('MAP')} onProgress={()=>navigateStudent('PROGRESS')} onWriting={()=>navigateStudent('WRITING')}/>}
 
         {currentView === 'ACCOUNT' && currentStudent && (
           <StudentDashboardView
@@ -2015,18 +2020,19 @@ export default function App() {
           reserveHelpSpace={Boolean(currentStudent || currentTeacher)}
         />
       )}
-      {currentUser && showFooterRecovery && <RecoveryRequest onClose={() => setShowFooterRecovery(false)} />}
-      <AudioScene scene={currentView === 'LESSON_QUIZ' || currentView === 'WRITING' ? 'study' : currentUser && currentView !== 'AUTH' ? 'dashboard' : 'landing'} />
-      <LegalCenter user={currentUser} />
       {/* Floating Feedback, Bug Report, Feature Request & Help/FAQ Widget for Students & Teachers */}
       {currentView !== 'AUTH' && (currentStudent || currentTeacher) && (
         <FloatingFeedbackWidget
           currentUser={(currentStudent || currentTeacher)!}
           feedbackItems={systemFeedback}
+          compact={currentView === 'LESSON_QUIZ' || currentView === 'WRITING'}
           onSubmitFeedback={handleUserSubmitFeedback}
         />
       )}
 
+      {currentUser && showFooterRecovery && <RecoveryRequest onClose={() => setShowFooterRecovery(false)} />}
+      <AudioScene study={currentView === 'LESSON_QUIZ' || currentView === 'WRITING'} />
+      <LegalCenter user={currentUser} />
       {/* Role-Scoped Credential & Email Confirmation Review Modal (Admin & Teacher Only) */}
       <EmailNotificationCenter
         currentUser={currentUser}

@@ -68,8 +68,44 @@ class SoundManager {
     this.playSoftNotes([440, 392, 329.63], 0.055, 0.12);
   }
 
-  public playTryAgain() {
-    this.playSoftNotes([293.66, 349.23, 392], 0.065, 0.16);
+  public playQuizFinish(outcome: 'perfect' | 'passed' | 'practice') {
+    if (outcome === 'practice') {
+      this.playSoftNotes([349.23, 293.66, 392], 0.085, 0.16);
+      return;
+    }
+
+    const context = this.getContext();
+    if (!context || !this.output) return;
+    if (outcome === 'perfect') this.playVictory();
+    else this.playBridgeRestored();
+
+    // Three closely spaced bursts give each hit the sound of hands clapping.
+    const duration = 0.13;
+    const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (let index = 0; index < samples.length; index++) {
+      const time = index / context.sampleRate;
+      const decay = Math.exp(-time * 45);
+      const attack = time < 0.024 ? 0.55 + 0.45 * Math.cos(time * 2 * Math.PI / 0.008) : 0.35;
+      samples[index] = (Math.random() * 2 - 1) * decay * attack;
+    }
+    const pattern = outcome === 'perfect'
+      ? [0.51, 0.62, 0.72, 0.86, 0.92, 1.06, 1.13, 1.31]
+      : [0.48, 0.6, 0.72, 0.83, 0.98, 1.12];
+    const start = context.currentTime;
+    for (const [index, offset] of pattern.entries()) {
+      const clap = context.createBufferSource();
+      const filter = context.createBiquadFilter();
+      const gain = context.createGain();
+      clap.buffer = buffer;
+      filter.type = 'bandpass';
+      filter.frequency.value = 1220 + index % 3 * 360;
+      filter.Q.value = 0.7;
+      gain.gain.value = 0.27 - index * 0.018;
+      clap.connect(filter).connect(gain).connect(this.output);
+      clap.onended = () => { clap.disconnect(); filter.disconnect(); gain.disconnect(); };
+      clap.start(start + offset);
+    }
   }
 
   public playPowerUp() {

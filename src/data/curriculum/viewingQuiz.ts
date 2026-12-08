@@ -27,6 +27,12 @@ export const viewingQuiz: TenseItem[] = levels.flatMap(difficulty=>programs.flat
  const caseText = `${title}. ${preview}`;
  const comparison = `${caseText} A viewer labels this “${wrong}.” Look at what the producer actually included.`;
  const context = difficulty==='hard'?comparison:caseText;
+ const genreDescription = title === 'See the Pattern'
+  ? 'In the episode “See the Pattern,” the presenter lays out six tiles: red, blue, yellow, red, blue, yellow. Learners predict that red comes next and explain that the three-color sequence repeats.'
+  : caseText;
+ const genreContext = difficulty === 'hard'
+  ? `${genreDescription} A viewer suggests “${wrong}.” Use what the program was made to do to decide.`
+  : genreDescription;
  const common = {difficulty,page,evidence,target:`viewing-case-${index+1}`,explanation:reason};
  const wordClue = `${context} Use one of these labels: ${labelChoices.join(' / ')}.`;
  return [
@@ -34,7 +40,7 @@ export const viewingQuiz: TenseItem[] = levels.flatMap(difficulty=>programs.flat
    answer:difficulty==='easy'?label:goal,choices:difficulty==='easy'?labelChoices:[goal,otherGoal,...alternatives]},
   {...common,mode:'pictureHunt',context,prompt:'Which purpose matches the production notes on this program card?',
    clueGraphic:quizNoticeGraphic(page,title,preview),answer:goal,choices:[goal,otherGoal,...alternatives]},
-  {...common,mode:'missingPiece',context:`${context} The best genre label is ________.`,prompt:'Complete the description using the genre that serves this purpose.',
+  {...common,mode:'missingPiece',context:`${genreContext} Viewing genre: ________.`,prompt:'Choose the viewing genre that best fits the program.',
    answer:label,choices:labelChoices},
   {...common,mode:'crosswordGame',context:wordClue,prompt:'Use the program’s features to find its genre.',answer:label},
   {...common,mode:'typeHunter',context:wordClue,prompt:'Type the genre that fits the production description.',answer:label},

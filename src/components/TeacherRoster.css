@@ -1,0 +1,36 @@
+@media (max-width: 79.999rem) {
+  .lq-teacher-roster table, .lq-teacher-roster tbody { display: block; }
+  .lq-teacher-roster thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .lq-teacher-roster tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    padding: 1rem .5rem;
+  }
+  .lq-teacher-roster td {
+    min-width: 0;
+    padding: 0;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  .lq-teacher-roster td::before {
+    display: block;
+    margin-bottom: .2rem;
+    color: #475569;
+    font: 600 .75rem/1.4 system-ui, sans-serif;
+    content: attr(data-roster-label);
+  }
+  .lq-teacher-roster td:first-child, .lq-teacher-roster td:last-child { grid-column: 1 / -1; }
+  .lq-teacher-roster td:first-child::before, .lq-teacher-roster td:last-child::before { display: none; }
+  .lq-teacher-roster td:first-child > :first-child { font-size: .95rem; }
+}
+@media (min-width: 48rem) and (max-width: 79.999rem) {
+  .lq-teacher-roster tbody tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -11,11 +11,12 @@ export type { GuideView } from '../data/dashboardTours';
 
 const button = 'min-h-11 rounded-xl px-3 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400';
 
-export function DashboardGuide({ accountId, role, currentView, onNavigate }: {
+export function DashboardGuide({ accountId, role, currentView, onNavigate, onReturnHome }: {
   accountId: string;
   role: TourRole;
   currentView: string;
   onNavigate: (destination: GuideView) => void;
+  onReturnHome?: () => void;
 }) {
   const dashboard = role === 'student' ? 'STUDENT_DASHBOARD' : role === 'teacher' ? 'TEACHER' : 'ADMIN';
   const key = `lq-dashboard-guide-v2:${role}:${accountId}`;
@@ -139,6 +140,13 @@ export function DashboardGuide({ accountId, role, currentView, onNavigate }: {
     setMode('closed');
   }
 
+  function exitTour() {
+    closeGuide();
+    if (onReturnHome) onReturnHome();
+    else if (dashboard !== 'ADMIN') onNavigate(dashboard);
+    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  }
+
   function showStep(nextIndex: number) {
     soundFX.playClick();
     const next = steps[nextIndex];
@@ -189,17 +197,17 @@ export function DashboardGuide({ accountId, role, currentView, onNavigate }: {
                   {stepText}
                 </p>
               </div>
-              <button type="button" aria-label="Close tour" onClick={closeGuide} className="grid size-11 shrink-0 place-items-center rounded-xl border border-sky-700 hover:bg-sky-900"><X size={18} aria-hidden="true" /></button>
+              <button type="button" aria-label="Close tour" onClick={exitTour} className="grid size-11 shrink-0 place-items-center rounded-xl border border-sky-700 hover:bg-sky-900"><X size={18} aria-hidden="true" /></button>
             </div>
             <button type="button" onClick={() => setMuted(value => !value)} aria-pressed={muted} className={`${button} border border-sky-700 hover:bg-white/10`}>
               {muted ? 'Unmute narration' : 'Mute narration'}
             </button>
             {voiceError && <p role="status" className="text-sm text-amber-200">Tap anywhere to enable narration. If audio is unavailable, follow the written step.</p>}
             <div className="flex flex-wrap justify-between gap-2">
-              <button type="button" onClick={closeGuide} className={`${button} text-sky-200`}>Skip tour</button>
+              <button type="button" onClick={exitTour} className={`${button} text-sky-200`}>Skip tour</button>
               <div className="flex gap-2">
                 <button type="button" onClick={() => showStep(index - 1)} disabled={index === 0} className={`${button} border border-sky-700 disabled:opacity-40`}>Back</button>
-                <button type="button" onClick={() => index === steps.length - 1 ? closeGuide() : showStep(index + 1)} className={`${button} bg-emerald-300 text-slate-950 hover:bg-emerald-200`}>
+                <button type="button" onClick={() => index === steps.length - 1 ? exitTour() : showStep(index + 1)} className={`${button} bg-emerald-300 text-slate-950 hover:bg-emerald-200`}>
                   {index === steps.length - 1 ? 'Finish tour' : 'Next'}
                 </button>
               </div>

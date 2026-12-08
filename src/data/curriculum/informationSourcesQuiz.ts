@@ -75,7 +75,7 @@ function useSource(level:DifficultyLevel,[title,need,source,item,comparison,why]
   {...common,mode:'analogyMaster',context,...pick},
   {...common,mode:'pictureHunt',context,clueGraphic:quizNoticeGraphic(page,title,need),...pick},
   {...common,mode:'missingPiece',prompt:'Enter the source type that belongs in the search plan.',
-   context:`${context} Start with a ________.`,choices:labels,answer:source},
+   context:`${context} Best source type: ________.`,choices:labels,answer:source},
   {...common,mode:'crosswordGame',prompt:'Enter the source type.',context:wordContext,answer:source},
   {...common,mode:'typeHunter',prompt:'Type the source type that best meets the goal.',context:wordContext,answer:source},
  ];

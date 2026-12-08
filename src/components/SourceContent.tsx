@@ -14,7 +14,9 @@ function themeInk(colour:string,fill=false) {
  const light=rgb.reduce((a,b)=>a+b,0)/3;
  return fill?(light>240?'#f0fdfa':light>160?'#bae6fd':light>80?'#38bdf8':'#0369a1'):'#0369a1';
 }
-export function SourceGraphic({block,interactive=false,themed=false,evidenceLabels}:{block:DigitalBlock;interactive?:boolean;themed?:boolean;evidenceLabels?:readonly string[]}) {
+export type GraphicSelection = { selected: readonly string[]; select: (label: string) => void; targets?: readonly { label: string; shapeIndex?: number }[] };
+
+export function SourceGraphic({block,interactive=false,themed=false,evidenceLabels,selection}:{block:DigitalBlock;interactive?:boolean;themed?:boolean;evidenceLabels?:readonly string[];selection?:GraphicSelection}) {
  const [label,setLabel]=useState('');
  const width = block.width || 400;
  const height = block.height || 180;
@@ -22,17 +24,44 @@ export function SourceGraphic({block,interactive=false,themed=false,evidenceLabe
  const readingWidth = block.labels?.length ? Math.min(1200, Math.ceil((width + 12) * 13 / minimumLabelSize)) : 0;
  const scrollable = themed && readingWidth > 0;
 
+ const targetProps = (text: string) => ({
+  tabIndex: 0, role: 'button' as const, 'aria-label': text,
+  'aria-pressed': Boolean(selection?.selected.includes(text)),
+  onClick: () => selection?.select(text),
+  onKeyDown: (event: React.KeyboardEvent) => {
+   if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selection?.select(text); }
+  },
+ });
+
  return <div className="min-w-0 space-y-2">
   <div className={scrollable ? 'lq-diagram-scroll' : undefined} tabIndex={scrollable ? 0 : undefined} role={scrollable ? 'region' : undefined} aria-label={scrollable ? 'Scrollable lesson diagram' : undefined}>
   <svg viewBox={`-6 -6 ${width + 12} ${height + 12}`} preserveAspectRatio="xMidYMid meet"
    style={scrollable ? { minWidth: readingWidth } : undefined}
-   className={themed ? 'block h-auto w-full' : 'w-full h-auto max-h-96'} role={interactive ? 'group' : 'img'} aria-label={block.transcript || "Lesson illustration"}>
-  {block.shapes?.map((s,i)=><path key={i} d={s.d} stroke={themed?themeInk(s.stroke):s.stroke} fill={themed?themeInk(s.fill,true):s.fill} strokeWidth={s.width}/>)}
+   className={themed ? 'block h-auto w-full' : 'w-full h-auto max-h-96'} role={interactive || selection ? 'group' : 'img'} aria-label={block.transcript || "Lesson illustration"}>
+  {block.shapes?.map((s,i)=>{
+   const target = selection?.targets?.find(item => item.shapeIndex === i);
+   return <path key={i} d={s.d} stroke={target && selection?.selected.includes(target.label) ? '#fbbf24' : themed?themeInk(s.stroke):s.stroke}
+    fill={themed?themeInk(s.fill,true):s.fill} strokeWidth={target && selection?.selected.includes(target.label) ? 4 : s.width}
+    className={target ? 'cursor-pointer focus-visible:outline-2 focus-visible:outline-sky-700' : undefined}
+    {...(target ? targetProps(target.label) : {})}/>;
+  })}
   {block.images?.map((s,i)=><image key={i} href={s.src} x={s.x} y={s.y} width={s.width} height={s.height} role="img" aria-label={s.alt||'Lesson illustration'}/>)}
-  {block.labels?.map((s,i)=><text key={i} x={s.x} y={s.y} fontSize={s.size} textAnchor={s.anchor} fill="#0f172a"
-   className={evidenceLabels?.includes(s.text) ? 'font-bold motion-safe:animate-[lq-hunt-evidence_450ms_ease-out]' : undefined}
-   stroke={evidenceLabels?.includes(s.text) ? '#a7f3d0' : undefined} strokeWidth={evidenceLabels?.includes(s.text) ? 5 : undefined}
-   paintOrder="stroke" strokeLinejoin="round" {...(interactive?{tabIndex:0,role:'button','aria-label':s.text,onClick:()=>setLabel(s.text),onKeyDown:(e:React.KeyboardEvent)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setLabel(s.text);}}}:{})}>{s.text}</text>)}
+  {block.labels?.map((item,index)=>{
+   const selectable = selection && (!selection.targets || selection.targets.some(target => target.label === item.text && target.shapeIndex === undefined));
+   const marked = selection?.selected.includes(item.text);
+   const highlighted = evidenceLabels?.includes(item.text);
+   const activate = selection ? () => selection.select(item.text) : () => setLabel(item.text);
+   return <text key={index} x={item.x} y={item.y} fontSize={item.size} textAnchor={item.anchor} fill="#0f172a"
+    className={selectable ? 'cursor-pointer focus-visible:outline-2 focus-visible:outline-sky-700' : highlighted ? 'font-bold' : undefined}
+    stroke={highlighted ? '#a7f3d0' : marked ? '#fde68a' : undefined} strokeWidth={highlighted || marked ? 5 : undefined}
+    paintOrder="stroke" strokeLinejoin="round" {...(interactive || selectable ? {
+     tabIndex: 0, role: 'button', 'aria-label': item.text, 'aria-pressed': selection ? Boolean(marked) : undefined,
+     onClick: activate,
+     onKeyDown: (event: React.KeyboardEvent) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); }
+     },
+    } : {})}>{item.text}</text>;
+  })}
  </svg></div>{interactive&&label&&<p className="p-3 bg-sky-50 border border-sky-100 rounded-lg text-sm text-slate-700" aria-live="polite">{label}</p>}</div>;
 }
 export function SourceBlock({block, blockId, asHeading = false}:{block:DigitalBlock; blockId?: string; asHeading?: boolean}) {

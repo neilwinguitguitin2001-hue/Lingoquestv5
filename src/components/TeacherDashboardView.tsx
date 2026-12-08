@@ -1,4 +1,9 @@
-import type { TeachingAssignments } from '../services/registrationService';
+import { ResponsiveDialog } from './ResponsiveDialog';
+import './TeacherRoster.css';
+import { LearnerFlag } from './StudentLifecycle';
+import { ViewportOverlay } from './ViewportOverlay';
+import { RegistrationIdentityFields, type RegistrationIdentity } from './RegistrationIdentityFields';
+import type { TeacherLearnerEnrollment, TeachingAssignments } from '../services/registrationService';
 import { TeacherSchoolYear } from './SchoolYearRollover';
 import { classLabel } from './TeachingClassFields';
 import {MonthlyReports} from './MonthlyReports';
@@ -66,7 +71,7 @@ interface TeacherDashboardViewProps {
   students: StudentAccount[];
   allModules: Module[];
   teachingAssignments?: TeachingAssignments;
-  onAddStudent: (newStudent: any) => Promise<any> | any;
+  onAddStudent: (newStudent: TeacherLearnerEnrollment) => Promise<{ needsEmailConfirmation: boolean }>;
   onToggleStudentStatus: (studentId: string, active: boolean) => Promise<void>;
   onSwitchToStudentView: (student: StudentAccount) => void;
   accountSettings: React.ReactNode;
@@ -478,7 +483,10 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
   const [isRejecting, setIsRejecting] = useState(false);
 
   // Form states - Student
-  const [newStuName, setNewStuName] = useState('');
+  const [newStuIdentity, setNewStuIdentity] = useState<RegistrationIdentity>({
+    firstName: '', lastName: '', middleName: '', contactNumber: '',
+  });
+  const [enrollmentSubmitting, setEnrollmentSubmitting] = useState(false);
   const [newStuEmail, setNewStuEmail] = useState('');
   const [newStuLearnerId, setNewStuLearnerId] = useState('');
   const [newStuGrade, setNewStuGrade] = useState<GradeLevel>(8);
@@ -603,6 +611,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
     return true;
   });
 
+  const [enrollmentNotice, setEnrollmentNotice] = useState('');
   const [stuModalError, setStuModalError] = useState<string | null>(null);
 
   const handleOpenEditStudentModal = (student: StudentAccount) => {
@@ -668,13 +677,19 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
 
   const handleCreateStudent = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (enrollmentSubmitting) return;
     setStuModalError(null);
-    if (!newStuName || !newStuLearnerId || !newStuUsername || !newStuPassword) {
+    if (!newStuIdentity.firstName.trim() || !newStuIdentity.lastName.trim() || !newStuLearnerId.trim() || !newStuUsername.trim() || !newStuPassword) {
       setStuModalError('Please fill out all required fields.');
       return;
     }
     if (teachingAssignments?.configured && !selectedEnrollmentClass) {
       setStuModalError('Choose one of your assigned classes before enrolling a student.');
+      return;
+    }
+    const lrn = newStuLearnerId.trim();
+    if (!/^[0-9]{12}$/.test(lrn)) {
+      setStuModalError('Enter a 12-digit Learner Reference Number (LRN).');
       return;
     }
     const cleanEmail = newStuEmail.trim().toLowerCase();
@@ -683,22 +698,30 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
       return;
     }
     soundFX.playClick();
+    setEnrollmentSubmitting(true);
     try {
-      await onAddStudent({
-        name: newStuName.trim(),
+      const result = await onAddStudent({
+        firstName: newStuIdentity.firstName,
+        lastName: newStuIdentity.lastName,
+        middleName: newStuIdentity.middleName,
         email: cleanEmail,
         gradeLevel: selectedEnrollmentClass?.grade ?? newStuGrade,
         section: selectedEnrollmentClass?.section ?? newStuSection.trim(),
         username: newStuUsername.trim(),
         password: newStuPassword,
-        lrn: newStuLearnerId.trim(),
+        lrn,
       });
+      setEnrollmentNotice(result.needsEmailConfirmation
+        ? 'Enrollment submitted. Ask the student to open Student Sign In → Verify my email and enter the code from their inbox, or use the verification link.'
+        : 'Enrollment submitted. The student can sign in with their account.');
     } catch (error) {
-      setStuModalError((error as Error).message);
+      setStuModalError(error instanceof Error ? error.message : 'The enrollment could not be saved. Please try again.');
       return;
+    } finally {
+      setEnrollmentSubmitting(false);
     }
     setShowAddStudentModal(false);
-    setNewStuName('');
+    setNewStuIdentity({ firstName: '', lastName: '', middleName: '', contactNumber: '' });
     setNewStuEmail('');
     setNewStuLearnerId('');
     setNewStuUsername('');
@@ -1020,6 +1043,10 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
           </div>
         </div>
 
+        {enrollmentNotice && <p role="status" className="rounded-xl border border-sky-200 bg-sky-50 p-3 text-sm text-sky-950">
+          {enrollmentNotice}
+        </p>}
+
         {/* Pending Student Review Alert Banner */}
         {pendingStudents.length > 0 && (
           <div className="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
@@ -1191,21 +1218,21 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
 
         {/* Tab 1: Students Roster Table */}
         {activeTab === 'students' && (
-          <div className="overflow-x-auto animate-dashboard-panel">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-slate-200 text-slate-600 font-semibold">
-                  <th className="py-3 px-3">Student & LRN</th>
-                  <th className="py-3 px-3">Grade & Section</th>
-                  <th className="py-3 px-3">Bridges Restored</th>
-                  <th className="py-3 px-3">Quiz Average</th>
-                  <th className="py-3 px-3">Writing AI</th>
-                  <th className="py-3 px-3">Points</th>
-                  <th className="py-3 px-3">Status</th>
-                  <th className="py-3 px-3 text-right">Actions</th>
+          <div className="lq-teacher-roster overflow-x-auto animate-dashboard-panel">
+            <table role="table" className="w-full text-left text-xs">
+              <thead role="rowgroup">
+                <tr role="row" className="border-b border-slate-200 text-slate-600 font-semibold">
+                  <th role="columnheader" scope="col" className="py-3 px-3">Student & LRN</th>
+                  <th role="columnheader" scope="col" className="py-3 px-3">Grade & Section</th>
+                  <th role="columnheader" scope="col" className="py-3 px-3">Bridges Restored</th>
+                  <th role="columnheader" scope="col" className="py-3 px-3">Quiz Average</th>
+                  <th role="columnheader" scope="col" className="py-3 px-3">Writing AI</th>
+                  <th role="columnheader" scope="col" className="py-3 px-3">Points</th>
+                  <th role="columnheader" scope="col" className="py-3 px-3">Status</th>
+                  <th role="columnheader" scope="col" className="py-3 px-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
+              <tbody role="rowgroup" className="divide-y divide-slate-100 font-medium">
                 {visibleStudents.map((st) => {
                   const scores = Object.values(st.progressByModule)
                     .map((p) => p.bestScorePercent)
@@ -1216,78 +1243,8 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
                     (p) => p.isBridgeRestored
                   ).length;
 
-                  return (
-                    <tr key={st.id} className="hover:bg-slate-50/80 transition">
-                      <td className="py-3.5 px-3">
-                        <div className="font-bold text-slate-900 text-xs">{st.name}</div>
-                        <div className="text-[11px] text-slate-400 font-mono">
-                          LRN: {st.learnerId} • @{st.username}
-                        </div>
-                      </td>
-
-                      <td className="py-3.5 px-3">
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-semibold text-slate-800">Grade {st.gradeLevel}</span>
-                          <button
-                            type="button"
-                            onClick={() => handleOpenEditStudentModal(st)}
-                            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition cursor-pointer"
-                            title="Change student grade level, verify LRN & school"
-                          >
-                            <Edit className="w-2.5 h-2.5 text-amber-700" />
-                            Change
-                          </button>
-                        </div>
-                        <span className="text-slate-400 text-[11px] block truncate max-w-[160px]" title={st.schoolName || st.section}>
-                          {st.schoolName || (st.section ? `Sec: ${st.section}` : 'DepEd Davao Oriental')}
-                        </span>
-                      </td>
-
-                      <td className="py-3.5 px-3">
-                        <span className="inline-flex items-center gap-1 text-emerald-700 font-bold">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                          {bridgesCount} Restored
-                        </span>
-                      </td>
-
-                      <td className="py-3.5 px-3 font-mono">
-                        {avg > 0 ? (
-                          <span
-                            className={
-                              avg >= 75 ? 'text-emerald-600 font-bold' : 'text-amber-600 font-bold'
-                            }
-                          >
-                            {avg}%
-                          </span>
-                        ) : (
-                          <span className="text-slate-300">—</span>
-                        )}
-                      </td>
-
-                      <td className="py-3.5 px-3">
-                        <span className="text-slate-700 font-medium">
-                          {st.writingSubmissions?.length || 0} essays
-                        </span>
-                      </td>
-
-                      <td className="py-3.5 px-3 font-mono font-bold text-amber-600">
-                        {st.points.toLocaleString()} pts
-                      </td>
-
-                      <td className="py-3.5 px-3">
-                        {st.isActive ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-                            Active
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-200 px-2 py-0.5 rounded-full">
-                            Deactivated
-                          </span>
-                        )}
-                      </td>
-
-                      <td className="py-3.5 px-3 text-right">
-                        <div className="flex items-center justify-end gap-1.5">
+                  const rosterActions = (
+                        <div className="flex flex-wrap items-center gap-2 xl:justify-end [&>button]:min-h-11 [&>button]:min-w-11">
                           <button
                             onClick={() => handleOpenEditStudentModal(st)}
                             className="p-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer"
@@ -1329,7 +1286,85 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
                           >
                             {st.isActive ? <UserMinus className="w-3.5 h-3.5" /> : <UserCheck className="w-3.5 h-3.5" />}
                           </button>
+                          <LearnerFlag id={st.id} />
                         </div>
+                  );
+                  return (
+                    <tr role="row" key={st.id} className="hover:bg-slate-50/80 transition">
+                      <td role="cell" data-roster-label="Learner" className="py-3.5 px-3">
+                        <div className="font-bold text-slate-900 text-xs">{st.name}</div>
+                        <div className="text-[11px] text-slate-600 font-mono">
+                          LRN: {st.learnerId} • @{st.username}
+                        </div>
+                      </td>
+
+                      <td role="cell" data-roster-label="Grade and section" className="py-3.5 px-3">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-semibold text-slate-800">Grade {st.gradeLevel}</span>
+                          <button
+                            type="button"
+                            onClick={() => handleOpenEditStudentModal(st)}
+                            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition cursor-pointer"
+                            title="Change student grade level, verify LRN & school"
+                          >
+                            <Edit className="w-2.5 h-2.5 text-amber-700" />
+                            Change
+                          </button>
+                        </div>
+                        <span className="text-slate-400 text-[11px] block truncate max-w-[160px]" title={st.schoolName || st.section}>
+                          {st.section || st.schoolName || 'DepEd Davao Oriental'}
+                        </span>
+                      </td>
+
+                      <td role="cell" data-roster-label="Bridges restored" className="py-3.5 px-3">
+                        <span className="inline-flex items-center gap-1 text-emerald-700 font-bold">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                          {bridgesCount} Restored
+                        </span>
+                      </td>
+
+                      <td role="cell" data-roster-label="Quiz average" className="py-3.5 px-3 font-mono">
+                        {avg > 0 ? (
+                          <span
+                            className={
+                              avg >= 75 ? 'text-emerald-600 font-bold' : 'text-amber-600 font-bold'
+                            }
+                          >
+                            {avg}%
+                          </span>
+                        ) : (
+                          <span className="text-slate-300">—</span>
+                        )}
+                      </td>
+
+                      <td role="cell" data-roster-label="Writing" className="py-3.5 px-3">
+                        <span className="text-slate-700 font-medium">
+                          {st.writingSubmissions?.length || 0} essays
+                        </span>
+                      </td>
+
+                      <td role="cell" data-roster-label="XP" className="py-3.5 px-3 font-mono font-bold text-amber-600">
+                        {st.points.toLocaleString()} pts
+                      </td>
+
+                      <td role="cell" data-roster-label="Status" className="py-3.5 px-3">
+                        {st.isActive ? (
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                            Active
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-200 px-2 py-0.5 rounded-full">
+                            Deactivated
+                          </span>
+                        )}
+                      </td>
+
+                      <td role="cell" data-roster-label="Actions" className="py-3.5 px-3 text-right">
+                        <details className="xl:hidden">
+                          <summary className="min-h-11 cursor-pointer rounded-lg bg-sky-50 px-3 py-2 text-sm font-semibold text-sky-900">Actions for {st.name}</summary>
+                          <div className="mt-2">{rosterActions}</div>
+                        </details>
+                        <div className="hidden xl:block">{rosterActions}</div>
                       </td>
                     </tr>
                   );
@@ -2651,7 +2686,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
 
       {/* Student Drill-Down Performance Modal */}
       {selectedStudentForDrillDown && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <ViewportOverlay className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lq-woven-card lq-woven-pad-6 bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center gap-3">
@@ -2821,54 +2856,38 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </ViewportOverlay>
       )}
 
       {/* Add Student Modal */}
       {showAddStudentModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="lq-woven-card lq-woven-pad-6 bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl border border-slate-200">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-lg font-bold font-display text-slate-900 flex items-center gap-2">
-                <UserPlus className="w-5 h-5 text-indigo-600" />
-                Enroll New Student Learner
-              </h3>
-              <button
-                onClick={() => setShowAddStudentModal(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <form onSubmit={handleCreateStudent} className="space-y-4 text-xs">
+        <ResponsiveDialog title="Enroll student" onClose={() => setShowAddStudentModal(false)}
+          footer={<>
+            <button type="button" onClick={() => setShowAddStudentModal(false)}
+              className="min-h-11 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800">Cancel</button>
+            <button form="teacher-enrollment-form" type="submit" disabled={enrollmentSubmitting}
+              className="min-h-11 rounded-lg bg-sky-800 px-4 text-sm font-semibold text-white disabled:opacity-60">
+              {enrollmentSubmitting ? 'Submitting…' : 'Enroll student'}
+            </button>
+          </>}>
+            <form onSubmit={handleCreateStudent} id="teacher-enrollment-form" className="space-y-4 text-sm [&_input]:min-h-11 [&_input]:text-base [&_select]:text-base">
               {stuModalError && (
                 <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
-                  <span>{stuModalError}</span>
+                  <span role="alert">{stuModalError}</span>
                 </div>
               )}
 
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">Full Name</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Juan De La Cruz"
-                  value={newStuName}
-                  onChange={(e) => setNewStuName(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium"
-                />
-              </div>
+              <RegistrationIdentityFields role="student" enrollment value={newStuIdentity} onChange={setNewStuIdentity} />
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1 flex items-center justify-between">
+                <label htmlFor="teacher-enroll-email" className="block font-bold text-slate-700 mb-1 flex items-center justify-between">
                   <span>Student Email Address <span className="text-rose-500">*</span></span>
                   <span className="text-[10px] text-sky-600 font-semibold flex items-center gap-1">
                     <Mail className="w-3 h-3" /> Password Recovery
                   </span>
                 </label>
-                <input
+                <input id="teacher-enroll-email"
                   type="email"
                   required
                   placeholder="e.g. student@gmail.com or deped email"
@@ -2879,12 +2898,13 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label htmlFor="teacher-enroll-lrn" className="block font-bold text-slate-700 mb-1">
                   Learner Reference Number (LRN - 12 digits)
                 </label>
-                <input
+                <input id="teacher-enroll-lrn"
                   type="text"
                   required
+                  inputMode="numeric"
                   placeholder="129485080001"
                   value={newStuLearnerId}
                   onChange={(e) => setNewStuLearnerId(e.target.value)}
@@ -2901,10 +2921,10 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
                   </select>
                 </label>
               ) : (
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[440px]:grid-cols-2">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Enrolled Grade Level</label>
-                  <select
+                  <label htmlFor="teacher-enroll-grade" className="block font-bold text-slate-700 mb-1">Enrolled Grade Level</label>
+                  <select id="teacher-enroll-grade"
                     value={newStuGrade}
                     onChange={(e) => setNewStuGrade(Number(e.target.value) as GradeLevel)}
                     className="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium"
@@ -2916,8 +2936,8 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Class Section</label>
-                  <input
+                  <label htmlFor="teacher-enroll-section" className="block font-bold text-slate-700 mb-1">Class Section</label>
+                  <input id="teacher-enroll-section"
                     type="text"
                     required
                     placeholder="Rizal / Bonifacio"
@@ -2930,10 +2950,10 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
 
               )}
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[440px]:grid-cols-2">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Username</label>
-                  <input
+                  <label htmlFor="teacher-enroll-username" className="block font-bold text-slate-700 mb-1">Username</label>
+                  <input id="teacher-enroll-username"
                     type="text"
                     required
                     placeholder="juan.delacruz"
@@ -2943,8 +2963,8 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Default Password</label>
-                  <input
+                  <label htmlFor="teacher-enroll-password" className="block font-bold text-slate-700 mb-1">Default Password</label>
+                  <input id="teacher-enroll-password"
                     type="password"
                     required
                     placeholder="password123"
@@ -2955,29 +2975,13 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
                 </div>
               </div>
 
-              <div className="pt-2 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowAddStudentModal(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition cursor-pointer"
-                >
-                  Enroll Student
-                </button>
-              </div>
             </form>
-          </div>
-        </div>
+        </ResponsiveDialog>
       )}
 
       {/* Review & Verify Student Modal */}
       {verifyingStudent && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+        <ViewportOverlay className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
           <div className="lq-woven-card lq-woven-pad-6 bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2.5">
@@ -3139,12 +3143,12 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
               </div>
             </form>
           </div>
-        </div>
+        </ViewportOverlay>
       )}
 
       {/* Reject / Flag Student Modal */}
       {rejectingStudent && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+        <ViewportOverlay className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
           <div className="lq-woven-card lq-woven-pad-6 bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-rose-200 space-y-4">
             <div className="flex items-center justify-between border-b border-rose-100 pb-3">
               <div className="flex items-center gap-2 text-rose-700 font-bold text-base">
@@ -3232,12 +3236,12 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </ViewportOverlay>
       )}
 
       {/* Teacher Action: Change Student Grade Level & School / LRN Verification Modal */}
       {editingStudent && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <ViewportOverlay className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lq-woven-card lq-woven-pad-6 bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl border border-slate-200 animate-in fade-in zoom-in duration-150">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-3">
@@ -3431,7 +3435,7 @@ export const TeacherDashboardView: React.FC<TeacherDashboardViewProps> = ({
               </div>
             </form>
           </div>
-        </div>
+        </ViewportOverlay>
       )}
     </div>
   );

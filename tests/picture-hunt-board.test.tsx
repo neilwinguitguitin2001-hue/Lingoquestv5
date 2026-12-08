@@ -120,7 +120,7 @@ test('legacy labels without authored artwork render as readable answer choices',
   ...question,sourceGraphic:undefined,contextSentence:'Read this caption.',pictureOptions:[option],
  }}/>);
  assert.match(html,/Edited statement/);
- assert.match(html,/data-hunt-question-art="format"/);
+ assert.doesNotMatch(html,/data-hunt-question-art="format"/);
  assert.doesNotMatch(html.split("<fieldset")[1],/Inspect pictures|data-picture-scene/);
 });
 
@@ -154,7 +154,7 @@ test('all visible answers have comparable artwork or remain text, regardless of 
 });
 
 
-test('every issue-classification clue has a scene and the wallet shows the evidence before grading', () => {
+test('issue-classification clues show their original source without inferred scenery', () => {
  const module = PDF_MODULES.find(item => item.id === 'g8-q3-m3')!;
  const bank = buildRevisedQuiz(module).filter(item => item.type === 'pictureHunt');
  for (const level of ['easy', 'moderate', 'hard']) {
@@ -167,12 +167,12 @@ test('every issue-classification clue has a scene and the wallet shows the evide
    const scene = pictureHuntScenario(notice.title, notice.message);
    assert.ok(scene, notice.title);
    const html = renderToStaticMarkup(<PictureHuntBoard {...props} question={item} />);
-   assert.match(html, new RegExp(`data-hunt-scenario="${scene}"`));
-   assert.match(html, /media\/picture-hunt\/coastal-clue-scenes\.webp/);
+   assert.doesNotMatch(html, /data-hunt-scenario|coastal-clue-scenes\.webp/);
+
    assert.doesNotMatch(html, /> Correct|The emphasis is on honesty/);
    if (notice.title === 'Found wallet') {
-    assert.match(html, /An open wallet with an owner card/);
-    assert.match(html, /Choose a caption or answer/);
+    assert.match(html, /wallet/i);
+    assert.match(html, /Choose an answer/);
    }
   }
  }
@@ -210,24 +210,24 @@ test('written observations supply actual proportional bars while claims on the s
  assert.equal(pictureHuntNoticeEvidence('Book return cart','Moving the cart near the door reduced late returns.'),undefined);
 });
 
-test('main artwork is required for prompt-only questions and empty source graphics', () => {
+test('prompt-only questions do not receive placeholder artwork', () => {
  const base = {...question, sourceGraphic:undefined, sourceImageUrl:undefined, contextSentence:undefined};
  for (const item of [base, {...base, sourceGraphic:{type:'diagram' as const, page:1}}]) {
   const html = renderToStaticMarkup(<PictureHuntBoard {...props} question={item}/>);
   const evidence = html.split('<fieldset')[0];
-  assert.match(evidence, /data-hunt-question-art="format"/);
-  assert.match(evidence, /media\/picture-hunt\/coastal-clue-formats\.webp/);
+  assert.doesNotMatch(evidence, /data-hunt-question-art|coastal-clue-formats/);
+
   assert.doesNotMatch(evidence, /Correct|<mark/);
  }
 });
 
-test('fallback art matches the clue format and keeps the original text visible', () => {
+test('paired notes keep the original text visible without fallback artwork', () => {
  const message = 'Note A: The event starts at nine. Note B: Volunteers should arrive before eight.';
  const item = {...question, contextSentence:undefined, sourceGraphic:{
   type:'diagram' as const, page:1, quizVisual:{kind:'notice' as const,title:'Event notices',message},
  }};
  const html = renderToStaticMarkup(<PictureHuntBoard {...props} question={item}/>);
- assert.match(html,/data-hunt-question-art="format" data-hunt-art-format="sources"/);
+ assert.doesNotMatch(html,/data-hunt-question-art="format"/);
  assert.match(html, /The event starts at nine/);
  assert.match(html, /Volunteers should arrive before eight/);
 });
@@ -238,4 +238,21 @@ test('a question image takes priority over fallback artwork and keeps the clue t
  assert.match(html, /data-hunt-question-art="image"/);
  assert.match(html, /Read the sky/);
  assert.doesNotMatch(html,/data-hunt-question-art="format"/);
+});
+
+test('numeric chart questions use answer choices and location tasks use diagram targets', () => {
+ const module = PDF_MODULES.find(item => item.id === 'g8-q2-m1')!;
+ const questions = buildRevisedQuiz(module).filter(item => item.type === 'pictureHunt');
+ const adventure = questions.find(item => item.prompt.startsWith('How many Adventure books'));
+ assert.ok(adventure);
+ const chart = renderToStaticMarkup(<PictureHuntBoard {...props} question={adventure}/>);
+ assert.match(chart, /type="radio" aria-label="12"/);
+ assert.doesNotMatch(chart, /data-hunt-direct-answer|aria-label="Adventure"/);
+
+ const location = questions.find(item => item.prompt.startsWith('Select the place directly above'));
+ assert.ok(location);
+ const map = renderToStaticMarkup(<PictureHuntBoard {...props} question={location}/>);
+ assert.match(map, /data-hunt-direct-answer/);
+ assert.match(map, /aria-label="Library"/);
+ assert.doesNotMatch(map, /type="radio"/);
 });

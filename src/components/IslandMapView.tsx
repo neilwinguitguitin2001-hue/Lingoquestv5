@@ -1,3 +1,6 @@
+import { useStaffQuizBank } from '../hooks/useStaffQuizBank';
+import { ResponsiveDialog } from './ResponsiveDialog';
+import { AnswerKeyList } from './AnswerKeyCard';
 import React, { useState, useEffect } from 'react';
 import {
   ArrowLeft,
@@ -18,7 +21,6 @@ import {
   Search,
   Sparkles,
   Trophy,
-  X,
 } from 'lucide-react';
 import {
   GradeLevel,
@@ -33,6 +35,8 @@ import { isStudentModuleUnlocked, isModuleFullyCompleted } from '../utils/progre
 import { soundFX } from '../utils/soundEffects';
 import { InteractiveIslandMap } from './InteractiveIslandMap';
 import { InabelStrip } from './InabelStrip';
+
+const previewGrades: GradeLevel[] = [7, 8, 9, 10];
 
 interface IslandMapViewProps {
   student: StudentAccount;
@@ -76,6 +80,8 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
   const handleGradeChange = (grade: GradeLevel) => {
     soundFX.playClick();
     setPreviewGrade(grade);
+    setSelectedQuarterFilter('all');
+    setSearchQuery('');
     onSelectGrade?.(grade);
   };
 
@@ -85,6 +91,7 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
 
   // Inspector modal state for faculty/admin quick review
   const [inspectingModule, setInspectingModule] = useState<Module | null>(null);
+  const publishedAnswers = useStaffQuizBank(inspectingModule?.id);
   const [inspectingGameFilter, setInspectingGameFilter] = useState<QuizGameType | 'all'>('all');
 
   // Filter modules strictly according to the active / previewed grade level
@@ -107,9 +114,9 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
     return isModuleFullyCompleted(mod, student);
   };
 
-  const currentQuestModule =
-    gradeModules.find((m) => isModuleUnlocked(m) && !isBridgeRestoredForModule(m)) ||
-    gradeModules[gradeModules.length - 1];
+  const currentQuestModule = isPreviewMode ? undefined : (
+    gradeModules.find((m) => isModuleUnlocked(m) && !isBridgeRestoredForModule(m)) ?? gradeModules.at(-1)
+  );
 
   const restoredBridgesCount = gradeModules.filter((m) => isBridgeRestoredForModule(m)).length;
 
@@ -178,110 +185,84 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
     else if (station.id === 'q4-pujada') setSelectedQuarterFilter(4);
   };
 
+  const query = searchQuery.trim().toLowerCase();
+  const matchesModuleFilters = (module: Module) => visibleQuarters.includes(module.quarter) && (
+    !query || module.title.toLowerCase().includes(query) ||
+    module.lessonContent.melcCompetency.toLowerCase().includes(query) ||
+    String(module.pdfLesson?.sourceNumber || module.moduleNumber).includes(query)
+  );
+
+  const moduleFilters = (
+    <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
+      {/* Search Input for fast module discovery */}
+      <div className="relative w-full sm:w-auto">
+        <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+        <input
+          aria-label="Search modules or competencies"
+          type="text"
+          placeholder="Search modules or competencies..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="min-h-11 pl-8 pr-7 py-1.5 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-sky-500 w-full sm:w-60"
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            aria-label="Clear module search"
+            onClick={() => setSearchQuery('')}
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 hover:text-slate-700"
+          >
+            ✕
+          </button>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg">
+        <button
+          type="button"
+          aria-pressed={selectedQuarterFilter === 'all'}
+          onClick={() => {
+            soundFX.playClick();
+            setSelectedQuarterFilter('all');
+          }}
+          className={`min-h-11 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+            selectedQuarterFilter === 'all'
+              ? 'bg-white text-slate-900 shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          {isPreviewMode ? 'All islands' : `All 4 Islands (${gradeModules.length} Modules)`}
+        </button>
+        {quarters.map((q) => {
+          const qIsland = getDavaoOrientalIsland(q);
+          const qModsCount = gradeModules.filter((m) => m.quarter === q).length;
+          return (
+            <button
+              key={q}
+              type="button"
+              aria-pressed={selectedQuarterFilter === q}
+              onClick={() => {
+                soundFX.playClick();
+                setSelectedQuarterFilter(q);
+              }}
+              className={`min-h-11 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                selectedQuarterFilter === q
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+              title={`${qIsland.name} (${qIsland.municipality}) · ${qModsCount} Modules`}
+            >
+              Q{q}: {qIsland.name.replace(' Island', '')}{!isPreviewMode && ` (${qModsCount} ${qModsCount === 1 ? 'Mod' : 'Mods'})`}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   return (
     <div className="lq-view">
-      {/* Top Banner when in Faculty or Administrator Preview Mode */}
-      {isPreviewMode && (
-        <div className="bg-gradient-to-r from-[#0A192F] via-[#0F3460] to-[#1E3E62] text-white p-5 rounded-2xl border border-sky-500/30 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in">
-          <div className="flex items-start gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 font-bold shadow-md">
-              <Compass className="w-6 h-6 text-slate-950" />
-            </div>
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-400 text-slate-950">
-                  {previewRole === 'teacher' ? 'Faculty Preview Mode' : 'Division Admin Preview Mode'}
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-sky-200 border border-white/20">
-                  Curriculum Inspection · Grades 7 to 10
-                </span>
-              </div>
-              <h2 className="text-base sm:text-lg font-black font-display tracking-tight text-white">
-                DepEd Davao Oriental Archipelago Map & Quiz Explorer
-              </h2>
-              <p className="text-xs text-slate-200 leading-relaxed max-w-3xl">
-                You can preview and test all lessons, view island bridges, and check all five-question quiz sets across all four grade levels (7, 8, 9, and 10). Sequential progression locks are bypassed.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            {onReturnToDashboard && (
-              <button
-                type="button"
-                onClick={() => {
-                  soundFX.playClick();
-                  onReturnToDashboard();
-                }}
-                className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 shadow-sm transition cursor-pointer flex items-center gap-1.5"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>{previewRole === 'teacher' ? 'Return to Classroom Dashboard' : 'Return to Admin Console'}</span>
-              </button>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Grade Level Selector for Faculty & Admin Preview */}
-      {isPreviewMode && (
-        <div className="bg-white border-2 border-[#231F20] linocut-card rounded-3xl overflow-hidden">
-          <InabelStrip variant="amber" label="Curriculum Archipelago Selector • Grades 7–10" />
-          <div className="p-5 space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div className="flex items-center gap-2">
-              <GraduationCap className="w-5 h-5 text-blue-600" />
-              <span className="text-xs font-black uppercase tracking-wider text-slate-800">
-                Select Grade Level Archipelago to Preview:
-              </span>
-            </div>
-            <span className="text-xs text-slate-500 font-medium">
-              Click any grade level to inspect island modules, lessons, and five-question quiz suites
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {[
-              { grade: 7 as GradeLevel, title: 'Grade 7 Archipelago', desc: 'Analogy & Philippine Lit' },
-              { grade: 8 as GradeLevel, title: 'Grade 8 Archipelago', desc: 'Afro-Asian & Context Clues' },
-              { grade: 9 as GradeLevel, title: 'Grade 9 Archipelago', desc: 'Anglo-American & Modals' },
-              { grade: 10 as GradeLevel, title: 'Grade 10 Archipelago', desc: 'World Lit & Argumentation' },
-            ].map(({ grade: g, title, desc }) => {
-              const isSelected = activeGrade === g;
-              const count = modules.filter((m) => m.gradeLevel === g).length;
-              return (
-                <button
-                  key={g}
-                  type="button"
-                  onClick={() => handleGradeChange(g)}
-                  className={`p-3 rounded-2xl text-left transition flex flex-col justify-between gap-1.5 cursor-pointer border ${
-                    isSelected
-                      ? 'bg-blue-600 text-white shadow-md border-blue-600 ring-2 ring-blue-500/30'
-                      : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black tracking-tight">{title}</span>
-                    <span
-                      className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                        isSelected ? 'bg-blue-800 text-sky-200' : 'bg-slate-200 text-slate-700'
-                      }`}
-                    >
-                      {count} Mods
-                    </span>
-                  </div>
-                  <span className={`text-[11px] truncate ${isSelected ? 'text-blue-100' : 'text-slate-500'}`}>
-                    {desc}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          </div>
-        </div>
-      )}
-
-      <section className="bg-white border-2 border-[#231F20] linocut-card rounded-xl overflow-hidden">
+      {!isPreviewMode && <section className="bg-white border-2 border-[#231F20] linocut-card rounded-xl overflow-hidden">
         <InabelStrip
           variant="royal"
           label={`Grade ${activeGrade} English Archipelago Map • Davao Oriental`}
@@ -294,15 +275,13 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
               <span className="font-semibold text-sky-800">Grade {activeGrade} Curriculum</span>
               <span aria-hidden="true">·</span>
               <span>
-                {isPreviewMode
-                  ? `Inspector: ${student.name} (${previewRole === 'teacher' ? 'Teacher' : 'Administrator'})`
-                  : `Learner: ${student.name}${student.schoolName ? ` • ${student.schoolName}` : student.section ? ` (${student.section})` : ''}`}
+                Learner: {student.name}{student.schoolName ? ` • ${student.schoolName}` : student.section ? ` (${student.section})` : ''}
               </span>
               <span aria-hidden="true">·</span>
               <span>LRN {student.learnerId}</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums font-semibold text-sky-700">
-                {isPreviewMode ? 'Inspection Mode (All Unlocked)' : `${restoredBridgesCount} / ${gradeModules.length} Bridges Restored`}
+                {restoredBridgesCount} / {gradeModules.length} Bridges Restored
               </span>
             </div>
             <h1 data-guide-target="islands" className="text-2xl sm:text-3xl font-bold text-slate-900 font-display mt-1.5 flex items-center gap-3">
@@ -312,16 +291,14 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
               </span>
             </h1>
             <p className="text-sm text-slate-600 mt-1 max-w-2xl">
-              {isPreviewMode
-                ? `Exploring all modules and five-question quizzes for Grade ${activeGrade} aligned with DepEd MELCs. Select any module to preview the interactive lesson or launch the quiz simulation.`
-                : `Complete each module’s interactive lesson and pass the gamified quiz (75%+) to restore the broken bridge and unlock the next destination on your Grade ${activeGrade} journey.`}
+              Complete each module’s interactive lesson and pass the gamified quiz (75%+) to restore the broken bridge and unlock the next destination on your Grade {activeGrade} journey.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
             <div className="flex items-center gap-2 px-3.5 py-2.5 bg-sky-50 border border-sky-200 rounded-xl text-xs font-bold text-sky-900 shadow-xs">
               <GraduationCap className="w-4 h-4 text-sky-600" />
-              <span>{isPreviewMode ? `Previewing Grade Level: Grade ${activeGrade}` : `Enrolled Grade Level: Grade ${activeGrade}`}</span>
+              <span>Enrolled Grade Level: Grade {activeGrade}</span>
               {student.section && (
                 <span className="text-sky-700 font-semibold">• {student.section}</span>
               )}
@@ -354,79 +331,40 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
-            {/* Search Input for fast module discovery */}
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search modules or competencies..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-sky-500 w-48 sm:w-60"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 hover:text-slate-700"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg">
-              <button
-                type="button"
-                onClick={() => {
-                  soundFX.playClick();
-                  setSelectedQuarterFilter('all');
-                }}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                  selectedQuarterFilter === 'all'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                All 4 Islands ({gradeModules.length} Modules)
-              </button>
-              {quarters.map((q) => {
-                const qIsland = getDavaoOrientalIsland(q);
-                const qModsCount = gradeModules.filter((m) => m.quarter === q).length;
-                return (
-                  <button
-                    key={q}
-                    type="button"
-                    onClick={() => {
-                      soundFX.playClick();
-                      setSelectedQuarterFilter(q);
-                    }}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                      selectedQuarterFilter === q
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                    title={`${qIsland.name} (${qIsland.municipality}) · ${qModsCount} Modules`}
-                  >
-                    Q{q}: {qIsland.name.replace(' Island', '')} ({qModsCount} {qModsCount === 1 ? 'Mod' : 'Mods'})
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          {moduleFilters}
         </div>
         </div>
-      </section>
+      </section>}
 
       {/* Interactive Davao Oriental Archipelago Map with Morning Sky & Ocean Waves */}
       <div className="bg-slate-900/95 rounded-3xl border-2 border-[#231F20] linocut-card overflow-hidden animate-fade-in">
-        <InabelStrip
-          variant="amber"
-          label={`Davao Oriental Archipelago Map • Grade ${activeGrade}`}
-          rightText="Interactive Island Selector"
+        <InabelStrip variant="amber"
+          label={isPreviewMode ? undefined : `Davao Oriental Archipelago Map • Grade ${activeGrade}`}
+          rightText={isPreviewMode ? undefined : 'Interactive Island Selector'}
         />
         <div className="p-3 sm:p-4">
+        {isPreviewMode ? (
+          <header className="flex flex-wrap items-end justify-between gap-3 px-1 pb-4 text-white">
+            <div>
+              <div className="mb-1 w-fit rounded-md bg-sky-100/10 px-2 py-1 text-xs font-semibold text-sky-100">Preview mode</div>
+              <h1 className="font-display text-2xl font-bold sm:text-3xl">Grade {activeGrade} English Island Map</h1>
+              <p className="mt-1 text-sm text-slate-300">Select an island to see its modules.</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <select aria-label="Preview grade" value={activeGrade}
+                onChange={event => handleGradeChange(Number(event.target.value) as GradeLevel)}
+                className="min-h-11 rounded-xl border border-slate-500 bg-slate-900 px-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-sky-300">
+                {previewGrades.map(grade => <option value={grade} key={grade}>Grade {grade}</option>)}
+              </select>
+              {onReturnToDashboard && (
+                <button type="button" onClick={onReturnToDashboard}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-500 px-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-sky-300">
+                  <ArrowLeft size={16} aria-hidden="true" /> Return to Dashboard
+                </button>
+              )}
+            </div>
+          </header>
+        ) : (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2 text-xs border-b border-sky-950/80 mb-3">
           <div className="flex items-center gap-2 text-white">
             <Compass className="w-4 h-4 text-amber-400" />
@@ -438,15 +376,37 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
             Click any island to filter its modules and bridge restoration quest
           </span>
         </div>
+        )}
         <InteractiveIslandMap
           activeIslandId={activeMapIslandId}
           onSelectIsland={handleMapSelectIsland}
           interactive={true}
           writingDiscovery={isPreviewMode ? 'preview' : onOpenWritingLab}
+          showCards={!isPreviewMode}
           mode={isPreviewMode ? 'admin' : 'student'}
         />
         </div>
       </div>
+
+      {isPreviewMode && (
+        <section aria-labelledby="staff-map-modules" className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-200 pb-4" role="group" aria-label="Grades">
+            <span className="text-sm font-semibold text-slate-700">Browse by grade</span>
+            <div className="flex flex-wrap gap-2">
+              {previewGrades.map(grade => (
+                <button key={grade} type="button" aria-pressed={activeGrade === grade}
+                  onClick={() => handleGradeChange(grade)}
+                  className={`min-h-11 rounded-lg border px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-sky-700 ${activeGrade === grade
+                    ? 'border-sky-900 bg-sky-900 text-white' : 'border-slate-200 bg-slate-50 text-slate-800 hover:bg-sky-50'}`}>
+                  Grade {grade}
+                </button>
+              ))}
+            </div>
+          </div>
+          <h2 id="staff-map-modules" className="font-display text-xl font-bold text-slate-950">Modules</h2>
+          {moduleFilters}
+        </section>
+      )}
 
       {lockedNoticeModule && (
         <div
@@ -487,18 +447,17 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
         </div>
       )}
 
-      <div className="lq-view">
+      {isPreviewMode && !gradeModules.some(matchesModuleFilters) && (
+        <p role="status" className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
+          No modules match these filters.
+        </p>
+      )}
+      <div className={isPreviewMode ? 'space-y-4 sm:space-y-6' : 'lq-view'}>
         {visibleQuarters.map((quarterNum) => {
           const rawQuarterModules = gradeModules.filter((m) => m.quarter === quarterNum);
           if (rawQuarterModules.length === 0) return null;
 
-          const quarterModules = rawQuarterModules.filter((m) =>
-            searchQuery.trim()
-              ? m.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                m.lessonContent.melcCompetency.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                String(m.pdfLesson?.sourceNumber || m.moduleNumber).toLowerCase().includes(searchQuery.trim().toLowerCase())
-              : true
-          );
+          const quarterModules = rawQuarterModules.filter(matchesModuleFilters);
           if (quarterModules.length === 0 && searchQuery.trim()) return null;
 
           const islandInfo = getDavaoOrientalIsland(quarterNum);
@@ -520,9 +479,14 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
               <InabelStrip
                 variant={quarterNum === 1 ? 'royal' : quarterNum === 2 ? 'amber' : quarterNum === 3 ? 'emerald' : 'indigo'}
                 label={`Quarter ${quarterNum} Island • ${islandInfo?.municipality}`}
-                rightText={`${restoredInQuarter}/${rawQuarterModules.length} Modules Passed`}
+                rightText={isPreviewMode ? undefined : `${restoredInQuarter}/${rawQuarterModules.length} Modules Passed`}
               />
-              <div className="relative bg-gradient-to-r from-sky-900 via-sky-800 to-teal-900 text-white p-6">
+              {isPreviewMode ? (
+                <div className="flex flex-wrap items-baseline justify-between gap-2 bg-[#0b2945] px-5 py-4 text-white">
+                  <h3 className="font-display text-xl font-bold">{islandName}</h3>
+                  <span className="text-sm text-sky-100">{quarterModules.length} {quarterModules.length === 1 ? 'module' : 'modules'}</span>
+                </div>
+              ) : <div className="relative bg-gradient-to-r from-sky-900 via-sky-800 to-teal-900 text-white p-6">
                 <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-xs text-sky-200">
@@ -585,17 +549,17 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
                     </div>
                   </div>
                 </div>
-              </div>
+              </div>}
 
               <div className="p-6 bg-gradient-to-b from-sky-50/50 to-white">
                 <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
                   {quarterModules.map((mod, idx) => {
                     const unlocked = isModuleUnlocked(mod);
-                    const bridgeRestored = isBridgeRestoredForModule(mod);
+                    const bridgeRestored = !isPreviewMode && isBridgeRestoredForModule(mod);
                     const modProg = student.progressByModule[mod.id];
                     const bestScore = modProg?.bestScorePercent ?? 0;
                     const lessonDone = Boolean(modProg?.lessonCompleted || bridgeRestored);
-                    const isCurrentQuest = currentQuestModule?.id === mod.id;
+                    const isCurrentQuest = !isPreviewMode && currentQuestModule?.id === mod.id;
 
                     return (
                       <div key={mod.id} className="flex flex-col justify-between relative">
@@ -673,7 +637,7 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
                               <span className="tabular-nums">Pass: {mod.requiredPassingScore}%</span>
                             </div>
 
-                            <div className="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs">
+                            {!isPreviewMode && <div className="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs">
                               <div className="flex items-center justify-between text-slate-600">
                                 <span>1. Interactive Lesson</span>
                                 <span className="font-mono font-semibold">
@@ -686,10 +650,10 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
                                   {bestScore > 0 ? `Best: ${bestScore}%` : 'Not Attempted'}
                                 </span>
                               </div>
-                            </div>
+                            </div>}
                           </div>
 
-                          <div className="mt-4 pt-3 border-t border-slate-100">
+                          {!isPreviewMode && <div className="mt-4 pt-3 border-t border-slate-100">
                             <div className="flex items-center justify-between text-xs mb-1.5">
                               <span className="text-slate-500 font-medium">
                                 {idx < quarterModules.length - 1
@@ -783,7 +747,7 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
                                 </svg>
                               )}
                             </div>
-                          </div>
+                          </div>}
 
                           <div className="mt-4 grid grid-cols-2 gap-2">
                             <button
@@ -819,7 +783,7 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
                               }`}
                             >
                               <Play className={`w-3.5 h-3.5 ${isPreviewMode ? 'text-amber-600' : ''}`} />
-                              <span>{isPreviewMode ? 'Preview Quiz' : 'Start Quiz'}</span>
+                              <span>{isPreviewMode ? 'Play as student' : 'Start Quiz'}</span>
                             </button>}
                             {!isPreviewMode && !lessonDone && <p className="col-span-2 text-xs text-slate-600">Finish the lesson to unlock its quiz.</p>}
                           </div>
@@ -836,7 +800,7 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
                               title="Quick inspect all verified source questions, answers, and MELC competency"
                             >
                               <Eye className="w-3.5 h-3.5 text-amber-700" />
-                              <span>Quick Check Answers & Questions ({mod.quizQuestions?.length || 0} Qs)</span>
+                              <span>View Answers</span>
                             </button>
                           )}
                           </div>
@@ -853,198 +817,35 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
 
       {/* Quick Quiz & Answer Key Inspection Modal */}
       {inspectingModule && canInspectQuiz(inspectingModule) && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-hidden linocut-card border-2 border-[#231F20] flex flex-col animate-scale-up">
-            <InabelStrip
-              variant="amber"
-              label={`Curriculum Inspector • Grade ${inspectingModule.gradeLevel} ${sourceLabel(inspectingModule)}`}
-              rightText={`${inspectingModule.quizQuestions?.length || 0} Questions`}
-            />
-            {/* Modal Header */}
-            <div className="p-6 bg-gradient-to-r from-[#0A192F] via-[#0F3460] to-[#1E3E62] text-white flex items-start justify-between gap-4">
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-400 text-slate-950">
-                    Grade {inspectingModule.gradeLevel} · Quarter {inspectingModule.quarter} {sourceLabel(inspectingModule)}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-sky-200 border border-white/20">
-                    {inspectingModule.islandName || getDavaoOrientalIsland(inspectingModule.quarter)?.name}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                    Passing: {inspectingModule.requiredPassingScore}%
-                  </span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-black font-display text-white">
-                  {inspectingModule.title}
-                </h3>
-                <p className="text-xs text-sky-200">
-                  DepEd MELC: <strong>{inspectingModule.lessonContent.melcCompetency}</strong>
-                </p>
+        <ResponsiveDialog wide title="Quiz answers" subtitle={`Grade ${inspectingModule.gradeLevel} · Quarter ${inspectingModule.quarter}`}
+          onClose={() => setInspectingModule(null)}>
+          <div className="space-y-3">
+            <h3 className="font-display text-xl font-bold text-slate-950 sm:text-2xl">{inspectingModule.title}</h3>
+            <p className="text-sm leading-relaxed text-slate-700 [overflow-wrap:anywhere]">{inspectingModule.lessonContent.melcCompetency}</p>
+            <div className="flex flex-wrap items-end gap-3">
+              <label className="grid w-full min-w-0 gap-1 text-sm font-semibold text-slate-800 sm:w-auto">
+                Game mode
+                <select value={inspectingGameFilter} onChange={event => setInspectingGameFilter(event.target.value as typeof inspectingGameFilter)}
+                  className="min-h-11 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-base">
+                  <option value="all">All questions</option>
+                  {[...new Set((publishedAnswers.questions ?? []).map(question => question.type))].map(type => (
+                    <option key={type} value={type}>{getGameLabel(type)}</option>
+                  ))}
+                </select>
+              </label>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => { setInspectingModule(null); handleModuleClick(inspectingModule, false); }}
+                  className="min-h-11 rounded-lg border border-sky-300 bg-white px-3 text-sm font-semibold text-sky-900">Preview lesson</button>
+                <button type="button" onClick={() => { setInspectingModule(null); handleModuleClick(inspectingModule, true); }}
+                  className="min-h-11 rounded-lg bg-sky-800 px-3 text-sm font-semibold text-white">Play as student</button>
               </div>
-
-              <button
-                type="button"
-                onClick={() => setInspectingModule(null)}
-                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer shrink-0"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Quick Actions Bar */}
-            <div className="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {(
-                  [
-                    { id: 'all', label: `All Questions (${inspectingModule.quizQuestions?.length || 0})` },
-                    { id: 'analogyMaster', label: 'Master Quiz (15)' },
-                    { id: 'missingPiece', label: 'Missing Piece (15)' },
-                    { id: 'crosswordGame', label: 'Crossword Game (15)' },
-                    { id: 'pictureHunt', label: 'Picture Hunt (15)' },
-                    { id: 'typeHunter', label: 'Word Hunter (15)' },
-                  ] as const
-                ).map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => {
-                      soundFX.playClick();
-                      setInspectingGameFilter(f.id);
-                    }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      inspectingGameFilter === f.id
-                        ? 'bg-blue-600 text-white shadow-xs'
-                        : 'bg-white text-slate-600 hover:bg-slate-200 border border-slate-200'
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const mod = inspectingModule;
-                    setInspectingModule(null);
-                    handleModuleClick(mod, false);
-                  }}
-                  className="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5 cursor-pointer shadow-xs"
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Preview Lesson</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const mod = inspectingModule;
-                    setInspectingModule(null);
-                    handleModuleClick(mod, true);
-                  }}
-                  className="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold rounded-lg transition flex items-center gap-1.5 cursor-pointer shadow-xs"
-                >
-                  <Play className="w-3.5 h-3.5" />
-                  <span>Simulate Quiz</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Questions List */}
-            <div className="p-6 overflow-y-auto space-y-4 flex-1">
-              {(inspectingModule.quizQuestions || [])
-                .filter((q) => (inspectingGameFilter === 'all' ? true : q.type === inspectingGameFilter))
-                .map((q, idx) => {
-                  return (
-                    <div
-                      key={q.id || idx}
-                      className="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:border-blue-300 transition-all space-y-3"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-2.5">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-black text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">
-                            Q{idx + 1}
-                          </span>
-                          <span className="text-xs font-bold text-slate-700">
-                            {getGameLabel(q.type)}
-                          </span>
-                        </div>
-                        <span className="text-[11px] font-mono text-slate-500">
-                          Time Limit: {q.timeLimitSeconds}s · Difficulty: {q.difficulty}
-                        </span>
-                      </div>
-
-                      <p className="text-sm font-bold text-slate-900 leading-snug">
-                        {q.prompt}
-                      </p>
-
-                      {(q.hint || q.contextSentence) && (
-                        <div className="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-blue-900 flex items-center gap-2">
-                          <Eye className="w-4 h-4 text-blue-600 shrink-0" />
-                          <span>Context / Clue: {q.contextSentence || q.hint}</span>
-                        </div>
-                      )}
-
-                      {/* Options & Correct Answer */}
-                      <div className="space-y-1.5">
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                          Options & Verified Key:
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {q.options?.map((opt, oIdx) => {
-                            const isCorrect =
-                              opt.trim().toLowerCase() === q.answer.trim().toLowerCase();
-                            return (
-                              <div
-                                key={oIdx}
-                                className={`p-2.5 rounded-xl text-xs font-medium border flex items-center justify-between ${
-                                  isCorrect
-                                    ? 'bg-emerald-50 border-emerald-400 text-emerald-950 font-bold ring-1 ring-emerald-400/40'
-                                    : 'bg-white border-slate-200 text-slate-700'
-                                }`}
-                              >
-                                <span className="flex items-center gap-2">
-                                  <span className="font-mono text-[10px] text-slate-400">
-                                    {String.fromCharCode(65 + oIdx)}.
-                                  </span>
-                                  <span>{opt}</span>
-                                </span>
-                                {isCorrect && (
-                                  <span className="text-[10px] font-black uppercase text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">
-                                    ✓ Key
-                                  </span>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      {/* Pedagogical Explanation */}
-                      <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950">
-                        <strong className="text-amber-900 font-bold">Answer Explanation & Rationale: </strong>
-                        <span>{q.explanation}</span>
-                      </div>
-                    </div>
-                  );
-                })}
-            </div>
-
-            {/* Modal Footer */}
-            <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-              <span className="text-xs text-slate-500">
-                DepEd Davao Oriental Curriculum Inspector · Verified Question Bank
-              </span>
-              <button
-                type="button"
-                onClick={() => setInspectingModule(null)}
-                className="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold rounded-xl transition cursor-pointer"
-              >
-                Close Inspector
-              </button>
             </div>
           </div>
-        </div>
+          {publishedAnswers.error ? <p role="alert" className="text-sm text-rose-800">{publishedAnswers.error} <button type="button" onClick={publishedAnswers.retry} className="min-h-11 underline">Retry</button></p>
+            : publishedAnswers.questions ? <AnswerKeyList key={inspectingGameFilter} moduleTitle={inspectingModule.title}
+                questions={publishedAnswers.questions.filter(question => inspectingGameFilter === 'all' || question.type === inspectingGameFilter)} />
+              : <p role="status">Loading published answers…</p>}
+        </ResponsiveDialog>
       )}
     </div>
   );

@@ -1,3 +1,6 @@
+import { useStaffQuizBank } from '../hooks/useStaffQuizBank';
+import { ResponsiveDialog } from './ResponsiveDialog';
+import { AnswerKeyList, answerModeLabels } from './AnswerKeyCard';
 import React, { useState, useMemo } from 'react';
 import {
   BookOpen,
@@ -6,13 +9,11 @@ import {
   ChevronDown,
   ChevronRight,
   ChevronUp,
-  Clock,
   Copy,
   Edit,
   Eye,
   EyeOff,
   FileCheck,
-  FileText,
   Filter,
   GraduationCap,
   HelpCircle,
@@ -84,6 +85,8 @@ export const ComprehensiveCurriculumView: React.FC<ComprehensiveCurriculumViewPr
 
   // Detail Modal state
   const [activeModuleDetail, setActiveModuleDetail] = useState<Module | null>(null);
+  const publishedAnswers = useStaffQuizBank(activeModuleDetail?.id);
+  const detailQuestions = publishedAnswers.questions ?? [];
   const [detailModalTab, setDetailModalTab] = useState<'quiz_answers' | 'lesson_content' | 'printable_sheet'>('quiz_answers');
   const [quizTypeFilter, setQuizTypeFilter] = useState<QuizGameType | 'all'>('all');
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
@@ -1077,294 +1080,58 @@ export const ComprehensiveCurriculumView: React.FC<ComprehensiveCurriculumViewPr
       {/* DEEP-DIVE MODAL FOR SELECTED MODULE */}
       {/* ---------------------------------------------------- */}
       {activeModuleDetail && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto animate-scale-in">
-            {/* Modal Header */}
-            <div
-              className="p-5 sm:p-6 text-white relative shrink-0"
-              style={{
-                backgroundColor: activeModuleDetail.islandThemeColor || '#1e3a8a',
-              }}
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/20 text-white border border-white/20">
-                      Grade {activeModuleDetail.gradeLevel} • Quarter {activeModuleDetail.quarter}
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/20 text-white/90">
-                      Module #{activeModuleDetail.moduleNumber}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-lg bg-white/10 text-white/90 text-[10px] font-bold">
-                      Topic: {activeModuleDetail.topicType.toUpperCase()}
-                    </span>
-                  </div>
-
-                  <h2 className="text-xl sm:text-2xl font-black font-display text-white mt-1">
-                    {activeModuleDetail.title}
-                  </h2>
-
-                  <div className="text-xs text-white/90 flex items-center gap-2 flex-wrap">
-                    <span className="flex items-center gap-1 font-semibold">
-                      <MapPin className="w-3.5 h-3.5" /> {activeModuleDetail.islandName}
-                    </span>
-                    <span>•</span>
-                    <span>Pass Criterion: {activeModuleDetail.requiredPassingScore}%</span>
-                    <span>•</span>
-                    <span>{activeModuleDetail.quizQuestions.length} Quiz Questions with Verified Answers</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => handleCopyAnswerKey(activeModuleDetail)}
-                    className="p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white transition"
-                    title="Copy Answer Key"
-                  >
-                    <Copy className="w-4 h-4" />
-                  </button>
-
-                  {isAdmin && onEditModule && (
-                    <button
-                      onClick={() => {
-                        const mod = activeModuleDetail;
-                        setActiveModuleDetail(null);
-                        onEditModule(mod);
-                      }}
-                      className="px-3 py-1.5 rounded-xl bg-white text-blue-900 font-bold text-xs hover:bg-blue-50 transition flex items-center gap-1.5 shadow"
-                    >
-                      <Edit className="w-3.5 h-3.5" /> Edit Module
-                    </button>
-                  )}
-
-                  <button
-                    onClick={() => setActiveModuleDetail(null)}
-                    className="p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white transition"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Tabs */}
-              <div className="flex items-center gap-2 mt-5 border-t border-white/20 pt-3">
-                <button
-                  onClick={() => {
-                    soundFX.playClick();
-                    setDetailModalTab('quiz_answers');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
-                    detailModalTab === 'quiz_answers'
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'bg-white/10 text-white hover:bg-white/20'
-                  }`}
-                >
-                  <HelpCircle className="w-3.5 h-3.5" /> Master Quiz Answer Keys ({activeModuleDetail.quizQuestions.length})
+        <ResponsiveDialog wide title="Module details"
+          subtitle={`Grade ${activeModuleDetail.gradeLevel} · Quarter ${activeModuleDetail.quarter} · Module ${activeModuleDetail.moduleNumber}`}
+          onClose={() => setActiveModuleDetail(null)}>
+          <div className="space-y-3 border-b border-slate-200 pb-4">
+            <h3 className="wrap-break-word font-display text-xl font-bold text-slate-950 sm:text-2xl">{activeModuleDetail.title}</h3>
+            <p className="text-sm text-slate-700">{activeModuleDetail.islandName} · Passing score {activeModuleDetail.requiredPassingScore}% · {detailQuestions.length} questions</p>
+            <nav aria-label="Module details" className="flex flex-wrap gap-2">
+              {([
+                ['quiz_answers', 'Answer keys'],
+                ['lesson_content', 'Lesson guide'],
+                ['printable_sheet', 'Printable answer sheet'],
+              ] as const).map(([tab, label]) => (
+                <button key={tab} type="button" aria-pressed={detailModalTab === tab}
+                  onClick={() => { soundFX.playClick(); setDetailModalTab(tab); }}
+                  className="min-h-11 rounded-lg border border-sky-200 bg-white px-3 text-sm font-semibold text-sky-900 aria-pressed:bg-sky-800 aria-pressed:text-white">
+                  {label}
                 </button>
-                <button
-                  onClick={() => {
-                    soundFX.playClick();
-                    setDetailModalTab('lesson_content');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
-                    detailModalTab === 'lesson_content'
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'bg-white/10 text-white hover:bg-white/20'
-                  }`}
-                >
-                  <BookOpen className="w-3.5 h-3.5" /> Lesson Guide & Rules
-                </button>
-                <button
-                  onClick={() => {
-                    soundFX.playClick();
-                    setDetailModalTab('printable_sheet');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
-                    detailModalTab === 'printable_sheet'
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'bg-white/10 text-white hover:bg-white/20'
-                  }`}
-                >
-                  <FileText className="w-3.5 h-3.5" /> Printable Answer Sheet
-                </button>
-              </div>
+              ))}
+            </nav>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" disabled={!publishedAnswers.questions} onClick={() => handleCopyAnswerKey({ ...activeModuleDetail, quizQuestions: detailQuestions })} className="min-h-11 rounded-lg px-2 text-sm font-semibold text-sky-900 underline underline-offset-4">Copy answer key</button>
+              {isAdmin && onEditModule && <button type="button" onClick={() => {
+                setActiveModuleDetail(null);
+                onEditModule(activeModuleDetail);
+              }} className="min-h-11 rounded-lg px-2 text-sm font-semibold text-sky-900 underline underline-offset-4">Edit module</button>}
             </div>
+          </div>
 
             {/* Modal Body */}
-            <div className="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1 text-xs">
+            <div className="min-w-0 space-y-6 text-sm [overflow-wrap:anywhere]">
               {/* TAB 1: QUIZ QUESTIONS WITH DETAILED ANSWERS */}
-              {detailModalTab === 'quiz_answers' && (
+              {detailModalTab !== 'lesson_content' && !publishedAnswers.questions && (
+                <p role={publishedAnswers.error ? 'alert' : 'status'} className="text-sm">
+                  {publishedAnswers.error || 'Loading published answers…'}
+                  {publishedAnswers.error && <button type="button" className="ml-2 min-h-11 underline" onClick={publishedAnswers.retry}>Retry</button>}
+                </p>
+              )}
+              {detailModalTab === 'quiz_answers' && publishedAnswers.questions && (
                 <div className="space-y-6">
-                  {/* Sub-filter by game type */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200">
-                    <div className="flex items-center gap-1.5 text-xs">
-                      <span className="font-bold text-slate-500">Filter Game Mode:</span>
-                      {([
-                        { id: 'all', label: 'All 25 Quizzes' },
-                        { id: 'analogyMaster', label: 'Master Quiz (5)' },
-                        { id: 'missingPiece', label: 'Missing Piece (5)' },
-                        { id: 'crosswordGame', label: 'Crossword (5)' },
-                        { id: 'pictureHunt', label: 'Picture Hunt (5)' },
-                        { id: 'typeHunter', label: 'Word Hunter (5)' },
-                      ] as const).map(({ id, label }) => (
-                        <button
-                          key={id}
-                          onClick={() => {
-                            soundFX.playClick();
-                            setQuizTypeFilter(id);
-                          }}
-                          className={`px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                            quizTypeFilter === id
-                              ? 'bg-blue-600 text-white shadow-xs'
-                              : 'bg-white text-slate-600 hover:bg-slate-200 border border-slate-200'
-                          }`}
-                        >
-                          {label}
-                        </button>
+                  <label className="grid w-full max-w-xs gap-1 text-sm font-semibold text-slate-800">
+                    Game mode
+                    <select value={quizTypeFilter} onChange={event => setQuizTypeFilter(event.target.value as typeof quizTypeFilter)}
+                      className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-base">
+                      <option value="all">All questions ({detailQuestions.length})</option>
+                      {[...new Set(detailQuestions.map(question => question.type))].map(type => (
+                        <option key={type} value={type}>{answerModeLabels[type]}</option>
                       ))}
-                    </div>
+                    </select>
+                  </label>
 
-                    <span className="text-xs text-slate-500 font-semibold">
-                      Showing{' '}
-                      {
-                        activeModuleDetail.quizQuestions.filter(
-                          (q) => quizTypeFilter === 'all' || q.type === quizTypeFilter
-                        ).length
-                      }{' '}
-                      questions
-                    </span>
-                  </div>
-
-                  {/* List of Questions */}
-                  <div className="space-y-5">
-                    {activeModuleDetail.quizQuestions
-                      .filter((q) => quizTypeFilter === 'all' || q.type === quizTypeFilter)
-                      .map((q, idx) => (
-                        <div
-                          key={q.id || idx}
-                          className="bg-white rounded-2xl border-2 border-slate-200 p-5 shadow-xs space-y-3.5 relative"
-                        >
-                          {/* Question Top Bar */}
-                          <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-                            <div className="flex items-center gap-2">
-                              <span className="w-6 h-6 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center">
-                                {idx + 1}
-                              </span>
-                              <span className="font-black uppercase tracking-wider text-blue-700 text-xs">
-                                Game Type: {q.type}
-                              </span>
-                            </div>
-
-                            <div className="flex items-center gap-2">
-                              <span className="text-slate-400 font-mono text-xs flex items-center gap-1">
-                                <Clock className="w-3.5 h-3.5" /> {q.timeLimitSeconds}s
-                              </span>
-                              <span
-                                className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${
-                                  q.difficulty === 'easy'
-                                    ? 'bg-emerald-100 text-emerald-800'
-                                    : q.difficulty === 'hard'
-                                    ? 'bg-rose-100 text-rose-800'
-                                    : 'bg-amber-100 text-amber-800'
-                                }`}
-                              >
-                                {q.difficulty}
-                              </span>
-                            </div>
-                          </div>
-
-                          {/* Question Prompt */}
-                          <div>
-                            <div className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">
-                              Question Prompt:
-                            </div>
-                            <div className="text-sm font-bold text-slate-900 leading-snug">
-                              {q.prompt}
-                            </div>
-                            {q.contextSentence && (
-                              <div className="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 italic">
-                                Context Sentence: "{q.contextSentence}"
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Analogy logic preview */}
-                          {q.analogyPair && (
-                            <div className="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs space-y-1">
-                              <div className="font-black text-[10px] uppercase tracking-wider text-indigo-600">
-                                Analogy Relationship ({q.analogyPair.relationshipType}):
-                              </div>
-                              <div className="font-bold text-sm">
-                                {q.analogyPair.firstA} : {q.analogyPair.firstB} :: {q.analogyPair.secondC} : [?]
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Options Breakdown with highlighted official answer */}
-                          {q.options && q.options.length > 0 && (
-                            <div className="space-y-1.5">
-                              <div className="text-[10px] font-black uppercase tracking-wider text-slate-400">
-                                Multiple Choice Options:
-                              </div>
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                {q.options.map((opt, oIdx) => {
-                                  const isCorrect = opt.trim().toLowerCase() === q.answer.trim().toLowerCase();
-                                  return (
-                                    <div
-                                      key={oIdx}
-                                      className={`p-3 rounded-xl text-xs flex items-center justify-between border-2 transition ${
-                                        isCorrect
-                                          ? 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold shadow-xs'
-                                          : 'bg-white border-slate-200 text-slate-600'
-                                      }`}
-                                    >
-                                      <div className="flex items-center gap-2">
-                                        <span
-                                          className={`w-5 h-5 rounded-full flex items-center justify-center font-mono text-[10px] font-bold ${
-                                            isCorrect ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'
-                                          }`}
-                                        >
-                                          {String.fromCharCode(65 + oIdx)}
-                                        </span>
-                                        <span>{opt}</span>
-                                      </div>
-                                      {isCorrect && (
-                                        <span className="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
-                                          <Check className="w-3 h-3" /> Correct Answer
-                                        </span>
-                                      )}
-                                    </div>
-                                  );
-                                })}
-                              </div>
-                            </div>
-                          )}
-
-                          {/* MASTER OFFICIAL ANSWER BOX */}
-                          <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border-2 border-emerald-500/80 shadow-xs space-y-2">
-                            <div className="flex items-center justify-between">
-                              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
-                                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                                Official DepEd Answer Key:
-                              </span>
-                              <span className="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-black uppercase">
-                                Verified Master
-                              </span>
-                            </div>
-
-                            <div className="text-base sm:text-lg font-black text-emerald-950 font-display">
-                              {q.answer}
-                            </div>
-
-                            {q.explanation && (
-                              <div className="pt-2 border-t border-emerald-200 text-xs text-emerald-900 leading-relaxed">
-                                <strong className="text-emerald-950">Pedagogical Explanation:</strong> {q.explanation}
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                  </div>
+                  <AnswerKeyList key={quizTypeFilter} moduleTitle={activeModuleDetail.title}
+                    questions={detailQuestions.filter(question => quizTypeFilter === 'all' || question.type === quizTypeFilter)} />
                 </div>
               )}
 
@@ -1498,7 +1265,7 @@ export const ComprehensiveCurriculumView: React.FC<ComprehensiveCurriculumViewPr
               )}
 
               {/* TAB 3: PRINTABLE ANSWER SHEET */}
-              {detailModalTab === 'printable_sheet' && (
+              {detailModalTab === 'printable_sheet' && publishedAnswers.questions && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between bg-slate-50 p-3 rounded-2xl border border-slate-200">
                     <p className="text-xs text-slate-600">
@@ -1506,7 +1273,7 @@ export const ComprehensiveCurriculumView: React.FC<ComprehensiveCurriculumViewPr
                     </p>
                     <div className="flex items-center gap-2">
                       <button
-                        onClick={() => handleCopyAnswerKey(activeModuleDetail)}
+                        onClick={() => handleCopyAnswerKey({ ...activeModuleDetail, quizQuestions: detailQuestions })}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-slate-700 hover:bg-slate-100 font-bold text-xs border border-slate-300"
                       >
                         <Copy className="w-3.5 h-3.5" /> Copy Text
@@ -1543,7 +1310,7 @@ export const ComprehensiveCurriculumView: React.FC<ComprehensiveCurriculumViewPr
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-200 text-xs">
-                        {activeModuleDetail.quizQuestions.map((q, idx) => (
+                        {detailQuestions.map((q, idx) => (
                           <tr key={idx} className="hover:bg-slate-50">
                             <td className="py-2.5 px-2 text-center font-bold text-slate-600">
                               #{idx + 1}
@@ -1571,37 +1338,16 @@ export const ComprehensiveCurriculumView: React.FC<ComprehensiveCurriculumViewPr
               )}
             </div>
 
-            {/* Modal Footer */}
-            <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
-              <span className="text-xs text-slate-400 font-medium">
-                DepEd Davao Oriental Curriculum Registry • LingoQuest Archipelago
-              </span>
-              <div className="flex items-center gap-2">
-                {onPreviewIslandMap && activeModuleDetail && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundFX.playClick();
-                      const targetG = activeModuleDetail.gradeLevel;
-                      setActiveModuleDetail(null);
-                      onPreviewIslandMap(targetG);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition shadow-xs cursor-pointer"
-                  >
-                    <Compass className="w-4 h-4 text-slate-950" />
-                    <span>Preview Grade {activeModuleDetail.gradeLevel} on Island Map</span>
-                  </button>
-                )}
-                <button
-                  onClick={() => setActiveModuleDetail(null)}
-                  className="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs cursor-pointer"
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+          {onPreviewIslandMap && (
+            <button type="button" onClick={() => {
+              soundFX.playClick();
+              setActiveModuleDetail(null);
+              onPreviewIslandMap(activeModuleDetail.gradeLevel);
+            }} className="min-h-11 rounded-lg bg-sky-800 px-4 text-sm font-semibold text-white">
+              Preview Grade {activeModuleDetail.gradeLevel} on island map
+            </button>
+          )}
+        </ResponsiveDialog>
       )}
     </div>
   );

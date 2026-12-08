@@ -103,11 +103,21 @@ export function AuthenticatorChallenge({ onSignOut }: { onSignOut: () => void })
   );
 }
 
-export function DivisionAuthenticatorSettings() {
-  const [verified, setVerified] = useState(false);
+export function DivisionAuthenticatorSettings({ onChanged }: { onChanged?: () => void }) {
+  const [factors, setFactors] = useState<{ id: string; friendly_name?: string }[] | null>(null);
   const [setup, setSetup] = useState<{ id: string; qr: string; secret: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  useEffect(() => {
+    let active = true;
+    void supabase?.auth.mfa.listFactors().then(({ data, error }) => {
+      if (!active) return;
+      if (error) setError('Could not check your authenticator. Reopen Account Settings to try again.');
+      else setFactors(data.totp);
+    });
+    return () => { active = false; };
+  }, []);
+
   async function begin() {
     if (!supabase || busy) return;
     setError('');
@@ -115,18 +125,17 @@ export function DivisionAuthenticatorSettings() {
     try {
       const { data, error } = await supabase.auth.mfa.listFactors();
       if (error) throw error;
-      if (data.totp.length) {
-        setVerified(true);
-        return;
-      }
+      const names = new Set(data.totp.map(factor => factor.friendly_name));
+      let name = authenticatorName;
+      for (let suffix = 2; names.has(name); suffix += 1) name = `${authenticatorName} ${suffix}`;
       for (const factor of data.all) {
-        if (factor.status === 'unverified' && factor.factor_type === 'totp' && factor.friendly_name === authenticatorName) {
+        if (factor.status === 'unverified' && factor.factor_type === 'totp' && factor.friendly_name === name) {
           const { error } = await supabase.auth.mfa.unenroll({ factorId: factor.id });
           if (error) throw error;
         }
       }
       const { data: enrolled, error: enrollError } = await supabase.auth.mfa.enroll({
-        factorType: 'totp', friendlyName: authenticatorName, issuer: 'LingoQuest',
+        factorType: 'totp', friendlyName: name, issuer: 'LingoQuest',
       });
       if (enrollError) throw enrollError;
       setSetup({ id: enrolled.id, qr: authenticatorQr(enrolled.totp.qr_code), secret: enrolled.totp.secret });
@@ -144,7 +153,10 @@ export function DivisionAuthenticatorSettings() {
       const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId: setup.id, code });
       if (error) throw error;
       setSetup(null);
-      setVerified(true);
+      const result = await supabase.auth.mfa.listFactors();
+      setFactors(result.data?.totp ?? null);
+      if (result.error) setError('Authenticator activated. Reopen Account Settings to refresh its status.');
+      onChanged?.();
     } catch {
       setError('The code could not be verified. Check your authenticator and try the current code.');
     } finally {
@@ -155,7 +167,7 @@ export function DivisionAuthenticatorSettings() {
     <section className="space-y-3 rounded-xl border border-sky-200 bg-white p-5 text-slate-900" aria-labelledby="division-authenticator-title">
       <h2 id="division-authenticator-title" className="font-display text-lg font-bold">Authenticator app</h2>
       {error && <p role="alert" className="text-sm text-rose-800">{error}</p>}
-      {verified ? <p role="status" className="text-sm text-emerald-800">Your authenticator is active.</p> : setup ? (
+      {setup ? (
         <>
           <p className="text-sm">Scan this QR code with your authenticator app, then enter its current six-digit code. Keep the QR code and setup key private.</p>
           <img src={setup.qr} width={184} height={184} className="rounded-lg border border-slate-200" alt="QR code for your LingoQuest authenticator" />
@@ -167,7 +179,20 @@ export function DivisionAuthenticatorSettings() {
           <button type="button" disabled={busy} onClick={() => { setSetup(null); setError(''); }}
             className="min-h-11 text-sm font-semibold text-sky-800 underline">Cancel setup</button>
         </>
-      ) : (
+      ) : factors?.length ? (
+        <>
+          <p className="text-sm text-emerald-800">Two-factor authentication is active.</p>
+          <ul className="divide-y divide-slate-200">
+            {factors.map(factor => <li key={factor.id} className="py-2 text-sm">
+              {factor.friendly_name || 'Authenticator'}
+            </li>)}
+          </ul>
+          <button type="button" disabled={busy} onClick={() => void begin()}
+            className="min-h-11 rounded-lg bg-sky-700 px-4 text-sm font-semibold text-white disabled:opacity-50">
+            {busy ? 'Please wait…' : 'Add backup authenticator'}
+          </button>
+        </>
+      ) : factors ? (
         <>
           <p className="text-sm">Add a second verification step to protect your division administrator account.</p>
           <button type="button" disabled={busy} onClick={() => void begin()}
@@ -175,7 +200,7 @@ export function DivisionAuthenticatorSettings() {
             {busy ? 'Preparing setup…' : 'Set up authenticator'}
           </button>
         </>
-      )}
+      ) : !error && <p role="status" className="text-sm">Checking authenticator status…</p>}
     </section>
   );
 }

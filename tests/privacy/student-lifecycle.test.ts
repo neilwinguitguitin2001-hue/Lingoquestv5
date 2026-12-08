@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { uid } from './harness';
+import { schoolA, schoolB, studentLifecycleFixtures } from './student-lifecycle-fixtures';
+
+test('only the assigned school can manage learner enrollment and the receiver approves transfers', async t => {
+  const { db, call } = await studentLifecycleFixtures();
+  t.after(() => db.close());
+  type Result = { students: { id: string; grade: number; status: string }[]; cases: { id: string; kind: string; state: string }[] };
+  const workspace = (actor: number) => call<Result>(actor, 'student_lifecycle_workspace');
+  const action = (actor: number, ...args: unknown[]) => call(actor, 'student_lifecycle_action', args);
+  const learner = uid(1);
+  await assert.rejects(workspace(7), /School access required/);
+  await assert.rejects(action(8, 'flag', learner), /Learner is unavailable/);
+  await action(7, 'flag', learner);
+  assert.equal((await workspace(20)).cases[0].kind, 'flag');
+  assert.equal((await workspace(21)).cases.length, 0);
+  await assert.rejects(action(21, 'place', learner, null, null, uid(8), 7, 'Bonifacio'), /Learner is unavailable/);
+  await action(20, 'place', learner, null, null, uid(7), 8, 'Rizal');
+  assert.equal((await workspace(20)).students[0].grade, 8);
+  await action(20, 'place', learner, null, null, uid(7), 7, 'Mabini');
+  await action(20, 'transfer', learner, null, schoolB);
+  const transfer = (await workspace(21)).cases.find(entry => entry.kind === 'transfer')!;
+  await assert.rejects(action(20, 'accept', null, transfer.id, null, uid(7), 7, 'Mabini'), /Request is unavailable/);
+  await assert.rejects(action(21, 'accept', null, transfer.id, null, uid(7), 7, 'Mabini'), /Choose an active class/);
+  await action(21, 'accept', null, transfer.id, null, uid(8), 7, 'Bonifacio');
+  assert.equal((await workspace(20)).students.length, 0);
+  assert.equal((await workspace(21)).students[0].id, learner);
+  assert.deepEqual((await db.query('select teacher_id from lq_private.teacher_assignments where student_id=$1', [learner])).rows, [{teacher_id: uid(8)}]);
+  assert.deepEqual((await db.query('select xp from student_progress where user_id=$1', [learner])).rows, [{xp: 99999}]);
+  assert.equal((await db.query<{school_name: string}>('select school_name from lq_private.enrollment_history where student_id=$1 and ends_at is not null', [learner])).rows[0].school_name, schoolA);
+  await assert.rejects(action(7, 'flag', learner), /Learner is unavailable/);
+  await action(21, 'close', learner);
+  assert.equal((await workspace(21)).students[0].status, 'suspended');
+  await action(21, 'deletion', learner);
+  assert.equal((await workspace(9)).cases[0].kind, 'deletion');
+  assert.equal((await workspace(9)).students.length, 0);
+});

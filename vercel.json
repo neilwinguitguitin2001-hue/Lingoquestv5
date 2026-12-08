@@ -3,6 +3,12 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "installCommand": "npm ci && npm run build:crossword",
+  "functions": {
+    "api/connected-crossword.ts": {
+      "includeFiles": "src/server/connectedCrosswordCurriculum.cjs"
+    }
+  },
   "rewrites": [
     {
       "source": "/((?!api/|assets/|favicon\\.ico|favicon\\.svg|logo\\.svg|logo-primary\\.svg|logo-reversed\\.svg|manifest\\.json).*)",

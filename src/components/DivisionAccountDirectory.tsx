@@ -1,6 +1,8 @@
+import { Search } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { staffOperation } from '../services/staffOperations';
 import { InabelHeaderStrip } from './InabelHeaderStrip';
+import { DivisionStudentDeletion } from './DivisionStudentDeletion';
 
 type Account = {
   id: string;
@@ -16,10 +18,18 @@ const roles = { student: 'Student', teacher: 'Teacher', admin: 'Administrator' }
 const actions = { suspend: 'Suspend', restore: 'Restore access', archive: 'Archive', delete: 'Delete permanently' };
 const control = 'min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-sky-700 disabled:opacity-50';
 const pageSize = 25;
+const columns = '@min-[44rem]:grid-cols-[minmax(0,1fr)_8rem_7rem_12rem] @min-[58rem]:grid-cols-[minmax(0,1fr)_9rem_8rem_13rem]';
+const statusStyles: Record<Account['status'], string> = {
+  approved: 'bg-emerald-50 text-emerald-900',
+  pending: 'bg-amber-50 text-amber-950',
+  suspended: 'bg-slate-100 text-slate-800',
+  rejected: 'bg-rose-50 text-rose-900',
+};
 
 export function DivisionAccountDirectory({ onAccessChange }: {
   onAccessChange: (id: string, action: Exclude<Action, 'delete'>, reason?: string) => Promise<boolean>;
 }) {
+  const [view, setView] = useState<'accounts' | 'deletion'>('accounts');
   const [search, setSearch] = useState('');
   const [role, setRole] = useState('');
   const [status, setStatus] = useState('');
@@ -87,30 +97,41 @@ export function DivisionAccountDirectory({ onAccessChange }: {
   }
 
   function actionButton(account: Account, action: Action) {
-    return <button key={action} type="button" className={control} onClick={() => {
+    return <button key={action} type="button" className={`${control} transition-colors hover:bg-slate-50`} onClick={() => {
       setReason(''); setActionError(''); setSelection({ account, action });
     }}>{actions[action]}</button>;
   }
 
   return (
-    <section className="linocut-card overflow-hidden rounded-3xl border-2 border-[#231F20] bg-white" aria-labelledby="division-directory-title">
-      <InabelHeaderStrip variant="royal" label="Division Account Oversight" />
-      <div className="space-y-5 p-4 sm:p-6">
-        <div>
-          <h2 id="division-directory-title" ref={heading} tabIndex={-1} className="font-display text-2xl font-bold text-slate-950">Account Directory</h2>
-          <p className="mt-1 text-sm text-slate-600">Find accounts by name or school and handle escalated access issues. Individual learner records are available under Learner Progress &amp; Rosters with an active access grant.</p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr]">
-          <label className="grid gap-1 text-sm font-semibold">Search by name or school
-            <input className={control} type="search" value={search} maxLength={100} onChange={event => { resetResults(); setPage(0); setSearch(event.target.value); }} />
+    <section className="linocut-card @container overflow-hidden rounded-3xl border-2 border-[#231F20] bg-white" aria-labelledby="division-directory-title">
+      <InabelHeaderStrip variant="royal" />
+      <header className="space-y-4 border-b border-slate-200 px-4 pt-5 sm:px-6">
+        <h2 id="division-directory-title" ref={heading} tabIndex={-1} className="font-display text-2xl font-bold text-slate-950">Account Directory</h2>
+        <nav aria-label="Account Directory views" className="flex flex-wrap gap-x-4">
+          {([['accounts', 'Accounts'], ['deletion', 'Student deletion requests']] as const).map(([id, label]) =>
+            <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}
+              className={`min-h-11 border-b-2 px-1 text-left text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-sky-700 ${view === id
+                ? 'border-sky-800 text-sky-950' : 'border-transparent text-slate-600 hover:text-sky-900'}`}>
+              {label}
+            </button>)}
+        </nav>
+      </header>
+      {view === 'deletion' ? <DivisionStudentDeletion /> : <div className="space-y-4 p-4 sm:p-6">
+        <div className="grid grid-cols-2 gap-3 @min-[44rem]:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+          <label className="col-span-2 grid min-w-0 gap-1.5 text-sm font-semibold @min-[44rem]:col-span-1">Search by name or school
+            <span className="relative">
+              <Search size={17} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+              <input className={`${control} w-full pl-9`} type="search" value={search} maxLength={100}
+                onChange={event => { resetResults(); setPage(0); setSearch(event.target.value); }} />
+            </span>
           </label>
-          <label className="grid gap-1 text-sm font-semibold">Role
-            <select className={control} value={role} onChange={event => { resetResults(); setPage(0); setRole(event.target.value); }}>
+          <label className="grid min-w-0 gap-1.5 text-sm font-semibold">Role
+            <select className={`${control} w-full min-w-0`} value={role} onChange={event => { resetResults(); setPage(0); setRole(event.target.value); }}>
               <option value="">All roles</option><option value="admin">Administrator</option><option value="teacher">Teacher</option><option value="student">Student</option>
             </select>
           </label>
-          <label className="grid gap-1 text-sm font-semibold">Status
-            <select className={control} value={status} onChange={event => { resetResults(); setPage(0); setStatus(event.target.value); }}>
+          <label className="grid min-w-0 gap-1.5 text-sm font-semibold">Status
+            <select className={`${control} w-full min-w-0`} value={status} onChange={event => { resetResults(); setPage(0); setStatus(event.target.value); }}>
               <option value="">All statuses</option><option value="approved">Approved</option><option value="pending">Pending</option><option value="rejected">Rejected</option><option value="suspended">Suspended</option>
             </select>
           </label>
@@ -120,26 +141,35 @@ export function DivisionAccountDirectory({ onAccessChange }: {
           <button type="button" className={control} onClick={() => { resetResults(); setRevision(value => value + 1); }}>Retry</button>
         </div> : !data ? <p role="status" className="text-sm text-slate-600">Loading accounts…</p>
           : data.accounts.length === 0 ? <p className="text-sm text-slate-600">No accounts match your filters.</p>
-          : <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200">
-            {data.accounts.map(account => <li key={account.id} className="grid gap-2 px-4 py-3 sm:grid-cols-[minmax(0,2fr)_1fr_auto] sm:items-center sm:gap-4">
-              <div className="min-w-0 break-words"><p className="font-semibold text-slate-950">{account.name}</p>
-                <p className="text-sm text-slate-600">{account.school || 'No school listed'}</p></div>
-              <div className="flex flex-wrap gap-2 text-sm"><span>{roles[account.role]}</span>
-                <span className={`rounded-full px-2 capitalize ${account.status === 'rejected' ? 'bg-rose-100 text-rose-900' : 'bg-slate-100 text-slate-800'}`}>{account.status}</span></div>
-              <div className="flex flex-wrap gap-2">
-                {account.can_manage_access && account.status === 'approved' && actionButton(account, 'suspend')}
-                {account.can_manage_access && account.status === 'suspended' && actionButton(account, 'restore')}
-                {account.can_manage_access && account.role !== 'admin' && ['approved', 'suspended'].includes(account.status) && actionButton(account, 'archive')}
-                {account.can_manage_access && account.role === 'teacher' && account.status === 'rejected' && actionButton(account, 'delete')}
-              </div>
-            </li>)}
-          </ul>}
+          : <div className="overflow-hidden rounded-xl border border-slate-200">
+            <div aria-hidden="true" className={`hidden gap-4 border-b border-slate-200 bg-[#edf4f8] px-4 py-2.5 text-xs font-semibold text-[#294254] @min-[44rem]:grid ${columns}`}>
+              <span>Account</span><span>Role</span><span>Status</span><span className="text-right">Actions</span>
+            </div>
+            <ul aria-label="Accounts" className="divide-y divide-slate-200">
+              {data.accounts.map(account => <li key={account.id} className={`grid grid-cols-2 items-start gap-3 px-4 py-3.5 transition-colors hover:bg-slate-50/70 @min-[44rem]:items-center @min-[44rem]:gap-4 ${columns}`}>
+                <div className="col-span-2 min-w-0 wrap-break-word @min-[44rem]:col-span-1">
+                  <p className="text-sm font-semibold text-slate-950">{account.name}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{account.school || 'No school listed'}</p>
+                </div>
+                <p className="text-sm text-slate-700"><span className="sr-only">Role </span>{roles[account.role]}</p>
+                <p className="text-right @min-[44rem]:text-left"><span className="sr-only">Status </span>
+                  <span className={`inline-block rounded-md px-2 py-1 text-xs font-semibold capitalize ${statusStyles[account.status]}`}>{account.status}</span>
+                </p>
+                {account.can_manage_access && <div className="col-span-2 flex flex-wrap gap-2 @min-[44rem]:col-span-1 @min-[44rem]:justify-end">
+                  {account.status === 'approved' && actionButton(account, 'suspend')}
+                  {account.status === 'suspended' && actionButton(account, 'restore')}
+                  {account.role !== 'admin' && ['approved', 'suspended'].includes(account.status) && actionButton(account, 'archive')}
+                  {account.role === 'teacher' && account.status === 'rejected' && actionButton(account, 'delete')}
+                </div>}
+              </li>)}
+            </ul>
+          </div>}
         {(page > 0 || data?.more) && <nav aria-label="Account directory pages" className="flex items-center gap-3">
           <button className={control} type="button" disabled={page === 0} onClick={() => { resetResults(); setPage(value => value - 1); }}>Previous</button>
           <span className="text-sm text-slate-600">Page {page + 1}</span>
           <button className={control} type="button" disabled={!data?.more} onClick={() => { resetResults(); setPage(value => value + 1); }}>Next</button>
         </nav>}
-      </div>
+      </div>}
       {selection && <dialog ref={dialog} aria-labelledby={dialogTitle} onCancel={event => { event.preventDefault(); if (!busy) setSelection(undefined); }}
         className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-slate-300 bg-white p-5 text-slate-950 shadow-xl backdrop:bg-slate-950/60">
         <form className="space-y-4" onSubmit={event => { event.preventDefault(); void confirmAction(); }}>

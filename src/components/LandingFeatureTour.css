@@ -147,7 +147,7 @@
   background: #102e46;
 }
 
-.lq-feature-route > svg { display: block; width: 100%; }
+.lq-feature-route .lq-quiz-route-art { display: block; width: 100%; }
 
 .lq-feature-route-badge {
   position: absolute;
@@ -193,44 +193,57 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .lq-feature-art[data-in-view] :is(.lq-feature-book, .lq-feature-game, .lq-feature-route, .lq-feature-draft) {
-    animation: lq-feature-settle .7s cubic-bezier(.2, .7, .25, 1) both;
+  .lq-feature-art:is([data-in-view], [data-loop-visible]) :is(.lq-feature-book, .lq-feature-game, .lq-feature-route, .lq-feature-draft) {
+    animation: lq-feature-settle 1s both;
   }
 
-  .lq-feature-art[data-in-view] .lq-feature-route-badge {
-    animation: lq-feature-settle .7s .18s cubic-bezier(.18, .8, .24, 1) both;
+  .lq-feature-art:is([data-in-view], [data-loop-visible]) .lq-feature-route-badge {
+    animation: lq-feature-settle 1s .16s both;
   }
 
-  .lq-feature-art[data-in-view] :is(.lq-feature-pin, .lq-feature-game--crossword, .lq-feature-route-coin, .lq-feature-phone) {
+  .lq-feature-art:is([data-in-view], [data-loop-visible]) :is(.lq-feature-pin, .lq-feature-game--crossword, .lq-feature-route-coin, .lq-feature-phone) {
     animation:
-      lq-feature-settle .7s .18s cubic-bezier(.18, .8, .24, 1) both,
-      lq-feature-drift var(--loop-duration, 5s) .9s ease-in-out infinite;
+      lq-feature-settle 1s .16s both,
+      lq-feature-drift var(--loop-duration, 5s) 1.16s ease-in-out infinite;
+  }
+
+  .lq-feature-art[data-loop-visible] .lq-feature-crossword span:not(.lq-feature-crossword-block) {
+    animation: lq-feature-clue 4.8s ease-in-out infinite;
+  }
+
+  .lq-feature-art[data-loop-visible] .lq-feature-crossword span:nth-child(3n) { animation-delay: .22s; }
+  .lq-feature-art[data-loop-visible] .lq-feature-crossword span:nth-child(3n + 1) { animation-delay: .44s; }
+
+  @keyframes lq-feature-clue {
+    0%, 36%, 100% { background: #f7fbff; scale: 1; }
+    10% { background: #ffe1a0; scale: 1.12; }
+    25% { background: #ffe1a0; scale: 1; }
   }
 
   .lq-feature-game--crossword { --loop-y: -.3rem; --loop-duration: 5.6s; }
   .lq-feature-route-coin { --loop-x: -.3rem; --loop-y: -.55rem; --loop-duration: 4.6s; }
   .lq-feature-phone { --loop-x: .28rem; --loop-duration: 6s; }
 
-  .lq-feature-art[data-in-view] .lq-feature-pair {
+  .lq-feature-art:is([data-in-view], [data-loop-visible]) .lq-feature-pair {
     animation: lq-feature-pair-accent 5s 1s ease-in-out infinite;
   }
 
-  .lq-feature-art[data-in-view] .lq-feature-pair + .lq-feature-pair {
+  .lq-feature-art:is([data-in-view], [data-loop-visible]) .lq-feature-pair + .lq-feature-pair {
     animation-delay: 2s;
   }
 
-  .lq-feature-art[data-in-view] :is(.lq-feature-draft i, .lq-feature-phone i):last-child {
+  .lq-feature-art:is([data-in-view], [data-loop-visible]) :is(.lq-feature-draft i, .lq-feature-phone i):last-child {
     transform-origin: left;
     animation: lq-feature-draft-line 6s 1.2s ease-in-out infinite;
   }
 
-  .lq-feature-art[data-in-view] .lq-feature-phone i:last-child { animation-delay: 2s; }
+  .lq-feature-art:is([data-in-view], [data-loop-visible]) .lq-feature-phone i:last-child { animation-delay: 2s; }
 
-  .lq-feature-art[data-in-view]:not([data-loop-visible]) :is(.lq-feature-pin, .lq-feature-game--crossword, .lq-feature-route-coin, .lq-feature-phone) {
+  .lq-feature-art:is([data-in-view], [data-loop-visible]):not([data-loop-visible]) :is(.lq-feature-pin, .lq-feature-game--crossword, .lq-feature-route-coin, .lq-feature-phone) {
     animation-play-state: running, paused;
   }
 
-  .lq-feature-art[data-in-view]:not([data-loop-visible]) :is(.lq-feature-pair, .lq-feature-draft i:last-child, .lq-feature-phone i:last-child) {
+  .lq-feature-art:is([data-in-view], [data-loop-visible]):not([data-loop-visible]) :is(.lq-feature-pair, .lq-feature-draft i:last-child, .lq-feature-phone i:last-child) {
     animation-play-state: paused;
   }
 
@@ -249,19 +262,14 @@
     35%, 55% { scale: 1.22 1; }
   }
 
-  .lq-feature-art[data-in-view] .lq-feature-bridge-waves {
-    animation: lq-feature-drift 5.2s ease-in-out infinite;
-    --loop-x: 5px;
-    --loop-y: 1px;
-  }
-
-  .lq-feature-art:not([data-loop-visible]) .lq-feature-bridge-waves {
-    animation-play-state: paused;
-  }
-
   @keyframes lq-feature-settle {
-    0% { opacity: .55; transform: translateY(.8rem) scale(.91); }
-    70% { opacity: 1; transform: translateY(-.1rem) scale(1.025); }
+    0% {
+      opacity: .4;
+      transform: translateY(1rem) scale(.88);
+      animation-timing-function: cubic-bezier(.19, .75, .3, 1);
+    }
+    58% { opacity: 1; transform: translateY(-.24rem) scale(1.045); }
+    80% { transform: translateY(.06rem) scale(.99); }
     to { opacity: 1; transform: none; }
   }
 

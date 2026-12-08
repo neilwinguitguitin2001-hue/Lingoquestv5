@@ -31,6 +31,7 @@ import { soundFX } from '../utils/soundEffects';
 interface FloatingFeedbackWidgetProps {
   currentUser: StudentAccount | TeacherAccount;
   feedbackItems: SystemFeedbackRecord[];
+  compact?: boolean;
   onSubmitFeedback: (payload: {
     category: FeedbackCategory;
     priority: FeedbackPriority;
@@ -138,6 +139,7 @@ const TARGET_AREAS_TEACHER = [
 export const FloatingFeedbackWidget: React.FC<FloatingFeedbackWidgetProps> = ({
   currentUser,
   feedbackItems,
+  compact = false,
   onSubmitFeedback,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -235,7 +237,7 @@ export const FloatingFeedbackWidget: React.FC<FloatingFeedbackWidgetProps> = ({
   return (
     <>
       {/* Floating Action Button (Bottom Right) */}
-      <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
+      <div className={`flex items-end justify-end gap-2 ${compact ? 'p-4 lg:fixed lg:bottom-5 lg:right-5 lg:z-40 lg:p-0' : 'fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40'}`}>
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -250,10 +252,10 @@ export const FloatingFeedbackWidget: React.FC<FloatingFeedbackWidgetProps> = ({
           <button
             type="button"
             onClick={() => handleOpenModal('SUBMIT')}
-            className="group relative inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-xs sm:text-sm shadow-xl shadow-blue-900/30 border border-sky-300/40 transition-all cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-sky-700 bg-[#0B2946] px-3 py-2 text-sm font-semibold text-white hover:bg-sky-900"
             title="Report a Bug, Request a Feature, or Send Feedback to Admin Console"
           >
-            <MessageSquarePlus className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300 transition-transform group-hover:scale-110" />
+            <MessageSquarePlus className="w-4 h-4 text-sky-200" />
             <span>Feedback &amp; Support</span>
             {repliedTicketsCount > 0 && (
               <span className="px-1.5 py-0.5 rounded-md text-[10px] font-black bg-amber-400 text-slate-950">

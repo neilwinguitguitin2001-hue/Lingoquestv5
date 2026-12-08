@@ -10,22 +10,28 @@ type StudentRegistration = {
   classCode: string;
 };
 type StaffRegistration = { role: 'teacher' | 'principal'; employeeId: string };
+type SignupDetails = { name: string; schoolName: string; username: string; email: string; password: string };
 
-export async function submitRegistration(input: (StudentRegistration | StaffRegistration) & {
-  name: string;
+type NameDetails = { firstName: string; lastName: string; middleName?: string };
+export type TeacherLearnerEnrollment = Omit<StudentRegistration & SignupDetails, 'role' | 'schoolName' | 'classCode' | 'name'> & NameDetails;
+
+export async function submitTeacherEnrollment(input: TeacherLearnerEnrollment & Pick<SignupDetails, 'schoolName'> & { classCode: string }) {
+  const { normalizeRegistrationIdentity } = await import('../utils/registrationIdentity');
+  return sendSignup({ ...input, ...normalizeRegistrationIdentity(input), role: 'student' }, false);
+}
+
+export async function submitRegistration(input: (StudentRegistration | StaffRegistration) & SignupDetails & {
   firstName: string;
   lastName: string;
   middleName?: string;
   contactNumber?: string;
-  schoolName: string;
-  username: string;
-  email: string;
-  password: string;
-}, termsAccepted = true) {
-  const { email, password, ...details } = input;
+}) {
   const { normalizeRegistrationIdentity } = await import('../utils/registrationIdentity');
-  const identity = normalizeRegistrationIdentity(details);
-  const application = { ...details, ...identity };
+  return sendSignup({ ...input, ...normalizeRegistrationIdentity(input) }, true);
+}
+
+async function sendSignup(input: (StudentRegistration | StaffRegistration) & SignupDetails & NameDetails & { contactNumber?: string }, termsAccepted: boolean) {
+  const { email, password, ...application } = input;
   if (password.length < 6) throw new Error('Use a password of at least 6 characters.');
   const { data, error } = await createSignupClient().auth.signUp({
     email: email.trim().toLowerCase(),

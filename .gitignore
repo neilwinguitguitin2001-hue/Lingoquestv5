@@ -8,3 +8,5 @@ dist
 .curriculum-sources/
 
 .env.local
+
+/src/server/connectedCrosswordCurriculum.cjs

@@ -33,13 +33,16 @@ function questions(profile:Profile, difficulty:DifficultyLevel):TenseItem[] {
    : difficulty==='moderate'
    ? {prompt:`${task} Read the descriptions and choose the best fit.`,context,answer:profile.labels[key],choices:definitions}
    : {prompt:'Which response applies the lesson skill to this situation?',context,answer:choice,choices:[choice,...otherActions]};
+  const missingPiecePrompt = title === 'Sample error' && task.includes('highlighted weakness')
+   ? 'Which argument criterion checks whether the writer collected enough responses from the group?'
+   : task.replace('highlighted weakness', 'weakness described');
   const vocabulary = `${context} ${task} Enter a term from ${labels.join(' / ')}.`;
   return [
    {...common,mode:'analogyMaster',...skill},
    {...common,mode:'pictureHunt',...skill,
     clueGraphic:quizNoticeGraphic(page,title,scenario),
     choices:skill.choices.length===3?[...skill.choices,difficulty==='easy'?'unrelated detail':'Focus only on the appearance of the card.']:skill.choices},
-   {...common,mode:'missingPiece',prompt:task,context:`${context} Answer: ________.`,choices:labels,answer:key},
+   {...common,mode:'missingPiece',prompt:missingPiecePrompt,context:`${context} Answer: ________.`,choices:labels,answer:key},
    {...common,mode:'crosswordGame',prompt:task,context:vocabulary,answer:key},
    {...common,mode:'typeHunter',prompt:task,context:vocabulary,answer:key},
   ];

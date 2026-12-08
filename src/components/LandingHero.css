@@ -81,7 +81,6 @@
   border-radius: clamp(1.125rem, 3vw, 1.75rem);
   background: #2b4053;
   box-shadow: 0 12px 28px #050e1a80;
-  animation: lq-landing-device-in 480ms ease-out both;
 }
 
 .lq-landing-device::before {
@@ -164,11 +163,13 @@
 .lq-landing-lesson {
   position: absolute;
   transform: rotate(var(--pop-angle));
-  animation: lq-landing-screen-pop 480ms 180ms ease-out both;
 }
 
 .lq-landing-lesson {
   --pop-angle: -4deg;
+  --pop-delay: 530ms;
+  --float-height: -.24rem;
+  --float-duration: 5.7s;
   inset-block-end: 3%;
   inset-inline-start: 3%;
   display: flex;
@@ -221,14 +222,58 @@
   }
 }
 
-@keyframes lq-landing-device-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+.lq-landing-coin {
+  --pop-angle: 8deg;
+  --pop-delay: 660ms;
+  --pop-x: -.75rem;
+  --float-height: -.52rem;
+  --float-duration: 4.1s;
+  position: absolute;
+  inset-block-start: 9%;
+  inset-inline-end: 1%;
+  width: clamp(2.6rem, 13cqw, 4.4rem);
+  height: auto;
+  transform: rotate(var(--pop-angle));
+  filter: drop-shadow(0 .3rem .45rem #04132185);
 }
 
-@keyframes lq-landing-screen-pop {
-  from { opacity: 0; transform: translateY(8px) rotate(var(--pop-angle)); }
-  to { opacity: 1; transform: rotate(var(--pop-angle)); }
+@media (prefers-reduced-motion: no-preference) {
+  .lq-landing-device {
+    --pop-delay: 35ms;
+    --float-height: -.23rem;
+    --float-duration: 6.4s;
+  }
+
+  .lq-landing-art > :is(.lq-landing-device, .lq-landing-explorer, .lq-landing-lesson, .lq-landing-coin) {
+    animation:
+      lq-landing-pop 1.1s var(--pop-delay) both,
+      lq-landing-hover var(--float-duration) calc(var(--pop-delay) + 1.1s) ease-in-out infinite;
+    animation-play-state: running, paused;
+  }
+
+  .lq-landing-art[data-loop-visible] > :is(.lq-landing-device, .lq-landing-explorer, .lq-landing-lesson, .lq-landing-coin) {
+    animation-play-state: running;
+  }
+
+  .lq-landing-art:not([data-loop-visible]) :is(.lq-home-boat, .lq-home-caustics, .lq-home-waves, .lq-home-cirrus, .lq-home-cloud-1, .lq-home-cloud-2) {
+    animation-play-state: paused;
+  }
+
+  @keyframes lq-landing-pop {
+    0% {
+      opacity: 0;
+      transform: translate(var(--pop-x, 0), 1.35rem) rotate(0deg) scale(.81);
+      animation-timing-function: cubic-bezier(.18, .7, .24, 1);
+    }
+    56% { opacity: 1; transform: translateY(-.27rem) rotate(var(--pop-angle, 0deg)) scale(1.055); }
+    78% { transform: translateY(.08rem) rotate(var(--pop-angle, 0deg)) scale(.985); }
+    100% { opacity: 1; transform: rotate(var(--pop-angle, 0deg)) scale(1); }
+  }
+
+  @keyframes lq-landing-hover {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 var(--float-height); }
+  }
 }
 
 @media (min-width: 52rem) {
@@ -259,25 +304,29 @@
   height: auto;
   filter: drop-shadow(0 .35rem .5rem #04132185);
   transform: rotate(var(--pop-angle));
-  animation: lq-landing-screen-pop 480ms ease-out both;
 }
 
 .lq-landing-explorer--navigator {
   --pop-angle: -7deg;
   inset-block-start: 20%;
   inset-inline-start: 0;
-  animation-delay: 140ms;
+  --pop-delay: 260ms;
+  --pop-x: 1rem;
+  --float-height: -.45rem;
+  --float-duration: 4.4s;
 }
 
 .lq-landing-explorer--writer {
   --pop-angle: 5deg;
   inset-block-end: 4%;
   inset-inline-end: 1%;
-  animation-delay: 220ms;
+  --pop-delay: 410ms;
+  --pop-x: -1rem;
+  --float-height: -.32rem;
+  --float-duration: 5.1s;
 }
 
 .lq-account-dialog {
-  max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -302,5 +351,26 @@ html:has(.lq-account-dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   .lq-account-dialog[open] {
     animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lq-landing-copy > *,
+  .lq-feature-copy[data-in-view] > * {
+    animation: lq-landing-copy-enter 600ms var(--lq-copy-delay, 0ms) cubic-bezier(.18, .75, .25, 1) both;
+  }
+
+  .lq-landing-copy > :nth-child(2),
+  .lq-feature-copy > :nth-child(2) { --lq-copy-delay: 95ms; }
+
+  .lq-landing-copy > :nth-child(3),
+  .lq-feature-copy > :nth-child(3) { --lq-copy-delay: 190ms; }
+
+  .lq-landing-copy > .lq-landing-actions { --lq-copy-delay: 285ms; }
+  .lq-landing-copy:focus-within > * { animation: none; }
+
+  @keyframes lq-landing-copy-enter {
+    from { opacity: .28; transform: translateY(.75rem); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }

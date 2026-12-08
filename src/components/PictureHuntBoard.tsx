@@ -1,14 +1,12 @@
-import { CheckCircle2, ScanEye, XCircle } from 'lucide-react';
+import { normalizeHuntTarget, pictureHuntTargets } from '../data/curriculum/pictureHuntTargets';
+import { QuizEvidenceZoom } from './QuizEvidenceZoom';
+import { Check, CheckCircle2, ScanEye, XCircle } from 'lucide-react';
 import type { QuizAnswerOutcome } from './QuizAnswerFeedback';
 import type { QuizQuestion } from '../types/lingoquest';
 import { PictureHuntOptionVisual, PictureHuntVisual } from './PictureHuntVisual';
-import { pictureHuntScene } from '../data/curriculum/pictureHuntScenes';
-import { PictureHuntScene } from './PictureHuntScene';
-import { PictureHuntIllustration } from './PictureHuntIllustration';
-import { PictureHuntFormatArt } from './PictureHuntFormatArt';
 import { PictureHuntQuestionImage } from './PictureHuntQuestionImage';
 import { PictureHuntClueCard } from './PictureHuntClueCard';
-import { pictureHuntChoiceArt, pictureHuntPassageScene } from '../data/curriculum/pictureHuntEvidence';
+import { pictureHuntChoiceArt } from '../data/curriculum/pictureHuntEvidence';
 import { QuizPictureInspector } from './QuizPictureInspector';
 
 type Props = {
@@ -26,9 +24,11 @@ type Props = {
 export function PictureHuntBoard({question,selectedId,removedIds,locked,showAnswer=false,outcome,busy,onSelect,onSubmit}: Props) {
  const reveal = locked && showAnswer;
  const options = question.pictureOptions ?? [];
- const choices = options.map((option,index)=>({option, letter:String.fromCharCode(65+index)}))
+ const choices = options.map(option=>({option}))
   .filter(({option})=>!removedIds.includes(option.id));
  const selected = choices.find(({option})=>option.id===selectedId);
+ const targets = pictureHuntTargets(question)?.filter(target => choices.some(({option}) => normalizeHuntTarget(option.label) === normalizeHuntTarget(target.answer)));
+ const direct = Boolean(targets?.length);
  const art = pictureHuntChoiceArt(options);
  const hasImages = Boolean(art) || choices.some(({option})=>option.sourceGraphic || option.sourceImageUrl);
  const compactPictures = choices.every(({option})=>option.sourceGraphic?.quizVisual?.kind === 'pair'
@@ -36,12 +36,10 @@ export function PictureHuntBoard({question,selectedId,removedIds,locked,showAnsw
  const gridColumns = hasImages ? (compactPictures ? 'min-[440px]:grid-cols-2' : 'min-[640px]:grid-cols-2') : '';
  const sourceImage = question.sourceImageUrl?.trim();
  const clueNotice = question.sourceGraphic?.quizVisual;
- const passageScene = !question.sourceGraphic && !sourceImage && question.contextSentence
-  ? pictureHuntPassageScene(question.contextSentence, options) : undefined;
  const noticeCopy = clueNotice?.kind === 'notice' ? `${clueNotice.title}. ${clueNotice.message}` : '';
  const context = question.contextSentence?.trim();
  const repeatsNotice = clueNotice?.kind === 'notice' && (context === noticeCopy.trim() || context === clueNotice.message.trim());
- return <form className="lq-hunt-board grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
+ return <form className={`lq-hunt-board grid items-start gap-5 ${direct ? 'max-w-3xl mx-auto' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]'}`}
   onSubmit={event=>{
    event.preventDefault();
    if (selected && !busy && !locked) onSubmit(selected.option.id);
@@ -49,35 +47,36 @@ export function PictureHuntBoard({question,selectedId,removedIds,locked,showAnsw
   <section className="lq-hunt-evidence min-w-0 overflow-hidden rounded-2xl" aria-label="Question evidence">
    <h3 className="flex items-center gap-2 border-b border-teal-400 bg-[#0e324c] px-4 py-3 text-sm font-bold text-white"><ScanEye size={18} aria-hidden="true"/> Study the evidence</h3>
    <div className="space-y-3 p-3 pb-4 pr-4 sm:p-4 sm:pb-5 sm:pr-5">
-    {question.sourceGraphic && <PictureHuntVisual block={question.sourceGraphic} questionClue choices={options} animate revealed={reveal} explanation={reveal ? question.explanation : undefined}/>}
-    {sourceImage && !question.sourceGraphic && <PictureHuntQuestionImage key={sourceImage} src={sourceImage} description="Question illustration" clue={context || question.prompt}/>}
-    {passageScene && <div data-hunt-question-art="scene" className="lq-hunt-art-tile mx-auto w-full max-w-48">
-     {pictureHuntScene(passageScene) ? <PictureHuntScene name={passageScene}/> : <PictureHuntIllustration term={passageScene} coastal className="h-auto w-full"/>}
-    </div>}
-    {context && !repeatsNotice && <PictureHuntClueCard title="Clue text" message={context}
-     illustrateWith={question.sourceGraphic || sourceImage || passageScene ? undefined : options}/>}
-    {!question.sourceGraphic && !sourceImage && !context && <PictureHuntFormatArt layout="story"/>}
+    {(question.sourceGraphic || sourceImage) && <HuntEvidence question={question} locked={locked || busy} reveal={reveal} onSelect={onSelect} targets={direct ? targets : undefined} selectedId={selectedId}/>}
+    {context && !repeatsNotice && <PictureHuntClueCard title="Clue text" message={context}/>}
+    {!question.sourceGraphic && !sourceImage && !context && <p className="text-sm text-slate-700">Use the question and answer choices to find the best match.</p>}
    </div>
   </section>
-  <fieldset className="min-w-0 space-y-3" disabled={busy || locked}>
-   <legend className="text-sm font-bold text-slate-950">{hasImages ? 'Choose a picture' : 'Choose a caption or answer'}</legend>
+  {direct ? <div className="flex flex-wrap items-center justify-between gap-3" data-hunt-direct-answer>
+   <p role="status" className="text-sm font-semibold text-sky-950">
+    {selected ? `Selected: ${selected.option.label}` : locked ? 'No detail selected.' : 'Select a detail on the diagram.'}
+    {reveal && outcome === 'incorrect' && ` · Correct answer: ${options.find(option => option.id === question.answer)?.label ?? ''}`}
+   </p>
+   {!locked && <button type="submit" disabled={!selected || busy} className="min-h-11 rounded-xl bg-sky-800 px-5 text-sm font-bold text-white disabled:bg-slate-300 disabled:text-slate-700">Check answer</button>}
+  </div> : <fieldset className="min-w-0 space-y-3" disabled={busy || locked}>
+   <legend className="text-sm font-bold text-slate-950">{hasImages ? 'Choose a picture' : 'Choose an answer'}</legend>
    {hasImages && <div className="min-h-11">
     {!locked && <QuizPictureInspector pictures={options} removedIds={removedIds} art={art}/>}
    </div>}
    <div className={`grid gap-2.5 ${gridColumns}`}>
-    {choices.map(({option,letter})=>{
+    {choices.map(({option})=>{
      const selected = selectedId===option.id;
      const hit = locked && selected && outcome !== 'timeout' ? outcome : undefined;
      const correct = hit === 'correct' || (reveal && option.id === question.answer);
      const incorrect = hit === 'incorrect' || (reveal && selected && !correct);
      const labelIsVisual = Boolean(option.sourceGraphic);
-     return <label key={option.id} data-quiz-outcome={hit} className={`lq-quiz-choice relative flex min-h-12 min-w-0 flex-col justify-start gap-2 rounded-xl border-2 p-2.5 shadow-sm transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-sky-600 ${locked||busy?'':'cursor-pointer hover:border-sky-600'}
+     return <label key={option.id} data-quiz-outcome={hit} className={`lq-quiz-choice lq-mission-answer relative flex min-h-12 min-w-0 flex-col justify-start gap-2 rounded-xl border-2 p-2.5 shadow-sm transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-sky-600 ${locked||busy?'':'cursor-pointer hover:border-sky-600'}
       ${correct?'border-emerald-600 bg-emerald-50':incorrect?'border-red-500 bg-red-50':selected?'border-sky-600 bg-[#e7f5fc]':'border-slate-200 bg-white'}`}>
       <input type="radio" name={`picture-hunt-${question.id}`} value={option.id} checked={selected}
-       onChange={()=>onSelect(option.id)} aria-label={`${letter}. ${option.sourceGraphic?.transcript || option.label}`} className="sr-only"/>
+       onChange={()=>onSelect(option.id)} aria-label={option.sourceGraphic?.transcript || option.label} className="sr-only"/>
       <div className="flex min-w-0 items-center gap-2.5">
-       <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold ${selected||correct?'bg-sky-800 text-white':'bg-sky-100 text-sky-950'}`}>{letter}</span>
        {!labelIsVisual && <span className="min-w-0 break-words text-sm font-semibold leading-snug text-slate-950">{option.label}</span>}
+       {!locked && selected && <Check size={16} className="ml-auto shrink-0 text-sky-800" aria-hidden="true"/>}
        {incorrect && <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs font-bold text-red-900"><XCircle size={15} aria-hidden="true"/> Incorrect</span>}
        {correct && <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs font-bold text-emerald-900"><CheckCircle2 size={15} aria-hidden="true"/> Correct</span>}
       </div>
@@ -88,12 +87,34 @@ export function PictureHuntBoard({question,selectedId,removedIds,locked,showAnsw
    </div>
    <div className="min-h-11">
     {!locked && <div className="flex flex-wrap items-center justify-between gap-2.5">
-    <p className="text-sm text-slate-700" aria-live="polite">{selected ? `Choice ${selected.letter} selected` : 'Select a choice to continue.'}</p>
+    <p className="text-sm text-slate-700" aria-live="polite">{selected ? `Selected: ${selected.option.label}` : 'Select a choice to continue.'}</p>
     <button type="submit" disabled={!selected || busy} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-sky-800 px-5 py-2.5 text-sm font-bold text-white hover:bg-sky-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 disabled:bg-slate-300 disabled:text-slate-700">
      Submit Answer
     </button>
     </div>}
    </div>
-  </fieldset>
+  </fieldset>}
  </form>;
+}
+
+function HuntEvidence({ question, locked, reveal, onSelect, targets, selectedId }: { question: QuizQuestion; locked: boolean; reveal: boolean; onSelect: (id: string) => void; targets?: ReturnType<typeof pictureHuntTargets>; selectedId: string }) {
+ const sourceImage = question.sourceImageUrl?.trim();
+ const selection = !locked && targets ? {
+  targets,
+  selected: targets.filter(target => question.pictureOptions?.some(option => option.id === selectedId
+   && normalizeHuntTarget(option.label) === normalizeHuntTarget(target.answer))).map(target => target.label),
+  select: (clue: string) => {
+   const target = targets.find(item => item.label === clue);
+   const option = question.pictureOptions?.find(candidate => target && normalizeHuntTarget(candidate.label) === normalizeHuntTarget(target.answer));
+   if (option) onSelect(option.id);
+  },
+ } : undefined;
+ const visualEvidence = question.sourceGraphic
+  ? <PictureHuntVisual block={question.sourceGraphic} questionClue animate
+      revealed={reveal} explanation={reveal ? question.explanation : undefined} selection={selection}/>
+  : sourceImage ? <PictureHuntQuestionImage key={sourceImage} src={sourceImage} description="Question illustration"/> : null;
+ return <>
+  {visualEvidence}
+  {!locked && <QuizEvidenceZoom>{visualEvidence}</QuizEvidenceZoom>}
+ </>;
 }

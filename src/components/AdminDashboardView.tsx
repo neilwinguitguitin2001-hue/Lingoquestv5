@@ -1,3 +1,5 @@
+import { ViewportOverlay } from './ViewportOverlay';
+import { PrincipalAccountSettings } from './PrincipalAccountSettings';
 import { DivisionAuthenticatorSettings } from './AuthenticatorVerification';
 import { DivisionAccountDirectory } from './DivisionAccountDirectory';
 import { DivisionActivityLog } from './DivisionActivityLog';
@@ -75,6 +77,7 @@ import { InteractiveIslandMap, IslandStationData } from './InteractiveIslandMap'
 
 interface AdminDashboardViewProps {
   currentAdmin: AdminAccount;
+  onOwnProfileSaved: (profile: { display_name: string; email: string }) => void;
   schoolManagement?: React.ReactNode;
   admins?: AdminAccount[];
   allUsers: UserAccount[];
@@ -116,6 +119,7 @@ interface AdminDashboardViewProps {
 
 export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   currentAdmin,
+  onOwnProfileSaved,
   schoolManagement,
   admins,
   allUsers,
@@ -143,6 +147,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
 }) => {
   // Navigation tabs
   const [learnerGrants, setLearnerGrants] = useState<Record<string, { purpose: string; expires_at: string }>>({});
+  const [accountSecurityRevision, setAccountSecurityRevision] = useState(0);
   const [activeTab, setActiveTab] = useState<
     | 'ACCOUNT_MANAGEMENT'
     | 'ACCOUNT_SETTINGS'
@@ -156,6 +161,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
     | 'FEEDBACK_CONSOLE'
     | 'REPORTS'
   >(schoolManagement ? 'SCHOOL_MANAGEMENT' : 'REPORTS');
+  const [showMoreTools, setShowMoreTools] = useState(false);
   const settingsHeading = React.useRef<HTMLHeadingElement>(null);
   const isDivisionAccount = currentAdmin.adminScope === 'division';
 
@@ -845,7 +851,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   return (
     <div className="lq-view animate-fade-in">
       <DashboardGuide key={currentAdmin.id + String(isMainAdmin)} accountId={currentAdmin.id}
-        role={isMainAdmin ? 'division' : 'principal'} currentView="ADMIN" onNavigate={() => {}} />
+        role={isMainAdmin ? 'division' : 'principal'} currentView="ADMIN" onNavigate={() => {}} onReturnHome={() => setActiveTab('SCHOOL_MANAGEMENT')} />
 
       {/* Toast Notification */}
       {actionNotice && (
@@ -957,7 +963,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                 soundFX.playClick();
                 setActiveTab('REPORTS');
               }}
-              className={`inline-flex items-center gap-2 min-h-11 rounded-xl px-4 py-2.5 text-sm font-semibold transition cursor-pointer ${activeTab === 'REPORTS' ? 'bg-amber-300 text-slate-950' : 'bg-white/10 text-white hover:bg-white/20'}`}
+              className={`${showMoreTools || activeTab === 'REPORTS' ? 'inline-flex' : 'hidden sm:inline-flex'} items-center gap-2 min-h-11 rounded-xl px-4 py-2.5 text-sm font-semibold transition cursor-pointer ${activeTab === 'REPORTS' ? 'bg-amber-300 text-slate-950' : 'bg-white/10 text-white hover:bg-white/20'}`}
             >
               <BarChart2 className="w-4 h-4" /> Reports &amp; Analytics
             </button>
@@ -981,7 +987,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               soundFX.playClick();
               setActiveTab('STUDENT_ROSTER');
             }}
-            className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+            className={`${showMoreTools || activeTab === 'STUDENT_ROSTER' ? 'inline-flex' : 'hidden sm:inline-flex'} items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === 'STUDENT_ROSTER'
                 ? 'bg-amber-300 text-slate-950'
                 : 'bg-white/10 text-slate-200 hover:bg-white/20'
@@ -999,7 +1005,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               soundFX.playClick();
               setActiveTab('MODULE_MANAGER');
             }}
-            className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+            className={`${showMoreTools || activeTab === 'MODULE_MANAGER' ? 'inline-flex' : 'hidden sm:inline-flex'} items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === 'MODULE_MANAGER'
                 ? 'bg-amber-300 text-slate-950'
                 : 'bg-white/10 text-slate-200 hover:bg-white/20'
@@ -1017,7 +1023,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               soundFX.playClick();
               setActiveTab('CURRICULUM_ANALYTICS');
             }}
-            className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+            className={`${showMoreTools || activeTab === 'CURRICULUM_ANALYTICS' ? 'inline-flex' : 'hidden sm:inline-flex'} items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === 'CURRICULUM_ANALYTICS'
                 ? 'bg-amber-300 text-slate-950'
                 : 'bg-white/10 text-slate-200 hover:bg-white/20'
@@ -1032,7 +1038,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               soundFX.playClick();
               setActiveTab('ARCHIPELAGO_MAP');
             }}
-            className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+            className={`${showMoreTools || activeTab === 'ARCHIPELAGO_MAP' ? 'inline-flex' : 'hidden sm:inline-flex'} items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === 'ARCHIPELAGO_MAP'
                 ? 'bg-amber-300 text-slate-950'
                 : 'bg-white/10 text-slate-200 hover:bg-white/20'
@@ -1048,7 +1054,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               soundFX.playClick();
               setActiveTab('SUB_ADMINS');
             }}
-            className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+            className={`${showMoreTools || activeTab === 'SUB_ADMINS' ? 'inline-flex' : 'hidden sm:inline-flex'} items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === 'SUB_ADMINS'
                 ? 'bg-amber-300 text-slate-950'
                 : 'bg-white/10 text-slate-200 hover:bg-white/20'
@@ -1067,7 +1073,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               soundFX.playClick();
               setActiveTab('AUDIT_LOG');
             }}
-            className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+            className={`${showMoreTools || activeTab === 'AUDIT_LOG' ? 'inline-flex' : 'hidden sm:inline-flex'} items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === 'AUDIT_LOG'
                 ? 'bg-amber-300 text-slate-950'
                 : 'bg-white/10 text-slate-200 hover:bg-white/20'
@@ -1085,7 +1091,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               soundFX.playClick();
               setActiveTab('FEEDBACK_CONSOLE');
             }}
-            className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+            className={`${showMoreTools || activeTab === 'FEEDBACK_CONSOLE' ? 'inline-flex' : 'hidden sm:inline-flex'} items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               activeTab === 'FEEDBACK_CONSOLE'
                 ? 'bg-amber-300 text-slate-950'
                 : 'bg-white/10 text-slate-200 hover:bg-white/20'
@@ -1102,6 +1108,10 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                 {feedbackItems.length}
               </span>
             )}
+          </button>
+          <button type="button" aria-expanded={showMoreTools} onClick={() => setShowMoreTools(value => !value)}
+            className="min-h-11 rounded-xl border border-slate-400 px-4 text-sm font-semibold text-white sm:hidden">
+            {showMoreTools ? 'Fewer division tools' : 'More division tools'}
           </button>
         </div>
         </div>
@@ -1120,7 +1130,8 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               <h2 ref={settingsHeading} id="division-account-heading" tabIndex={-1} className="scroll-mt-40 font-display text-2xl font-bold">Account Settings</h2>
               <p className="text-sm text-slate-600">Sign-in security for <strong className="break-words text-slate-900">{currentAdmin.name}</strong>.</p>
             </header>
-            <DivisionAuthenticatorSettings key={currentAdmin.id} />
+            <PrincipalAccountSettings key={accountSecurityRevision} accountId={currentAdmin.id} isDivision onProfileSaved={onOwnProfileSaved} />
+            <DivisionAuthenticatorSettings key={currentAdmin.id} onChanged={() => setAccountSecurityRevision(value => value + 1)} />
           </div>
         </section>
       )}
@@ -2172,7 +2183,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       {/* MODAL: Suspend Account Reason */}
       {/* ---------------------------------------------------- */}
       {suspendingUser && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <ViewportOverlay className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lq-woven-card lq-woven-pad-6 bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-scale-in">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-amber-700 font-bold">
@@ -2216,14 +2227,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </ViewportOverlay>
       )}
 
       {/* ---------------------------------------------------- */}
       {/* MODAL: Delete Module Confirmation */}
       {/* ---------------------------------------------------- */}
       {deletingModule && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <ViewportOverlay className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lq-woven-card lq-woven-pad-6 bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-scale-in">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-rose-600 font-bold">
@@ -2257,14 +2268,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </ViewportOverlay>
       )}
 
       {/* ---------------------------------------------------- */}
       {/* MODAL: Create / Edit Module Form */}
       {/* ---------------------------------------------------- */}
       {(isCreatingModule || editingModule) && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <ViewportOverlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="lq-woven-card lq-woven-pad-6 bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl space-y-6 my-8 animate-scale-in max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
@@ -2500,12 +2511,12 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </div>
             </form>
           </div>
-        </div>
+        </ViewportOverlay>
       )}
 
       {/* Student Drill-Down Performance Modal (Admin Read-Only) */}
       {selectedStudentForDrillDown && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <ViewportOverlay className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lq-woven-card lq-woven-pad-6 bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center gap-3">
@@ -2694,14 +2705,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </ViewportOverlay>
       )}
 
       {/* ================================================================ */}
       {/* MODAL 1: ADD SUB-ADMINISTRATOR (Main Admin Authority Only) */}
       {/* ================================================================ */}
       {showAddSubAdminModal && isMainAdmin && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <ViewportOverlay className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="lq-woven-card lq-woven-pad-0 bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden space-y-5 my-8">
             <div className="p-6 bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -2861,14 +2872,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </div>
             </form>
           </div>
-        </div>
+        </ViewportOverlay>
       )}
 
       {/* ================================================================ */}
       {/* MODAL 2: EDIT SUB-ADMINISTRATOR (Main Admin Authority Only) */}
       {/* ================================================================ */}
       {editingSubAdmin && isMainAdmin && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <ViewportOverlay className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lq-woven-card lq-woven-pad-0 bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden space-y-5">
             <div className="p-5 bg-slate-900 text-white flex items-center justify-between">
               <div>
@@ -2961,14 +2972,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </div>
             </form>
           </div>
-        </div>
+        </ViewportOverlay>
       )}
 
       {/* ================================================================ */}
       {/* MODAL 3: DELETE SUB-ADMINISTRATOR (Main Admin Authority Only) */}
       {/* ================================================================ */}
       {deletingSubAdmin && isMainAdmin && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <ViewportOverlay className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lq-woven-card lq-woven-pad-6 bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 p-6 space-y-4">
             <div className="flex items-center gap-3 text-rose-600">
               <div className="w-10 h-10 rounded-2xl bg-rose-50 flex items-center justify-center shrink-0">
@@ -3011,14 +3022,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </ViewportOverlay>
       )}
 
       {/* ================================================================ */}
       {/* MODAL 4: SINGLE AUDIT LOG PERMANENT DELETE (Full Delete Option) */}
       {/* ================================================================ */}
       {confirmDeleteAudit && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <ViewportOverlay className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lq-woven-card lq-woven-pad-6 bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 p-6 space-y-4 animate-scale-in">
             <div className="flex items-center gap-3 text-rose-600">
               <div className="w-10 h-10 rounded-2xl bg-rose-50 flex items-center justify-center shrink-0">
@@ -3074,14 +3085,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </ViewportOverlay>
       )}
 
       {/* ================================================================ */}
       {/* MODAL 5: BULK AUDIT LOGS PERMANENT DELETE */}
       {/* ================================================================ */}
       {showBulkDeleteModal && selectedAuditIds.length > 0 && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <ViewportOverlay className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="lq-woven-card lq-woven-pad-6 bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 p-6 space-y-4 animate-scale-in">
             <div className="flex items-center gap-3 text-rose-600">
               <div className="w-10 h-10 rounded-2xl bg-rose-50 flex items-center justify-center shrink-0">
@@ -3124,7 +3135,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </ViewportOverlay>
       )}
 
 

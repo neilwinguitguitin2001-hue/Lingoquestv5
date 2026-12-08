@@ -30,6 +30,7 @@ export type PrincipalSettings = {
   email_verified: boolean;
   pending_email: string | null;
   requests: CorrectionRequest[];
+  authenticators?: { id: string; name: string }[];
 };
 
 const allowedMessages = new Set([
@@ -52,10 +53,16 @@ export function demoEmail(email: string) {
   return /@example\.(test|invalid)$/i.test(email);
 }
 
-export async function changePrincipalCredential(accountId: string, currentPassword: string, change: { email: string } | { password: string }) {
+export async function changePrincipalCredential(accountId: string, currentPassword: string, change: { email: string } | { password: string },
+  authenticator?: { factorId: string; code: string }) {
   const settings = await principalRpc<PrincipalSettings>('staff_account_settings');
   if (!settings?.email || !settings.email_verified) throw new Error('A verified sign-in email is required.');
   if ('email' in change && demoEmail(settings.email)) throw new Error('This sample account uses password sign-in.');
+
+  const factors = settings.authenticators ?? [];
+  if (factors.length && (!authenticator || !factors.some(factor => factor.id === authenticator.factorId) || !/^\d{6}$/.test(authenticator.code))) {
+    throw new Error('Enter a current six-digit code from your authenticator.');
+  }
 
   const client = createSignupClient();
   const { data, error } = await client.auth.signInWithPassword({ email: settings.email, password: currentPassword });
@@ -64,6 +71,10 @@ export async function changePrincipalCredential(accountId: string, currentPasswo
     throw new Error('The current password could not be verified. Check it and try again.');
   }
   try {
+    if (factors.length && authenticator) {
+      const { error: verificationError } = await client.auth.mfa.challengeAndVerify(authenticator);
+      if (verificationError) throw new Error('The authenticator code could not be verified.');
+    }
     const { error: updateError } = await client.auth.updateUser(change, { emailRedirectTo: window.location.origin });
     if (updateError) {
       if (updateError.code === 'same_password') throw new Error('Choose a different password.');

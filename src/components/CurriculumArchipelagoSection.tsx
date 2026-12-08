@@ -1,3 +1,4 @@
+import { IslandPalm } from './IslandPalm';
 import React, { useEffect, useState } from 'react';
 import {
   Anchor,
@@ -588,18 +589,8 @@ export const CurriculumArchipelagoSection: React.FC = () => {
                 />
                 <circle cx="136" cy="195" r="14" fill="#15803D" />
 
-                {/* Towering Palms */}
-                <path d="M 130,193 C 134,177 136,163 130,153" stroke="#78350F" strokeWidth="2.2" strokeLinecap="round" fill="none" />
-                <g className="animate-frond-flutter-1" style={{ transformOrigin: '130px 153px' }}>
-                  <path d="M 130,153 Q 116,145 108,155" stroke="#16A34A" strokeWidth="1.8" fill="none" />
-                  <path d="M 130,153 Q 144,143 152,153" stroke="#22C55E" strokeWidth="1.8" fill="none" />
-                </g>
-
-                <path d="M 144,197 C 140,183 138,171 142,161" stroke="#78350F" strokeWidth="1.8" strokeLinecap="round" fill="none" />
-                <g className="animate-frond-flutter-2" style={{ transformOrigin: '142px 161px' }}>
-                  <path d="M 142,161 Q 130,155 124,163" stroke="#15803D" strokeWidth="1.5" fill="none" />
-                  <path d="M 142,161 Q 152,153 160,161" stroke="#4ADE80" strokeWidth="1.5" fill="none" />
-                </g>
+                <IslandPalm transform="translate(128 193) scale(.78 1.22)" />
+                <IslandPalm transform="translate(146 197) scale(-.62 1.03)" />
 
                 {/* San Victor Wooden Marine Dock */}
                 <line x1="132" y1="215" x2="135" y2="258" stroke="#78350F" strokeWidth="3.5" strokeLinecap="round" />
@@ -708,18 +699,8 @@ export const CurriculumArchipelagoSection: React.FC = () => {
                 <ellipse cx="475" cy="206" rx="26" ry="12" fill="url(#islandJungleRidge)" />
                 <ellipse cx="472" cy="204" rx="20" ry="8" fill="#15803D" />
 
-                {/* Waniban Coconut Palms Cluster */}
-                <path d="M 470,204 C 473,188 475,174 470,162" stroke="#78350F" strokeWidth="2.2" strokeLinecap="round" fill="none" />
-                <g className="animate-frond-flutter-1" style={{ transformOrigin: '470px 162px' }}>
-                  <path d="M 470,162 Q 455,154 448,164" stroke="#16A34A" strokeWidth="1.8" fill="none" />
-                  <path d="M 470,162 Q 484,154 492,163" stroke="#22C55E" strokeWidth="1.8" fill="none" />
-                </g>
-
-                <path d="M 485,206 C 482,192 480,180 485,170" stroke="#78350F" strokeWidth="1.8" strokeLinecap="round" fill="none" />
-                <g className="animate-frond-flutter-2" style={{ transformOrigin: '485px 170px' }}>
-                  <path d="M 485,170 Q 474,162 468,171" stroke="#15803D" strokeWidth="1.6" fill="none" />
-                  <path d="M 485,170 Q 496,161 504,170" stroke="#4ADE80" strokeWidth="1.6" fill="none" />
-                </g>
+                <IslandPalm transform="translate(468 204) scale(.78 1.24)" />
+                <IslandPalm transform="translate(487 206) scale(-.65 1.03)" />
 
                 {/* Dock to Anchorage */}
                 <line x1="472" y1="216" x2="475" y2="283" stroke="#78350F" strokeWidth="3" strokeLinecap="round" />
@@ -794,18 +775,8 @@ export const CurriculumArchipelagoSection: React.FC = () => {
                   opacity="0.5"
                 />
 
-                {/* Coastal Coconut Palms */}
-                <path d="M 636,106 C 633,91 630,76 636,66" stroke="#78350F" strokeWidth="2.2" strokeLinecap="round" fill="none" />
-                <g className="animate-frond-flutter-1" style={{ transformOrigin: '636px 66px' }}>
-                  <path d="M 636,66 Q 622,58 614,70" stroke="#16A34A" strokeWidth="1.8" fill="none" />
-                  <path d="M 636,66 Q 649,56 659,66" stroke="#22C55E" strokeWidth="1.8" fill="none" />
-                </g>
-
-                <path d="M 656,110 C 658,98 661,86 657,74" stroke="#78350F" strokeWidth="1.8" strokeLinecap="round" fill="none" />
-                <g className="animate-frond-flutter-2" style={{ transformOrigin: '657px 74px' }}>
-                  <path d="M 657,74 Q 645,67 640,77" stroke="#16A34A" strokeWidth="1.6" fill="none" />
-                  <path d="M 657,74 Q 668,66 675,74" stroke="#22C55E" strokeWidth="1.6" fill="none" />
-                </g>
+                <IslandPalm transform="translate(634 106) scale(.85 1.2)" />
+                <IslandPalm transform="translate(657 110) scale(-.62 1.02)" />
 
                 {/* Wooden Landing Pier to Anchorage */}
                 <line x1="642" y1="126" x2="645" y2="168" stroke="#78350F" strokeWidth="3" strokeLinecap="round" />

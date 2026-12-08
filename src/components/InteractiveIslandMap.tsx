@@ -1,3 +1,4 @@
+import { IslandPalm } from './IslandPalm';
 import { IslandBoat } from './IslandBoat';
 import { useMapAudio } from '../context/AudioContext';
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
@@ -213,17 +214,16 @@ export const InteractiveIslandMap: React.FC<InteractiveIslandMapProps> = ({
   showRouteLine = true,
   writingDiscovery,
 }) => {
-  const isLandingMap = mode === 'signin';
   const mapRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [activeInput, setActiveInput] = useState<'keyboard' | 'touch' | null>(null);
   const engagingWithMap = inView && (hovering || activeInput !== null);
-  useMapAudio(isLandingMap ? (engagingWithMap ? 'landingFocused' : 'landingIdle') : 'dashboard');
+  useMapAudio(interactive && engagingWithMap);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!isLandingMap || !map) return;
+    if (!interactive || !map) return;
 
     const threshold = 0.2;
     const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
@@ -242,7 +242,7 @@ export const InteractiveIslandMap: React.FC<InteractiveIslandMapProps> = ({
       observer?.disconnect();
       document.removeEventListener('pointerdown', clearOutsideInteraction, true);
     };
-  }, [isLandingMap]);
+  }, [interactive]);
   // Keep onSelectIsland in a ref so changes in parent callbacks do not trigger effect re-runs
   const onSelectIslandRef = useRef(onSelectIsland);
   onSelectIslandRef.current = onSelectIsland;
@@ -432,14 +432,14 @@ export const InteractiveIslandMap: React.FC<InteractiveIslandMapProps> = ({
       className={`relative w-full max-w-[1280px] mx-auto select-none ${className}`}
       role="region"
       aria-label="Illustrated map of six islands in Davao Oriental"
-      onPointerEnter={isLandingMap ? event => setHovering(event.pointerType === 'mouse') : undefined}
-      onPointerLeave={isLandingMap ? () => setHovering(false) : undefined}
-      onPointerDown={isLandingMap ? event => setActiveInput(event.pointerType === 'mouse' ? null : 'touch') : undefined}
-      onFocus={isLandingMap ? event => {
+      onPointerEnter={interactive ? event => setHovering(event.pointerType === 'mouse') : undefined}
+      onPointerLeave={interactive ? () => setHovering(false) : undefined}
+      onPointerDown={interactive ? event => setActiveInput(event.pointerType === 'mouse' ? null : 'touch') : undefined}
+      onFocus={interactive ? event => {
         if (event.target.matches(':focus-visible')) setActiveInput('keyboard');
       } : undefined}
-      onKeyDown={isLandingMap ? () => setActiveInput('keyboard') : undefined}
-      onBlur={isLandingMap ? event => {
+      onKeyDown={interactive ? () => setActiveInput('keyboard') : undefined}
+      onBlur={interactive ? event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setActiveInput(input => input === 'keyboard' ? null : input);
       } : undefined}
     >
@@ -835,7 +835,20 @@ export const InteractiveIslandMap: React.FC<InteractiveIslandMapProps> = ({
       `}</style>
 
       <div className="davao-map-frame">
-        <div className="davao-map-scene-wrap">
+        {interactive && <div className="border-b border-sky-800/60 bg-[#0B2946] p-3 text-sky-50 min-[900px]:hidden">
+          <label className="grid gap-1.5 text-sm font-semibold">
+            Choose an island
+            <select value={activeIsland.id} onChange={event => {
+              const index = islands.findIndex(island => island.id === event.target.value);
+              if (index >= 0) goToIsland(index);
+            }} className="min-h-11 min-w-0 rounded-lg border border-sky-400/60 bg-[#07192F] px-3 text-base">
+              {islands.map(island => <option key={island.id} value={island.id}>{island.name} · {island.place}</option>)}
+            </select>
+          </label>
+          <p className="mt-2 text-sm leading-relaxed text-sky-100">{activeIsland.note}</p>
+          <p className="mt-1 text-sm text-sky-200">Swipe the map sideways to explore.</p>
+        </div>}
+        <div className="davao-map-scene-wrap" role={interactive ? 'region' : undefined} aria-label={interactive ? 'Scrollable island map' : undefined} tabIndex={interactive ? 0 : undefined}>
           <div className="davao-map-scene">
             <svg
               viewBox="0 0 1200 480"
@@ -975,23 +988,6 @@ export const InteractiveIslandMap: React.FC<InteractiveIslandMapProps> = ({
                 <filter id="blur5" x="-10%" y="-100%" width="120%" height="300%">
                   <feGaussianBlur stdDeviation="5" />
                 </filter>
-
-                <g id="palm"><g className="davao_palm_bend">
-                  <path
-                    d="M0 0 C3 -10 -1 -20 4 -30"
-                    stroke="#8a5a2b"
-                    strokeWidth="2.6"
-                    fill="none"
-                    strokeLinecap="round"
-                  />
-                  <g className="davao_fronds" stroke="#2f9a4c" strokeWidth="2.6" fill="none" strokeLinecap="round">
-                    <path d="M4 -30 C-6 -40 -18 -36 -24 -26" />
-                    <path d="M4 -30 C-2 -44 10 -48 20 -42" />
-                    <path d="M4 -30 C14 -38 26 -32 28 -22" />
-                    <path d="M4 -30 C-10 -32 -20 -26 -26 -18" />
-                    <path d="M4 -30 C16 -28 24 -22 26 -14" />
-                  </g>
-                </g></g>
 
                 <path
                   id="dinoBody"
@@ -1309,31 +1305,13 @@ export const InteractiveIslandMap: React.FC<InteractiveIslandMapProps> = ({
                   <ellipse cx="16" cy="-15" rx="5" ry="3" />
                 </g>
 
-                {/* Distinctive Lone Tall Coconut Palm (Prominent feature in reference image 1 rising above center-right) */}
-                <g transform="translate(6, -26)"><g className="davao_palm_bend">
-                  {/* Tall curved slender trunk */}
-                  <path
-                    d="M0 8 C1 -6 3 -16 2 -26"
-                    stroke="#78350f"
-                    strokeWidth="2.2"
-                    fill="none"
-                    strokeLinecap="round"
-                  />
-                  {/* Palm fronds crowning the tall palm */}
-                  <g className="davao_fronds" stroke="#15803d" strokeWidth="2.2" fill="none" strokeLinecap="round">
-                    <path d="M2 -26 C-7 -34 -15 -30 -18 -22" />
-                    <path d="M2 -26 C-2 -37 7 -40 14 -35" />
-                    <path d="M2 -26 C11 -33 19 -28 20 -19" />
-                    <path d="M2 -26 C-8 -26 -14 -20 -17 -13" />
-                    <path d="M2 -26 C12 -23 18 -18 19 -11" />
-                  </g>
-                  <circle cx="2" cy="-26" r="2.2" fill="#854d0e" />
-                </g></g>
+                {/* Tall coconut palm above the forest canopy */}
+                <IslandPalm transform="translate(6, -19) scale(.86, 1.17)" />
 
                 {/* Companion Palm on the Left Slope */}
-                <use className="davao_palm_instance" href="#palm" transform="translate(-24, -14) scale(0.9)" />
+                <IslandPalm transform="translate(-24, -14) scale(0.9)" />
                 {/* Companion Palm on the Far-Right Edge */}
-                <use className="davao_palm_instance" href="#palm" transform="translate(28, -6) scale(0.75)" />
+                <IslandPalm transform="translate(28, -6) scale(-.75, .75)" />
 
                 {/* Gentle Shoreline Water Wash / Gentle Surf Lapping on the Sand */}
                 <path
@@ -1422,8 +1400,8 @@ export const InteractiveIslandMap: React.FC<InteractiveIslandMapProps> = ({
                   <circle cx="-38" cy="-2" r="4" />
                   <circle cx="-18" cy="-4" r="4" />
                 </g>
-                <use className="davao_palm_instance" href="#palm" transform="translate(-34,-4) scale(.9)" />
-                <use className="davao_palm_instance" href="#palm" transform="translate(-14,-2) scale(.72)" />
+                <IslandPalm transform="translate(-34,-4) scale(.9)" />
+                <IslandPalm transform="translate(-14,-2) scale(-.65,.72)" />
               </g>
 
               {/* 4 · Pujada Island: big forested hills, curving white beach */}
@@ -1476,9 +1454,9 @@ export const InteractiveIslandMap: React.FC<InteractiveIslandMapProps> = ({
                   strokeLinecap="round"
                   opacity=".9"
                 />
-                <use className="davao_palm_instance" href="#palm" transform="translate(-26,-26) scale(1.1)" />
-                <use className="davao_palm_instance" href="#palm" transform="translate(12,-32) scale(1)" />
-                <use className="davao_palm_instance" href="#palm" transform="translate(40,-14) scale(.8)" />
+                <IslandPalm transform="translate(-26,-26) scale(1.1)" />
+                <IslandPalm transform="translate(12,-32) scale(-.94,1)" />
+                <IslandPalm transform="translate(40,-14) scale(.8)" />
               </g>
 
               {/* 5 · Sleeping Dinosaur (Badas, Mati City): recreated based on real landmark headland */}
@@ -1506,7 +1484,6 @@ export const InteractiveIslandMap: React.FC<InteractiveIslandMapProps> = ({
                     <ellipse cx="50" cy="-28" rx="16" ry="12" />
                     <ellipse cx="82" cy="-14" rx="14" ry="10" />
                     <ellipse cx="112" cy="-20" rx="14" ry="10" />
-                    <ellipse cx="138" cy="-8" rx="12" ry="8" />
                   </g>
                   {/* Vibrant tropical midtone ridges */}
                   <g fill="#1e7b3f" opacity=".75">
@@ -1531,33 +1508,19 @@ export const InteractiveIslandMap: React.FC<InteractiveIslandMapProps> = ({
                   />
                   {/* Cliff rock striations */}
                   <path
-                    d="M-120 22 L-118 36 M-70 20 L-68 34 M0 22 L2 35 M60 20 L62 34 M110 22 L112 33"
+                    d="M-106 21 l2 5 M-54 22 l2 6 M6 20 l2 7 M62 18 l2 5"
                     stroke="#5a2e12"
                     strokeWidth="1.2"
                     strokeOpacity=".4"
                   />
+                  {/* Closed eye and nostril stay inside the head silhouette. */}
+                  <path d="M124 -12 q5 4 10 0" stroke="#0a2a16" strokeWidth="2"
+                    fill="none" strokeLinecap="round" />
+                  <ellipse cx="147" cy="2" rx="2.5" ry="1.5" fill="#0d3b1e" opacity=".75" />
                 </g>
-                {/* Coastal white surf breakers along the entire base */}
-                <path
-                  d="M-145 26 C-80 32 -10 36 60 32 C105 28 135 14 154 8"
-                  stroke="#ffffff"
-                  strokeWidth="2.4"
-                  fill="none"
-                  strokeLinecap="round"
-                  opacity=".8"
-                />
-                {/* Sandy cove at snout tip touching the bay */}
-                <ellipse cx="148" cy="18" rx="14" ry="4" fill="url(#sand)" />
-                {/* Sleeping dinosaur resting eye contour */}
-                <path
-                  d="M126 -16 q6 4 12 0"
-                  stroke="#0a2a16"
-                  strokeWidth="2.2"
-                  fill="none"
-                  strokeLinecap="round"
-                />
-                {/* Subtle resting nostril dip */}
-                <ellipse cx="150" cy="14" rx="3.5" ry="2" fill="#0d3b1e" opacity=".6" />
+                {/* A single wave below the cliff, leaving the head and shoreline clear. */}
+                <path d="M-142 31 C-99 36 -65 37 -30 38 C20 40 70 37 101 32"
+                  stroke="#d9f5ff" strokeWidth="1.8" fill="none" strokeLinecap="round" opacity=".65" />
               </g>
 
               {/* Piers + anchors */}

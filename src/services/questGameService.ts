@@ -18,6 +18,7 @@ export interface QuestQuestionResponse {
 export interface QuestGradeResponse {
   correct: boolean;
   expired: boolean;
+  explanation?: string;
   balance: number | null;
 }
 export interface QuestPurchaseResponse {
@@ -45,4 +46,35 @@ export async function questGame<T>(action: string, fields: Record<string, unknow
     window.dispatchEvent(new CustomEvent('lingoquest:quest-balance', { detail: { balance } }));
   }
   return data as T;
+}
+
+export async function connectedCrosswordGame<T>(body: Record<string, unknown>): Promise<T> {
+  if (!supabase) throw new Error('Reconnect to LingoQuest to play a scored crossword.');
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new Error('Sign in again to continue.');
+  const response = await fetch('/api/connected-crossword', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data) throw new Error(data?.error || 'The crossword service is temporarily unavailable.');
+  if (typeof data.balance === 'number') {
+    window.dispatchEvent(new CustomEvent('lingoquest:quest-balance', { detail: { balance: data.balance } }));
+  }
+  return data as T;
+}
+
+export async function loadStaffQuizBank(moduleId: string, signal?: AbortSignal): Promise<QuizQuestion[]> {
+  const session = (await supabase?.auth.getSession())?.data.session;
+  if (!session) throw new Error('Sign in again to open the quiz preview.');
+  const response = await fetch(`/api/staff-quiz-bank?module=${encodeURIComponent(moduleId)}`, {
+    headers: { Authorization: `Bearer ${session.access_token}` },
+    signal,
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !Array.isArray(data?.questions)) {
+    throw new Error(data?.error || 'The student question bank is temporarily unavailable.');
+  }
+  return data.questions;
 }

@@ -39,10 +39,16 @@ export async function privateBootstrap(){
  const users:UserAccount[]=[ownStudent?{...own,points:ownStudent.points,badges:ownStudent.badges,completedModules:ownStudent.completedModules,progressByModule:ownStudent.progressByModule} as StudentAccount:own,...students.filter(s=>s.id!==own.id)];
  return {users,customModules:[],auditLogs:[],emailNotifications:[],systemFeedback:[]};
 }
+export class EmailConfirmationRequired extends Error {}
+
 export async function privateLogin(identifier:string,password:string,role:string){
  if(!supabase)throw Error('Private account access is not configured.');
  const r=await fetch('/api/account-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifier,password,role})});
- const data=await r.json();if(!r.ok)throw Error(data.error||'Unable to sign in.');
+ const data=await r.json();
+ if(!r.ok){
+  if(data.code==='email_not_confirmed')throw new EmailConfirmationRequired(data.error);
+  throw Error(data.error||'Unable to sign in.');
+ }
  const {error}=await supabase.auth.setSession(data.session);if(error)throw error;
  const boot=await privateBootstrap();const {data:session}=await supabase.auth.getUser();
  const own=boot.users.find(u=>u.id===session.user?.id);if(!own)throw Error('Account not available.');return own;

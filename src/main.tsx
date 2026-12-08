@@ -5,6 +5,8 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import { AuthProvider } from './context/AuthContext.tsx';
 import './index.css';
+import './components/InteractiveQuestChallenge.css';
+import './components/QuizSetup.css';
 import './components/LessonReading.css';
 import './components/QuizFinishScene.css';
 

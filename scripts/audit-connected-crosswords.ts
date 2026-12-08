@@ -51,6 +51,9 @@ for (const module of PDF_MODULES) {
    assert.ok(board.entries.some(entry=>entry.direction==='Across') && board.entries.some(entry=>entry.direction==='Down'));
    for (const [index,entry] of board.entries.entries()) {
     assert.equal(entry.question.difficulty,level);
+    assert.equal(entry.question.source?.fileId,source.fileId);
+    assert.equal(entry.question.source?.pdfSha256,source.sha256);
+    assert.ok(entry.question.source.page>0);
     assert.ok(entry.cells.some(key=>board.cells[key].entries.length>1));
     for (const [offset,key] of entry.cells.entries()) {
      assert.ok(board.cells[key].entries.includes(index));

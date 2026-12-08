@@ -34,7 +34,7 @@ const budgetParts = [artShares,pieChart(15,[1/3,1/3,1/3],['Paint','Brushes','Pap
 
 export const visualVerbalQuiz: VisualDraft[] = [
  {
-  difficulty:'easy',prompt:'Read the Adventure bar. How many books were borrowed?',
+  difficulty:'easy',prompt:'How many Adventure books were borrowed? Use the vertical scale.',
   clueGraphic:{...borrowing,evidenceLabels:['Adventure']},
   choices:['12','8','5','10'],answer:'12',explanation:'The Adventure bar reaches 12 on the vertical scale.',page:13,evidence:barEvidence,
  },
@@ -51,13 +51,13 @@ export const visualVerbalQuiz: VisualDraft[] = [
   explanation:'The final arrow ends at “Submit it.”',page:16,evidence:flowEvidence,
  },
  {
-  difficulty:'easy',prompt:'What place is directly above the gate on the map?',
+  difficulty:'easy',prompt:'Select the place directly above the gate on the map.',
   clueGraphic:{...campusMap(14),evidenceLabels:['Gate','Library']},
   choices:['Library','Clinic','Office','Gate'],answer:'Library',
   explanation:'The library is on the map’s left side, above the gate.',page:14,evidence:mapEvidence,
  },
  {
-  difficulty:'easy',prompt:'Read Rose’s row. What is the total enrollment?',
+  difficulty:'easy',prompt:'What is the total enrollment for Section Rose?',
   clueGraphic:{...enrollment,evidenceLabels:['Rose','45']},
   choices:['45','48','50','25'],answer:'45',
   explanation:'The Total column in Rose’s row shows 45.',page:14,evidence:tableEvidence,
@@ -69,7 +69,7 @@ export const visualVerbalQuiz: VisualDraft[] = [
   explanation:'The first point lines up with 4 on the vertical scale.',page:13,evidence:lineEvidence,
  },
  {
-  difficulty:'easy',prompt:'Which label is connected directly to the center of the project map?',
+  difficulty:'easy',prompt:'Which of these activities is connected to “School project” on the map?',
   clueGraphic:{...conceptMap(15,'School project',['Recycling','Cleanup','Planting']),evidenceLabels:['School project','Planting']},
   choices:['Planting','Attendance','Budget','Rehearsal'],answer:'Planting',
   explanation:'A branch leads directly from “School project” to “Planting.”',page:15,evidence:conceptEvidence,
@@ -92,7 +92,7 @@ export const visualVerbalQuiz: VisualDraft[] = [
   explanation:'Correct bars match the stated counts: mystery 8, adventure 12, biography 5.',page:13,evidence:barEvidence,
  },
  {
-  difficulty:'hard', prompt:'Which comparison follows from the module’s enrollment table?',
+  difficulty:'hard', prompt:'Which comparison is supported by the enrollment table shown?',
   clueGraphic:{...enrollment,evidenceLabels:['Gumamela','Rose','50','45']},
   choices:['Gumamela leads Rose by five students.','Rose leads Sampaguita by three students.','Sampaguita and Gumamela have equal totals.','Gumamela leads Sampaguita by five students.'],
   answer:'Gumamela leads Rose by five students.',explanation:'Subtract Rose’s 45 from Gumamela’s 50 to get five.',page:14,evidence:tableEvidence,

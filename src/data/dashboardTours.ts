@@ -3,7 +3,7 @@ export type TourRole = 'student' | 'teacher' | 'division' | 'principal';
 type Step = { title: string; body: string; target: string; view?: GuideView; clip?: string; speech?: string };
 
 const studentSteps: Step[] = [
-  { title: 'Find your next lesson', body: 'Select Continue learning to open your next lesson. If you see Open Island Quests, use it to browse lessons for your grade.', target: 'home', view: 'STUDENT_DASHBOARD', clip: 'student-home-guide', speech: 'Open your next lesson or browse Island Quests.' },
+  { title: 'Find your next lesson', body: 'Select Start learning or Continue learning to open your next lesson. If you see Open Island Quests, use it to browse lessons for your grade.', target: 'home', view: 'STUDENT_DASHBOARD', clip: 'student-home-guide', speech: 'Open your next lesson or browse Island Quests.' },
   { title: 'Explore Island Quests', body: 'Each island represents a school quarter. Use the map to find the modules for your grade.', target: 'islands', view: 'MAP' },
   { title: 'Open a lesson', body: 'Click the outlined Lesson button to open a module. Read Concepts & Rules and look through the illustrated examples.', target: 'lesson', view: 'MAP' },
   { title: 'From lesson to quiz', body: 'After reviewing the examples, select Mark lesson as complete, then Start quiz. If you already completed the lesson, select Continue to quiz.', target: 'quiz', view: 'MAP', clip: 'student-start-quiz-guide', speech: 'Mark the lesson complete, then select Start Quiz.' },

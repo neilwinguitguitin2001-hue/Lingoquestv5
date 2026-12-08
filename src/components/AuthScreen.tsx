@@ -1,3 +1,4 @@
+import { useDialogViewport } from './ResponsiveDialog';
 import { SiteFooter } from './SiteFooter';
 import {EmailOtpPanel} from './EmailOtpPanel';
 import {RegistrationIdentityFields, type RegistrationIdentity} from './RegistrationIdentityFields';
@@ -11,6 +12,7 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Compass,
   Copy,
@@ -42,7 +44,7 @@ import {
 } from '../types/lingoquest';
 import { lookupEnrollmentChoices, submitRegistration, type EnrollmentChoices } from '../services/registrationService';
 import { classLabel } from './TeachingClassFields';
-import { privateLogin } from '../services/privacyService';
+import { EmailConfirmationRequired, privateLogin } from '../services/privacyService';
 import { soundFX } from '../utils/soundEffects';
 import { LingoQuestLogo } from './LingoQuestLogo';
 import { InteractiveIslandMap, IslandStationData } from './InteractiveIslandMap';
@@ -78,6 +80,22 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
   const [registerRole, setRegisterRole] = useState<'student' | 'teacher' | 'principal'>('student');
 
   const accountDialog = useRef<HTMLDialogElement>(null);
+  useDialogViewport(accountDialog);
+  const [registrationStep, setRegistrationStep] = useState(0);
+  const registrationStepHeading = useRef<HTMLHeadingElement>(null);
+
+  function goToRegistrationStep(step: number) {
+    setRegistrationStep(step);
+    setErrorMsg('');
+    requestAnimationFrame(() => registrationStepHeading.current?.focus());
+  }
+
+  function advanceStudentRegistration(event: React.MouseEvent<HTMLButtonElement>) {
+    const step = event.currentTarget.form?.querySelector('[data-registration-step]:not([hidden])');
+    const fields = step?.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select');
+    for (const field of fields ?? []) if (!field.reportValidity()) return;
+    goToRegistrationStep(registrationStep + 1);
+  }
   const accountHeading = useRef<HTMLHeadingElement>(null);
   const accountError = useRef<HTMLDivElement>(null);
   const landingHeader = useRef<HTMLElement>(null);
@@ -222,6 +240,12 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
     } catch {}
   };
 
+  function openStudentEmailVerification(identifier: string) {
+    setErrorMsg('');
+    setLoginPassword('');
+    setOtpFlow({ purpose: 'registration', email: identifier.includes('@') ? identifier.trim() : '', role: 'student', sent: false });
+  }
+
   // Login handler with Supabase Auth and rate limiting
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -236,6 +260,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
       handleResetFailedAttempts();
       onLoginSuccess(account);
     } catch (error) {
+      if (error instanceof EmailConfirmationRequired) {
+        if (loginRole === 'student') openStudentEmailVerification(trimmedUser);
+        else setErrorMsg(error.message);
+        return;
+      }
       handleRecordFailedAttempt();
       setErrorMsg(error instanceof Error ? error.message : 'Unable to sign in.');
     } finally { setIsSubmitting(false); }
@@ -336,6 +365,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
       dialog.showModal();
     }
     setMode(nextMode);
+    if (nextMode === 'register') setRegistrationStep(0);
     setErrorMsg('');
     dialog.scrollTop = 0;
     requestAnimationFrame(() => {
@@ -349,7 +379,12 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
         <div className="absolute inset-x-0 top-0 pointer-events-none" aria-hidden="true"><InabelWovenStrip variant="azure" height={8}/></div>
         <div className="lq-page flex items-center justify-between gap-3">
           {/* Official Brand Logo */}
-          <span className="sm:hidden"><LingoQuestLogo size="sm" textColor="light" animated={false}/></span><span className="hidden sm:block"><LingoQuestLogo size="md" textColor="light" animated={false}/></span>
+          <span className="sm:hidden">
+            <LingoQuestLogo size="sm" textColor="light" animated />
+          </span>
+          <span className="hidden sm:block">
+            <LingoQuestLogo size="md" textColor="light" animated />
+          </span>
 
           <div className="lq-landing-header-actions">
             <a
@@ -378,7 +413,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
       <main className="lq-page relative z-10 flex flex-1 flex-col pb-12 sm:pb-16">
         <section aria-labelledby="landing-heading" className="lq-landing-hero">
-          <div className="relative min-w-0">
+          <div className="lq-landing-copy relative min-w-0">
             <p className="text-sm font-semibold text-slate-300">Grades 7–10 · DepEd Davao Oriental</p>
             <h1 id="landing-heading" className="lq-landing-title mt-4 max-w-[17ch] font-display font-bold leading-[1.08] text-white">
               Learn English, one island at a time
@@ -414,7 +449,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           ref={accountDialog}
           aria-labelledby="landing-account-title"
           data-mode={mode}
-          className="lq-account-dialog m-auto w-[calc(100%_-_2rem)] max-w-xl rounded-2xl border border-[#2378A6] bg-[#0B1E36] text-slate-100 shadow-2xl"
+          className="lq-account-dialog lq-visual-viewport m-auto w-[calc(100%_-_2rem)] max-w-xl rounded-2xl border border-[#2378A6] bg-[#0B1E36] text-slate-100 shadow-2xl"
         >
           <header className="sticky top-0 z-10 border-b border-[#1A385E] bg-[#0B1E36]">
             <div aria-hidden="true"><InabelStrip variant="royal" height={12} /></div>
@@ -442,7 +477,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                   </button>
               </div>
           </header>
-          <div className="space-y-5 p-5 sm:p-8">
+          <div className="lq-account-body space-y-5 p-5 sm:p-8">
 
               {/* Error / Rate Limiting Alert */}
               {remainingLockout > 0 ? (
@@ -486,7 +521,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                   </fieldset>
 
                   {/* Password remains the default; email-code flow only opens explicitly or after signup. */}
-                  {otpFlow ? <EmailOtpPanel key={`${otpFlow.purpose}:${otpFlow.role}:${otpFlow.email}`} purpose={otpFlow.purpose} role={otpFlow.role} initialEmail={otpFlow.email} initiallySent={otpFlow.sent} onCancel={()=>setOtpFlow(null)} onSuccess={account=>{setOtpFlow(null);if(account){handleResetFailedAttempts();onLoginSuccess(account);}else{setRegistrationReceipt('Email verified. Sign in to check your application status. Teacher or administrator approval is still required.');}}}/> : <>
+                  {otpFlow ? <EmailOtpPanel key={`${otpFlow.purpose}:${otpFlow.role}:${otpFlow.email}`} purpose={otpFlow.purpose} role={otpFlow.role} initialEmail={otpFlow.email} initiallySent={otpFlow.sent} onCancel={()=>setOtpFlow(null)} onSuccess={account=>{setOtpFlow(null);if(account){handleResetFailedAttempts();onLoginSuccess(account);}else{setRegistrationReceipt('Email verified. Sign in to open your account or check if school approval is still pending.');}}}/> : <>
                   <form onSubmit={handleLoginSubmit} className="space-y-4">
                     {registrationReceipt && (
                       <p role="status" className="rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-3 text-sm text-emerald-100">
@@ -526,7 +561,19 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     </div>
 
                     <div>
-                      <label htmlFor="login-password" className="mb-1.5 block text-sm font-semibold text-slate-100">Password</label>
+                      <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-3">
+                        <label htmlFor="login-password" className="text-sm font-semibold text-slate-100">Password</label>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            soundFX.playClick();
+                            setShowRecoveryModal(true);
+                          }}
+                          className="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-sky-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-teal-200"
+                        >
+                          Forgot password?
+                        </button>
+                      </div>
                       <div className="relative">
                         <input
                           id="login-password"
@@ -553,16 +600,6 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                           {showLoginPassword ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
                         </button>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          soundFX.playClick();
-                          setShowRecoveryModal(true);
-                        }}
-                        className="mt-1 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-sky-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-teal-200"
-                      >
-                        Forgot password?
-                      </button>
                     </div>
 
                     <button
@@ -574,17 +611,34 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       <span aria-live="polite">{isSubmitting ? 'Signing in…' : 'Sign in'}</span>
                     </button>
                   </form>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setErrorMsg('');
-                      setLoginPassword('');
-                      setOtpFlow({ purpose: 'login', email: loginUsername.includes('@') ? loginUsername.trim() : '', role: loginRole, sent: false });
-                    }}
-                    className="min-h-11 w-full rounded-lg border border-[#4b6a87] px-4 py-2 text-sm font-semibold text-sky-100 hover:bg-sky-900/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-200"
-                  >
-                    Sign in with an email code
-                  </button>
+                  <div className="text-center text-sm">
+                    {loginRole === 'student' && (
+                      <button
+                        type="button"
+                        onClick={() => openStudentEmailVerification(loginUsername)}
+                        className="min-h-11 rounded-sm px-2 font-semibold text-sky-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-teal-200"
+                      >
+                        Already received a verification code?
+                      </button>
+                    )}
+                    <details key={loginRole} className="group">
+                      <summary className="mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center justify-center gap-2 rounded-sm px-2 text-slate-300 hover:text-white focus-visible:outline-2 focus-visible:outline-teal-200 [&::-webkit-details-marker]:hidden">
+                        Other sign-in options
+                        <ChevronDown size={16} aria-hidden="true" className="group-open:rotate-180" />
+                      </summary>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setErrorMsg('');
+                          setLoginPassword('');
+                          setOtpFlow({ purpose: 'login', email: loginUsername.includes('@') ? loginUsername.trim() : '', role: loginRole, sent: false });
+                        }}
+                        className="min-h-11 rounded-sm px-2 font-semibold text-sky-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-teal-200"
+                      >
+                        Send me a sign-in code
+                      </button>
+                    </details>
+                  </div>
                   </>}
                 </div>
               )}
@@ -593,7 +647,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               {mode === 'register' && (
                 <div className="space-y-5">
                   {/* Role Switch for Register */}
-                  <fieldset className="lq-reg-roles">
+                  <fieldset className="lq-reg-roles" hidden={registerRole === 'student' && registrationStep > 0}>
                     <legend>Account type</legend>
                     <div className="grid grid-cols-3 gap-2">
                     <button
@@ -601,6 +655,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       onClick={() => {
                         soundFX.playClick();
                         setRegisterRole('student');
+                        setRegistrationStep(0);
                         setErrorMsg('');
                       }}
                       aria-pressed={registerRole === 'student'}
@@ -638,7 +693,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     </button>
                     </div>
                   </fieldset>
-                  <div className="lq-reg-intro">
+                  <div className="lq-reg-intro" hidden={registerRole === 'student' && registrationStep > 0}>
                     <p>All fields are required unless marked optional. Before entering your details, read the <a href="#legal/privacy">Privacy Notice</a>.</p>
                     <p>{registerRole === 'student'
                       ? 'Have your Learner Reference Number and the class code provided by your English teacher ready.'
@@ -649,17 +704,19 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
                   {/* Student Registration Form */}
                   {registerRole === 'student' && (
-                    <form onSubmit={handleRegisterSubmit} className="lq-reg-form">
-                      <RegistrationIdentityFields role="student" value={stuIdentity} onChange={setStuIdentity} />
+                    <form onSubmit={event => {
+                      if (registrationStep < 2) { event.preventDefault(); return; }
+                      void handleRegisterSubmit(event);
+                    }} className="lq-reg-form">
+                      <div>
+                        <p className="text-sm font-semibold text-sky-200">Step {registrationStep + 1} of 3</p>
+                        <h3 ref={registrationStepHeading} tabIndex={-1} className="font-display text-xl font-bold text-white focus-visible:outline-sky-200">
+                          {['Join your class', 'Student details', 'Sign-in and acknowledgements'][registrationStep]}
+                        </h3>
+                      </div>
 
-                      <fieldset className="lq-reg-group">
-                        <legend>School enrollment</legend>
-                        <div>
-                          <label htmlFor="register-student-lrn">Learner Reference Number (LRN)</label>
-                          <p id="register-lrn-help" className="lq-reg-hint">Enter the 12-digit number from your school record.</p>
-                          <input id="register-student-lrn" name="lrn" inputMode="numeric" aria-describedby="register-lrn-help"
-                            required maxLength={12} value={stuLrn} onChange={event => setStuLrn(event.target.value)} />
-                        </div>
+                      <fieldset className="lq-reg-group" data-registration-step hidden={registrationStep !== 0} disabled={registrationStep !== 0}>
+                        <legend>Class code</legend>
                       <div>
                         <label htmlFor="student-class-code" className="mb-1 block text-xs font-bold text-slate-300">Class code</label>
                         <div className="flex flex-wrap gap-2">
@@ -702,6 +759,20 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       )}
                       </fieldset>
 
+                      <fieldset className="lq-reg-form min-w-0" data-registration-step hidden={registrationStep !== 1} disabled={registrationStep !== 1}>
+                        <RegistrationIdentityFields role="student" value={stuIdentity} onChange={setStuIdentity} />
+                        <fieldset className="lq-reg-group">
+                          <legend>School record</legend>
+                        <div>
+                          <label htmlFor="register-student-lrn">Learner Reference Number (LRN)</label>
+                          <p id="register-lrn-help" className="lq-reg-hint">Enter the 12-digit number from your school record.</p>
+                          <input id="register-student-lrn" name="lrn" inputMode="numeric" aria-describedby="register-lrn-help"
+                            required pattern="[0-9]{12}" maxLength={12} value={stuLrn} onChange={event => setStuLrn(event.target.value)} />
+                        </div>
+                        </fieldset>
+                      </fieldset>
+
+                      <fieldset className="lq-reg-form min-w-0" data-registration-step hidden={registrationStep !== 2} disabled={registrationStep !== 2}>
                       <fieldset className="lq-reg-group">
                         <legend>Sign-in details</legend>
                         <div>
@@ -756,13 +827,18 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
 
                       </fieldset>
                       <RegistrationNotices terms={termsAccepted} privacy={privacyRead} onTerms={setTermsAccepted} onPrivacy={setPrivacyRead} />
-                      <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-sky-500 hover:bg-sky-400 shadow-md transition"
-                      >
-                        {isSubmitting ? 'Submitting…' : 'Submit student registration'}
-                      </button>
+                      </fieldset>
+                      <div className="lq-reg-actions flex flex-wrap justify-end gap-2">
+                        {registrationStep > 0 && <button type="button" onClick={() => goToRegistrationStep(registrationStep - 1)}
+                          className="min-h-11 rounded-lg border border-sky-700 px-4 font-semibold text-sky-100">Back</button>}
+                        {registrationStep < 2
+                          ? <button type="button" onClick={advanceStudentRegistration}
+                              disabled={registrationStep === 0 && (!verifiedEnrollment || checkingCode || (verifiedEnrollment.configured && !selectedClass))}
+                              className="min-h-11 flex-1 rounded-lg bg-teal-200 px-4 font-bold text-teal-950 disabled:opacity-50 sm:flex-none">Continue</button>
+                          : <button type="submit" disabled={isSubmitting} className="min-h-11 flex-1 rounded-lg px-4 font-bold sm:flex-none">
+                              {isSubmitting ? 'Submitting…' : 'Submit student registration'}
+                            </button>}
+                      </div>
                     </form>
                   )}
 

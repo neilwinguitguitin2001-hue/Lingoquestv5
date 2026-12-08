@@ -36,7 +36,7 @@ export default async function handler(req:IncomingMessage & {body?:any},res:Serv
   const client=createClient(url,key,options);
   // Uniform outward error; no profile data or existence response before password verification.
   const {data,error:authError}=await client.auth.signInWithPassword({email:p?.email||'unavailable-account@example.invalid',password:b.password});
-  if(p && authError?.code==='email_not_confirmed')return send(401,{error:'Confirm your email using the link sent when you registered.'});
+  if(p && authError?.code==='email_not_confirmed')return send(401,{code:'email_not_confirmed',error:'Verify your email using the code or link in your confirmation email.'});
   const canSignIn=p&&(p.status==='approved'||(
     (p.role!=='admin'||p.profile_data?.adminLevel==='principal-applicant')&&['pending','rejected'].includes(p.status)
   ));

@@ -55,10 +55,15 @@ function items([cases,page,evidence]:Lesson,difficulty:DifficultyLevel,item:Perf
  const prompt = difficulty==='hard'?'Which reason explains why the proposed response helps this audience?':'What should the speaker or listener do next?';
  const glossary = `${focus} Proposed response: ${strategy} Name its main technique: ${choices.join(' / ')}.`;
  const common={difficulty,page,evidence,target:`speaking-case-${index+1}`,explanation:observation};
+ const missingPiece = label === 'leading question'
+  ? {prompt:'Identify what makes this interview question biased.', context:`Original question: ${excerpt} ${issue} Question type: ________.`}
+  : label === 'open question'
+  ? {prompt:'Name the question type that invites a detailed answer.', context:`Original question: ${excerpt} Revised question: ${strategy.replace(/^Ask /,'')} Question type: ________.`}
+  : {prompt:'Identify the key technique shown by the response.', context:`${focus} Proposed response: ${strategy} Technique: ________.`};
  return [
   {...common,mode:'analogyMaster',prompt,context,answer:correct,choices:options},
   {...common,mode:'pictureHunt',context,prompt,clueGraphic:quizNoticeGraphic(page,title,`${excerpt} ${issue}`),answer:correct,choices:options},
-  {...common,mode:'missingPiece',prompt:'Identify the key technique shown by the response.',context:`${focus} Proposed response: ${strategy} Technique: ________.`,answer:label,choices},
+  {...common,mode:'missingPiece',...missingPiece,answer:label,choices},
   {...common,mode:'crosswordGame',prompt:'Enter the technique shown in the response.',context:glossary,answer:label},
   {...common,mode:'typeHunter',prompt:'Type the term for this technique.',context:glossary,answer:label},
  ];

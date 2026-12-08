@@ -1,6 +1,4 @@
 import { BookOpen, ClipboardList, Film, MessageCircle, Pin, ScanText, SplitSquareHorizontal } from 'lucide-react';
-import type { PictureOption } from '../types/lingoquest';
-import { PictureHuntClueObjects } from './PictureHuntClueObjects';
 import { pictureHuntClue, type HuntClueLayout } from '../data/curriculum/pictureHuntClue';
 
 const frames = {
@@ -13,8 +11,8 @@ const frames = {
  story: { icon:BookOpen, grid:'grid-cols-1', panel:'border-sky-100 bg-white' },
 } satisfies Record<HuntClueLayout, {icon:typeof BookOpen;grid:string;panel:string}>;
 
-export function PictureHuntClueCard({title, message, highlight, illustrateWith}: {
- title: string; message: string; highlight?: string; illustrateWith?: readonly PictureOption[];
+export function PictureHuntClueCard({title, message, highlight}: {
+ title: string; message: string; highlight?: string;
 }) {
  const {layout, panels} = pictureHuntClue(title, message);
  const {icon:Icon, grid, panel} = frames[layout];
@@ -28,9 +26,6 @@ export function PictureHuntClueCard({title, message, highlight, illustrateWith}:
     {[0,1,2].map(i=><span key={i} className="size-1.5 rounded-sm bg-sky-200/60"/>)}
    </span>}
   </div>
-  {illustrateWith && <div className="px-2.5 pb-1 pt-3 sm:px-3">
-   <PictureHuntClueObjects message={message} choices={illustrateWith} fallback={layout}/>
-  </div>}
   <div className={`grid gap-2 p-2.5 sm:p-3 ${grid}`}>
    {panels.map(({label,text}, index)=>{
     const start = highlight ? text.toLowerCase().indexOf(highlight.toLowerCase()) : -1;

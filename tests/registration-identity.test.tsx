@@ -18,3 +18,12 @@ test('both registration roles expose linked labels, optional middle name and pho
   assert.equal((html.match(/required=""/g)||[]).length,2);assert.match(html,/type="tel"/);assert.match(html,/does not enable SMS/);
  }
 });
+
+test('teacher enrollment uses the sign-up name fields and preserves surname suffixes',()=>{
+ const value = {firstName:'María Ana', middleName:'R.', lastName:'De la Cruz Jr.', contactNumber:''};
+ const html = renderToStaticMarkup(<RegistrationIdentityFields role="student" enrollment value={value} onChange={()=>{}} />);
+ for (const name of ['firstName','lastName','middleName']) assert.match(html,new RegExp(`for="teacher-enrollment-${name}"`));
+ assert.equal((html.match(/required=""/g)||[]).length,2);
+ assert.doesNotMatch(html,/name="contactNumber"/);
+ assert.equal(normalize(value).name,'María Ana R. De la Cruz Jr.');
+});

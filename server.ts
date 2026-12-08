@@ -12,6 +12,7 @@ import { requireAuth } from './src/middleware/auth.ts';
 import privacyHandler from './api/privacy.ts';
 import accountLoginHandler from './api/account-login.ts';
 import classCodeHandler from './api/class-code.ts';
+import staffQuizBankHandler from './api/staff-quiz-bank.ts';
 import type { AuthRequest } from './src/middleware/auth.ts';
 import { VOICE_PERSONAS, type VoicePersonaId } from './src/data/voiceConfig.ts';
 import {
@@ -126,6 +127,7 @@ async function startServer() {
   app.post('/api/privacy',(req,res)=>void privacyHandler(req,res));
   app.post('/api/account-login',(req,res)=>void accountLoginHandler(req,res));
   app.all('/api/class-code',(req,res)=>void classCodeHandler(req,res));
+  app.all('/api/staff-quiz-bank',(req,res)=>void staffQuizBankHandler(req,res));
 
   // Google Sign-In synchronization with Cloud SQL (protected by verified Supabase sessions)
   app.post('/api/auth/google', requireAuth, async (req: AuthRequest, res) => {

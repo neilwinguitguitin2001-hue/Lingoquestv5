@@ -11,10 +11,11 @@ const field = 'mt-1.5 block min-h-11 w-full rounded-xl border border-sky-200 bg-
 const save = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-sky-800 px-4 py-2 text-sm font-bold text-white hover:bg-sky-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 disabled:opacity-50';
 const dateLabel = new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeZone: 'Asia/Manila' });
 
-export function PrincipalAccountSettings({ accountId, openHelp = false, isTeacher = false, onProfileSaved }: {
+export function PrincipalAccountSettings({ accountId, openHelp = false, isTeacher = false, isDivision = false, onProfileSaved }: {
   accountId: string;
   openHelp?: boolean;
   isTeacher?: boolean;
+  isDivision?: boolean;
   onProfileSaved: (settings: PrincipalSettings) => void;
 }) {
   const [settings, setSettings] = useState<PrincipalSettings | null>(null);
@@ -26,6 +27,8 @@ export function PrincipalAccountSettings({ accountId, openHelp = false, isTeache
   const [confirmation, setConfirmation] = useState('');
   const [emailPassword, setEmailPassword] = useState('');
   const [nextEmail, setNextEmail] = useState('');
+  const [passwordVerification, setPasswordVerification] = useState({ factorId: '', code: '' });
+  const [emailVerification, setEmailVerification] = useState({ factorId: '', code: '' });
   const [correctionField, setCorrectionField] = useState<CorrectionField>('employee_id');
   const [details, setDetails] = useState('');
   const [task, setTask] = useState('');
@@ -44,16 +47,19 @@ export function PrincipalAccountSettings({ accountId, openHelp = false, isTeache
     let active = true;
     principalRpc<PrincipalSettings>('staff_account_settings').then(data => {
       if (!active) return;
-      if (!data?.school) throw new Error();
+      if (!data || (!isDivision && !data.school)) throw new Error();
       setSettings(data);
       setDepartment(data.department ?? '');
       setName(data.display_name);
       setContact(data.contact_number ?? '');
+      const factorId = data.authenticators?.[0]?.id ?? '';
+      setPasswordVerification({ factorId, code: '' });
+      setEmailVerification({ factorId, code: '' });
     }).catch(() => {
       if (active) setFeedback({ area: 'load', message: 'Account settings could not be loaded.', error: true });
     });
     return () => { active = false; };
-  }, [accountId, revision]);
+  }, [accountId, isDivision, revision]);
 
   async function run(event: FormEvent<HTMLFormElement>, area: string, operation: () => Promise<string>) {
     event.preventDefault();
@@ -73,14 +79,14 @@ export function PrincipalAccountSettings({ accountId, openHelp = false, isTeache
   }
 
   return (
-    <div className="space-y-4" aria-labelledby="staff-credentials-heading">
-      <h2 id="staff-credentials-heading" className="font-display text-2xl font-bold">Account Settings</h2>
+    <div className="space-y-4" aria-labelledby={isDivision ? 'division-account-heading' : 'staff-credentials-heading'}>
+      {!isDivision && <h2 id="staff-credentials-heading" className="font-display text-2xl font-bold">Account Settings</h2>}
       {!settings && (feedback?.area === 'load' ? <div className={panel}>
         {feedbackFor('load')}
         <button type="button" className={save} onClick={() => { setFeedback(null); setRevision(value => value + 1); }}>Try again</button>
       </div> : <p role="status" className="text-sm text-slate-600">Loading your settings…</p>)}
       {settings && <>
-        <div className="grid items-start gap-4 lg:grid-cols-2">
+        <div className={`grid items-start gap-4 ${isDivision ? '' : 'lg:grid-cols-2'}`}>
           <section className={panel} aria-labelledby="principal-profile">
             <h2 id="principal-profile" className="flex items-center gap-2 font-display text-xl font-bold"><UserRound size={20} className="text-sky-700" aria-hidden="true" /> Profile</h2>
             <form className="space-y-3" onSubmit={event => void run(event, 'profile', async () => {
@@ -94,9 +100,9 @@ export function PrincipalAccountSettings({ accountId, openHelp = false, isTeache
               <label className="block text-sm font-semibold">Display name
                 <input className={field} value={name} onChange={event => setName(event.target.value)} autoComplete="name" minLength={2} maxLength={120} required />
               </label>
-              <label className="block text-sm font-semibold">Contact number (optional)
+              {!isDivision && <label className="block text-sm font-semibold">Contact number (optional)
                 <input className={field} value={contact} onChange={event => setContact(event.target.value)} type="tel" autoComplete="tel" maxLength={28} />
-              </label>
+              </label>}
               {isTeacher && <label className="block text-sm font-semibold">Department
                 <input className={field} value={department} onChange={event => setDepartment(event.target.value)} maxLength={120} />
               </label>}
@@ -106,7 +112,7 @@ export function PrincipalAccountSettings({ accountId, openHelp = false, isTeache
             </form>
           </section>
 
-          <section className={panel} aria-labelledby="principal-assignment">
+          {!isDivision && <section className={panel} aria-labelledby="principal-assignment">
             <h2 id="principal-assignment" className="flex items-center gap-2 font-display text-xl font-bold"><School size={20} className="text-sky-700" aria-hidden="true" /> School assignment</h2>
             <dl className="grid gap-3 rounded-xl bg-sky-50 p-3 text-sm sm:grid-cols-2">
               {[
@@ -144,7 +150,7 @@ export function PrincipalAccountSettings({ accountId, openHelp = false, isTeache
                 </li>
               ))}
             </ul>}
-          </section>
+          </section>}
         </div>
 
         <section className={panel} aria-labelledby="principal-security">
@@ -155,7 +161,8 @@ export function PrincipalAccountSettings({ accountId, openHelp = false, isTeache
               <form className="space-y-3 py-2" onSubmit={event => void run(event, 'password', async () => {
                 if (nextPassword !== confirmation) throw new Error('The new passwords do not match.');
                 if (password === nextPassword) throw new Error('Choose a different password.');
-                await changePrincipalCredential(accountId, password, { password: nextPassword });
+                await changePrincipalCredential(accountId, password, { password: nextPassword }, passwordVerification);
+                setPasswordVerification(previous => ({ ...previous, code: '' }));
                 setPassword(''); setNextPassword(''); setConfirmation('');
                 return 'Password updated.';
               })}>
@@ -168,6 +175,7 @@ export function PrincipalAccountSettings({ accountId, openHelp = false, isTeache
                 <label className="block text-sm font-semibold">Confirm new password
                   <input className={field} type="password" autoComplete="new-password" minLength={8} value={confirmation} onChange={event => setConfirmation(event.target.value)} required />
                 </label>
+                <CredentialAuthenticator factors={settings.authenticators} value={passwordVerification} onChange={setPasswordVerification} />
                 {feedbackFor('password')}
                 <button type="submit" className={save} disabled={Boolean(task)}>{task === 'password' ? 'Saving…' : 'Change password'}</button>
               </form>
@@ -182,7 +190,8 @@ export function PrincipalAccountSettings({ accountId, openHelp = false, isTeache
                   <form className="mt-2 space-y-3" onSubmit={event => void run(event, 'email', async () => {
                     const email = nextEmail.trim().toLowerCase();
                     if (email === settings.email.toLowerCase()) throw new Error('Enter a different email address.');
-                    await changePrincipalCredential(accountId, emailPassword, { email });
+                    await changePrincipalCredential(accountId, emailPassword, { email }, emailVerification);
+                    setEmailVerification(previous => ({ ...previous, code: '' }));
                     setSettings({ ...settings, pending_email: email }); setEmailPassword(''); setNextEmail('');
                     return 'Check your email inboxes for confirmation instructions.';
                   })}>
@@ -192,6 +201,7 @@ export function PrincipalAccountSettings({ accountId, openHelp = false, isTeache
                     <label className="block text-sm font-semibold">Current password
                       <input className={field} type="password" autoComplete="current-password" value={emailPassword} onChange={event => setEmailPassword(event.target.value)} required />
                     </label>
+                    <CredentialAuthenticator factors={settings.authenticators} value={emailVerification} onChange={setEmailVerification} />
                     {feedbackFor('email')}
                     <button type="submit" className={save} disabled={Boolean(task)}>{task === 'email' ? 'Sending…' : 'Send confirmation'}</button>
                   </form>
@@ -209,7 +219,7 @@ export function PrincipalAccountSettings({ accountId, openHelp = false, isTeache
           </div>
         </section>
       </>}
-      {!isTeacher && <section className={panel} aria-labelledby="principal-help">
+      {!isTeacher && !isDivision && <section className={panel} aria-labelledby="principal-help">
         <h2 id="principal-help" ref={helpHeading} tabIndex={-1} className="scroll-mt-36 font-display text-xl font-bold">Principal help</h2>
         <dl className="space-y-3 text-sm">
           <div><dt className="font-semibold">Where do I review teachers?</dt><dd className="text-slate-600">Open Applications in your school dashboard. Search Application history to see previous decisions.</dd></div>
@@ -219,4 +229,23 @@ export function PrincipalAccountSettings({ accountId, openHelp = false, isTeache
       </section>}
     </div>
   );
+}
+
+function CredentialAuthenticator({ factors, value, onChange }: {
+  factors: PrincipalSettings['authenticators'];
+  value: { factorId: string; code: string };
+  onChange: (value: { factorId: string; code: string }) => void;
+}) {
+  if (!factors?.length) return null;
+  return <>
+    {factors.length > 1 && <label className="block text-sm font-semibold">Authenticator
+      <select className={field} value={value.factorId} onChange={event => onChange({ factorId: event.target.value, code: '' })}>
+        {factors.map(factor => <option key={factor.id} value={factor.id}>{factor.name}</option>)}
+      </select>
+    </label>}
+    <label className="block text-sm font-semibold">Authenticator code
+      <input className={field} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6}
+        value={value.code} onChange={event => onChange({ ...value, code: event.target.value })} required />
+    </label>
+  </>;
 }

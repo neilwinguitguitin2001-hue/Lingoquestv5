@@ -6,39 +6,37 @@ type AudioPreferences = {
   musicEnabled: boolean;
   effectsEnabled: boolean;
   musicVolume: number;
-  quizMusicVolume: number;
+  quizVolume: number;
   effectsVolume: number;
 };
 const storageKey = 'lingoquest_audio_settings_v1';
 
+function safeVolume(value: unknown, fallback: number) {
+  return typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : fallback;
+}
+
 function loadPreferences(): AudioPreferences {
-  const defaults: AudioPreferences = { musicEnabled: true, effectsEnabled: true, musicVolume: 45, quizMusicVolume: 60, effectsVolume: 65 };
+  const defaults: AudioPreferences = { musicEnabled: true, effectsEnabled: true, musicVolume: 50, quizVolume: 50, effectsVolume: 65 };
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-    const hasSavedMusicVolume = Number.isFinite(saved.musicVolume);
-    const musicVolume = hasSavedMusicVolume ? Math.max(0, Math.min(100, saved.musicVolume)) : defaults.musicVolume;
     return {
       musicEnabled: typeof saved.musicEnabled === 'boolean' ? saved.musicEnabled : localStorage.getItem('lingoquest_background_music') !== 'false',
       effectsEnabled: typeof saved.effectsEnabled === 'boolean' ? saved.effectsEnabled : localStorage.getItem('lingoquest_sound_muted') !== 'true',
-      musicVolume,
-      quizMusicVolume: Number.isFinite(saved.quizMusicVolume) ? Math.max(0, Math.min(100, saved.quizMusicVolume))
-        : hasSavedMusicVolume ? musicVolume : defaults.quizMusicVolume,
-      effectsVolume: Number.isFinite(saved.effectsVolume) ? Math.max(0, Math.min(100, saved.effectsVolume)) : defaults.effectsVolume,
+      musicVolume: safeVolume(saved.musicVolume, defaults.musicVolume),
+      quizVolume: safeVolume(saved.quizVolume, safeVolume(saved.musicVolume, defaults.quizVolume)),
+      effectsVolume: safeVolume(saved.effectsVolume, defaults.effectsVolume),
     };
   } catch { return defaults; }
 }
-
-type MapAudioMode = 'dashboard' | 'landingIdle' | 'landingFocused';
-type BackgroundScene = 'dashboard' | 'study' | 'landing';
 
 type AudioControls = {
   preferences: AudioPreferences;
   update: (changes: Partial<AudioPreferences>) => void;
   error: boolean;
-  setBackgroundScene: (scene: BackgroundScene) => void;
+  setStudy: (study: boolean) => void;
   setQuiz: (quiz: boolean) => void;
   playQuizAnswer: (correct: boolean) => void;
-  registerMap: (mode: MapAudioMode) => () => void;
+  registerMap: () => () => void;
 };
 const AudioControlsContext = createContext<AudioControls | null>(null);
 export function useAudioSettings() {
@@ -50,31 +48,58 @@ export function useAudioSettings() {
 export function AudioProvider({ children }: { children: ReactNode }) {
   const [preferences, setPreferences] = useState(loadPreferences);
   const [error, setError] = useState(false);
-  const [scene, setBackgroundScene] = useState<BackgroundScene>('landing');
+  const [study, setStudy] = useState(false);
   const [quiz, setQuiz] = useState(false);
-  const [maps, setMaps] = useState<Record<MapAudioMode, number>>({
-    dashboard: 0, landingIdle: 0, landingFocused: 0,
-  });
-  const engine = useRef<{ context: AudioContext; music: GainNode; quest: GainNode; feedbackMix: GainNode; sea: GainNode } | null>(null);
+  const [focusedMaps, setFocusedMaps] = useState(0);
+  const engine = useRef<{
+    context: AudioContext;
+    music: GainNode;
+    feedbackMix: GainNode;
+    sea: GainNode;
+    quest: { source: AudioBufferSourceNode; gain: GainNode } | null;
+    previousQuest: AudioBufferSourceNode | null;
+    questBuffer: AudioBuffer | null;
+  } | null>(null);
   const suspendTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const latest = useRef({ preferences, scene, quiz, maps });
-  latest.current = { preferences, scene, quiz, maps };
+  const latest = useRef({ preferences, study, quiz, focusedMaps });
+  latest.current = { preferences, study, quiz, focusedMaps };
 
   function syncAudio() {
-    const { preferences: value, scene: background, quiz: playing, maps: activeMaps } = latest.current;
+    const { preferences: value, study: reading, quiz: playing, focusedMaps: activeMaps } = latest.current;
     const output = engine.current;
     if (!output) return;
-    const { context, music, quest, sea } = output;
-    const musicOn = value.musicEnabled && !document.hidden;
-    const volume = musicOn ? value.musicVolume / 100 : 0;
-    const quizVolume = musicOn ? value.quizMusicVolume / 100 : 0;
+    const { context, music, sea } = output;
+    const now = context.currentTime;
+    const enabled = value.musicEnabled && !document.hidden;
+    const volume = enabled ? value.musicVolume / 100 : 0;
+    const quizVolume = enabled ? value.quizVolume / 100 : 0;
     const audible = playing ? quizVolume > 0 : volume > 0;
-    const hasMap = activeMaps.dashboard || activeMaps.landingIdle || activeMaps.landingFocused;
-    const seaLevel = activeMaps.dashboard ? 0.8 : activeMaps.landingFocused ? 0.25 : activeMaps.landingIdle ? 0.06 : 0;
-    const musicMix = (background === 'dashboard' ? 1.45 : 1) * (background === 'study' ? 0.25 : hasMap ? 0.55 : 1);
-    music.gain.setTargetAtTime(playing ? 0 : volume * musicMix, context.currentTime, 0.25);
-    quest.gain.setTargetAtTime(playing ? quizVolume * 1.1 : 0, context.currentTime, 0.25);
-    sea.gain.setTargetAtTime(playing ? 0 : volume * seaLevel, context.currentTime, 0.25);
+
+    if (playing && audible && !output.quest) {
+      output.previousQuest?.stop(now);
+      output.previousQuest = null;
+      const gain = context.createGain();
+      gain.gain.value = 0;
+      gain.connect(output.feedbackMix);
+      const source = createQuestMusic(context, gain, output.questBuffer);
+      output.questBuffer = source.buffer;
+      source.onended = () => {
+        if (output.previousQuest === source) output.previousQuest = null;
+        gain.disconnect();
+      };
+      source.start();
+      output.quest = { source, gain };
+    } else if (!playing && output.quest) {
+      const { source, gain } = output.quest;
+      gain.gain.setTargetAtTime(0, now, 0.12);
+      source.stop(now + 0.65);
+      output.previousQuest = source;
+      output.quest = null;
+    }
+
+    music.gain.setTargetAtTime(playing ? 0 : volume * (reading ? 0.3 : 1), now, 0.2);
+    output.quest?.gain.gain.setTargetAtTime(quizVolume, now, 0.22);
+    sea.gain.setTargetAtTime(!playing && activeMaps > 0 ? volume * 0.065 : 0, now, 0.28);
     // Keep the same looping sources through navigation and mute changes. Fade
     // before suspending a hidden tab, and cancel stale suspension on return.
     if (suspendTimer.current !== null) clearTimeout(suspendTimer.current);
@@ -102,24 +127,21 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     const current = latest.current;
     soundFX.setMuted(!current.preferences.effectsEnabled);
     soundFX.setVolume(current.preferences.effectsVolume / 100);
-    if (!current.preferences.musicEnabled || document.hidden) return;
-    if (!current.preferences.musicVolume && !current.preferences.quizMusicVolume) return;
+    const volume = current.quiz ? current.preferences.quizVolume : current.preferences.musicVolume;
+    if (!current.preferences.musicEnabled || !volume || document.hidden) return;
     try {
       if (!engine.current) {
         const context = new AudioContext();
         const music = context.createGain();
         const sea = context.createGain();
-        const quest = context.createGain();
         const feedbackMix = context.createGain();
         music.gain.value = 0;
-        quest.gain.value = 0;
         sea.gain.value = 0;
         music.connect(context.destination);
         sea.connect(context.destination);
-        quest.connect(feedbackMix).connect(context.destination);
-        engine.current = { context, music, quest, feedbackMix, sea };
+        feedbackMix.connect(context.destination);
+        engine.current = { context, music, feedbackMix, sea, quest: null, previousQuest: null, questBuffer: null };
         createIslandMusic(context, music).start();
-        createQuestMusic(context, quest).start();
         createSeaAmbience(context, sea).start();
       }
       syncAudio();
@@ -147,15 +169,15 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     soundFX.setVolume(preferences.effectsVolume / 100);
     try { localStorage.setItem(storageKey, JSON.stringify(preferences)); } catch {}
     syncAudio();
-  }, [preferences, scene, quiz, maps]);
+  }, [preferences, study, quiz, focusedMaps]);
 
   return (
     <AudioControlsContext.Provider value={{
-      preferences, error, setBackgroundScene, setQuiz, playQuizAnswer,
+      preferences, error, setStudy, setQuiz, playQuizAnswer,
       update: changes => setPreferences(previous => ({ ...previous, ...changes })),
-      registerMap: mode => {
-        setMaps(counts => ({ ...counts, [mode]: counts[mode] + 1 }));
-        return () => setMaps(counts => ({ ...counts, [mode]: counts[mode] - 1 }));
+      registerMap: () => {
+        setFocusedMaps(count => count + 1);
+        return () => setFocusedMaps(count => count - 1);
       },
     }}>
       {children}
@@ -164,14 +186,16 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 }
 
 // These hooks keep audio in sync with the actual rendered screen.
-export function AudioScene({ scene }: { scene: BackgroundScene }) {
-  const { setBackgroundScene } = useAudioSettings();
-  useEffect(() => { setBackgroundScene(scene); return () => setBackgroundScene('landing'); }, [scene, setBackgroundScene]);
+export function AudioScene({ study }: { study: boolean }) {
+  const { setStudy } = useAudioSettings();
+  useEffect(() => { setStudy(study); return () => setStudy(false); }, [study, setStudy]);
   return null;
 }
 
-export function useMapAudio(mode: MapAudioMode) {
+export function useMapAudio(focused: boolean) {
   const { registerMap } = useAudioSettings();
   const register = useRef(registerMap);
-  useEffect(() => register.current(mode), [mode]);
+  useEffect(() => {
+    if (focused) return register.current();
+  }, [focused]);
 }

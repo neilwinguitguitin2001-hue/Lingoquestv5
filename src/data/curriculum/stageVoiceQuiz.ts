@@ -85,7 +85,7 @@ function items([examples,page,evidence]:Lesson,difficulty:DifficultyLevel,[title
  return [
   {...common,mode:'analogyMaster',context,...pick},
   {...common,mode:'pictureHunt',context,...pick,clueGraphic:quizNoticeGraphic(page,title,delivery),choices:pick.choices.length===3?[...pick.choices,'unrelated sound effect']:pick.choices},
-  {...common,mode:'missingPiece',prompt:'Complete the label for the indicated feature.',context:`${context} Label: ________.`,answer,choices},
+  {...common,mode:'missingPiece',prompt:'Name the feature described in the delivery notes.',context:`${context} Label: ________.`,answer,choices},
   {...common,mode:'crosswordGame',prompt:'Enter the name of the indicated feature.',context:wordClue,answer},
   {...common,mode:'typeHunter',prompt:'Type the term for the feature in the delivery notes.',context:wordClue,answer},
  ];

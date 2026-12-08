@@ -43,29 +43,27 @@ export function AudioSettings({ inAccountMenu = false, compact = false }: { inAc
             return (
               <fieldset key={kind} className={music ? "space-y-3 rounded-xl border border-sky-600 bg-sky-950/50 p-4" : "space-y-3 rounded-xl border border-sky-800 p-4"}>
                 <legend className="px-1 font-bold"><Icon className="mr-2 inline text-emerald-300" size={18} aria-hidden="true" />{title}</legend>
-                {music && <p className="text-xs text-sky-200">Dashboard volume also controls ocean ambience on island maps.</p>}
+                {music && <p className="text-xs text-sky-200">Set dashboard and quiz music separately. The map ambience follows dashboard volume.</p>}
                 <label className="flex min-h-11 items-center justify-between gap-3 text-sm">
                   <span>{music ? 'Enable background music' : 'Enable sound effects'}</span>
                   <input type="checkbox" checked={enabled} className="size-5 accent-emerald-400" onChange={event => update(music ? { musicEnabled: event.target.checked } : { effectsEnabled: event.target.checked })} />
                 </label>
-                <label className="block space-y-2 text-sm">
-                  <span className="flex justify-between"><span>{music ? 'Dashboard music' : 'Effects volume'}</span><output>{volume}%</output></span>
-                  <input type="range" min="0" max="100" step="5" value={volume} disabled={!enabled}
-                    className="min-h-8 w-full accent-emerald-400 disabled:opacity-40"
-                    aria-label={music ? 'Dashboard music' : 'Effects volume'} aria-valuetext={volume + ' percent'}
-                    onChange={event => update(music ? { musicVolume: Number(event.target.value) } : { effectsVolume: Number(event.target.value) })} />
-                </label>
-                {music && <label className="block space-y-2 text-sm">
-                  <span className="flex justify-between"><span>Quiz music</span><output>{preferences.quizMusicVolume}%</output></span>
-                  <input type="range" min="0" max="100" step="5" value={preferences.quizMusicVolume} disabled={!enabled}
-                    className="min-h-8 w-full accent-emerald-400 disabled:opacity-40" aria-label="Quiz music"
-                    aria-valuetext={preferences.quizMusicVolume + ' percent'}
-                    onChange={event => update({ quizMusicVolume: Number(event.target.value) })}/>
-                </label>}
+                {(music ? [
+                  { label: 'Dashboard music volume', value: volume, key: 'musicVolume' },
+                  { label: 'Quiz music volume', value: preferences.quizVolume, key: 'quizVolume' },
+                ] as const : [{ label: 'Effects volume', value: volume, key: 'effectsVolume' }] as const).map(level => (
+                  <label key={level.key} className="block space-y-2 text-sm">
+                    <span className="flex justify-between"><span>{level.label}</span><output>{level.value}%</output></span>
+                    <input type="range" min="0" max="100" step="5" value={level.value} disabled={!enabled}
+                      className="min-h-8 w-full accent-emerald-400 disabled:opacity-40"
+                      aria-label={level.label} aria-valuetext={level.value + ' percent'}
+                      onChange={event => update({ [level.key]: Number(event.target.value) })} />
+                  </label>
+                ))}
               </fieldset>
             );
           })}
-          <p className="text-xs leading-relaxed text-sky-200">Background music starts after your first interaction and plays more quietly during lessons and writing.</p>
+          <p className="text-xs leading-relaxed text-sky-200">Music starts after your first interaction. Quiz music begins at setup, and background music softens during lessons and writing.</p>
           {error && <p role="status" className="text-sm text-amber-200">Audio could not start. Try again after closing this panel.</p>}
           <div className="flex flex-wrap justify-between gap-2">
             <button type="button" disabled={!preferences.effectsEnabled || !preferences.effectsVolume} onClick={() => soundFX.playCorrect()} className="min-h-11 rounded-xl border border-sky-500 px-4 text-sm font-bold disabled:opacity-40">Test sound effect</button>

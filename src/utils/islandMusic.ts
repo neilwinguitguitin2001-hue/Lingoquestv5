@@ -4,14 +4,19 @@ export function createIslandMusic(context: AudioContext, destination: AudioNode 
 }
 
 // The quiz loop uses a quicker marimba-like pattern, bass and soft taps.
-export function createQuestMusic(context: AudioContext, destination: AudioNode) {
-  return createMusicLoop(context, destination, true);
+const questIntroBars = 2;
+const loopBars = 8;
+
+export function createQuestMusic(context: AudioContext, destination: AudioNode, buffer: AudioBuffer | null = null) {
+  return createMusicLoop(context, destination, true, buffer);
 }
 
-function createMusicLoop(context: AudioContext, destination: AudioNode, quest: boolean) {
+function buildMusicBuffer(context: AudioContext, quest: boolean) {
   const rate = 22050;
   const beat = quest ? 0.56 : 0.75;
-  const length = Math.round(32 * beat * rate);
+  const barLength = Math.round(4 * beat * rate);
+  const introLength = quest ? questIntroBars * barLength : 0;
+  const length = loopBars * barLength + introLength;
   const buffer = context.createBuffer(2, length, rate);
   const left = buffer.getChannelData(0);
   const right = buffer.getChannelData(1);
@@ -41,14 +46,28 @@ function createMusicLoop(context: AudioContext, destination: AudioNode, quest: b
         : Math.sin(Math.PI * frame / frames) ** 1.8;
       const tone = Math.sin(phase) + (pluck ? 0.28 * Math.exp(-3 * time) : 0.12) * Math.sin(2 * phase);
       const sample = tone * envelope;
-      const index = (offset + frame + length) % length;
+      const position = offset + frame;
+      const index = position >= length ? introLength + position - length : (position + length) % length;
       left[index] += sample * leftGain;
       right[index] += sample * rightGain;
     }
   }
 
+  if (quest) {
+    // A soft bass pulse gains a melody and percussion before the full loop.
+    for (let bar = 0; bar < questIntroBars; bar++) {
+      const chord = chords[bar];
+      const start = bar * 4 * beat;
+      mixNote(chord[0], start, 0.58, 0.075, 0.5, true);
+      mixNote(chord[0] + 7, start + 2 * beat, 0.52, 0.065, 0.5, true);
+      mixNote(chord[2] + 12, start + 0.75 * beat, 0.38, 0.045 + bar * 0.015, 0.4, true);
+      mixNote(chord[3] + 12, start + 2.75 * beat, 0.36, 0.045 + bar * 0.015, 0.65, true);
+      if (bar > 0) mixNote(39, start + 3 * beat, 0.14, 0.04, 0.74, true);
+    }
+  }
+
   chords.forEach((chord, bar) => {
-    const start = bar * 4 * beat;
+    const start = (bar + (quest ? questIntroBars : 0)) * 4 * beat;
     if (quest) {
       mixNote(chord[0], start, 0.66, 0.10, 0.5, true);
       mixNote(chord[0] + 7, start + 2 * beat, 0.55, 0.075, 0.5, true);
@@ -65,11 +84,16 @@ function createMusicLoop(context: AudioContext, destination: AudioNode, quest: b
     }
   });
 
+  return buffer;
+}
+
+function createMusicLoop(context: AudioContext, destination: AudioNode, quest: boolean, cached: AudioBuffer | null = null) {
   const track = context.createBufferSource();
-  track.buffer = buffer;
+  track.buffer = cached ?? buildMusicBuffer(context, quest);
   track.loop = true;
+  if (quest) track.loopStart = track.buffer.duration * questIntroBars / (loopBars + questIntroBars);
   const gain = context.createGain();
-  gain.gain.value = 0.32;
+  gain.gain.value = quest ? 0.65 : 0.6;
   track.connect(gain).connect(destination);
   return track;
 }

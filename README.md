@@ -57,13 +57,6 @@ node --import tsx --test tests/registration-identity.test.tsx tests/picture-hunt
 
 The web app uses React and Vite, with Supabase for authentication and data.
 
-## Maintainer guides
-
-- [Email-code sign-in](docs/auth/email-code-setup.md)
-- [Writing Lab grammar checker](docs/groq-grammar-setup.md)
-- [Monthly report exports](docs/reports/monthly-report-exports.md)
-- [Lesson narration](docs/voice-style-guide.md)
-
 ## Credits and license
 
 The original lesson illustrations include the Kuya Banog Philippine eagle mascot and scenes inspired by Pujada Bay, San Victor Island, Mount Hamiguitan, Dahican Beach, and Aliwagwag Falls. The app uses Motion and Lucide React alongside the browser’s Web Speech and Web Audio APIs.

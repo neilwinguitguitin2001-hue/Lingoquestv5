@@ -27,7 +27,7 @@ function sentenceItems(cases: SentenceCase[]): TenseItem[] {
   const common = {difficulty,page,evidence,target:`sentence-${index+1}`,explanation:rationale};
   return [
    {...common,mode:'analogyMaster',prompt,context,answer:completed(answer),choices:choices.map(completed)},
-   {...common,mode:'missingPiece',prompt,context:clue,answer,choices},
+   {...common,mode:'missingPiece',prompt:'Fill in the blank using the instruction or context.',context:clue,answer,choices},
    {...common,mode:'pictureHunt',prompt:'Use the editor’s card to choose the line that fits its instruction.',context:clue,
     clueGraphic:quizNoticeGraphic(page,title,clue),answer:completed(answer),choices:choices.map(completed)},
    {...common,mode:'typeHunter',prompt:`Type the missing ${focus}.`,context:typedClue,answer},

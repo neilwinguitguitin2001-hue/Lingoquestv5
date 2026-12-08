@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PDF_MODULES } from '../src/data/curriculum/pdfCurriculum';
 import { buildRevisedQuiz } from '../src/data/curriculum/revisedQuizQuestions';
+import { clozeSegments, normalizeQuizResponse } from '../src/utils/quizResponses';
 import { createSourceGameSession, SOURCE_GAME_MODES } from '../src/utils/sourceGameSession';
 
 const pdfRoot = process.argv[2];
@@ -17,6 +18,7 @@ let modulesWithDrafts = 0;
 let completeModules = 0;
 let validatedSessions = 0;
 let pictureItems = 0;
+let missingPieceItems = 0;
 let picturePools = 0;
 const seededRandom = (seed: number) => () => {
  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -51,6 +53,21 @@ for (const module of PDF_MODULES) {
   if (question.options) {
    assert.ok(question.options.includes(question.answer));
    assert.equal(new Set(question.options.map(x => x.toLowerCase())).size, question.options.length);
+  }
+  if (question.type === 'missingPiece') {
+   missingPieceItems++;
+   const gaps = clozeSegments(question.contextSentence ?? '', question.answer).filter(part => part.gap);
+   assert.ok(gaps.length && gaps.every(gap => gap.value), `Missing or unusable blank in ${question.id}`);
+   const options = question.options?.map(normalizeQuizResponse) ?? [];
+   assert.equal(new Set(options).size, options.length, `Duplicate tiles in ${question.id}`);
+   assert.equal(options.filter(option => option === normalizeQuizResponse(question.answer)).length, 1, question.id);
+   for (const option of question.options ?? []) {
+    const filled = clozeSegments(question.contextSentence ?? '', option).filter(part => part.gap);
+    assert.ok(filled.every(gap => gap.value), `A choice cannot fill every blank in ${question.id}`);
+   }
+   assert.doesNotMatch(question.prompt, /highlighted weakness|indicated feature/i, question.id);
+   const title = question.contextSentence?.split('. ', 1)[0] ?? '';
+   assert.notEqual(normalizeQuizResponse(title), normalizeQuizResponse(question.answer), `Title gives away the answer in ${question.id}`);
   }
   if (question.type === 'pictureHunt') {
    assert.ok(question.sourceGraphic || question.pictureOptions?.every(option=>option.sourceGraphic), `No visual evidence for ${question.id}`);
@@ -92,5 +109,5 @@ for (const module of PDF_MODULES) {
 assert.equal(PDF_MODULES.length, 106);
 assert.equal(picturePools, PDF_MODULES.length * levels.length);
 fs.writeFileSync('docs/quiz-review/revised-quiz-coverage.csv', csv.join('\n') + '\n');
-console.log({ modules: PDF_MODULES.length, modulesWithDrafts, completeModules, total, playable, shortages, evidenceMisses, validatedSessions, pictureItems, picturePools });
+console.log({ modules: PDF_MODULES.length, modulesWithDrafts, completeModules, total, playable, shortages, evidenceMisses, validatedSessions, pictureItems, picturePools, missingPieceItems });
 if (evidenceMisses) process.exitCode = 1;

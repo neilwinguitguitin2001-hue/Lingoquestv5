@@ -1,3 +1,4 @@
+import { StudentLifecycle } from './StudentLifecycle';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowRight, CalendarDays, ChartNoAxesColumn, CheckCircle2, ClipboardList, Clock3, Compass, KeyRound, LayoutDashboard, Mail, School, ShieldCheck, Users, X } from 'lucide-react';
 import { approveTeacherWithClasses, loadSchoolTeachingAssignments, saveRegistrationReview, type GradeSection } from '../services/registrationService';
@@ -27,6 +28,7 @@ const sections = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'applications', label: 'Applications', icon: ClipboardList, target: 'principal-applications' },
   { id: 'staff', label: 'Teachers & Classes', icon: Users, target: 'principal-staff' },
+  { id: 'learners', label: 'Learners', icon: Users },
   { id: 'school-year', label: 'School Year', icon: CalendarDays, target: 'principal-school-year' },
   { id: 'reports', label: 'School Performance Analytics', icon: ChartNoAxesColumn, target: 'principal-reports' },
 ] as const;
@@ -209,6 +211,7 @@ export function PrincipalDashboard({ accountId, principalName, principalEmail, o
   onDecisionSaved: () => Promise<unknown>;
 }) {
   const [section, setSection] = useState<Section>('overview');
+  const [showMoreSections, setShowMoreSections] = useState(false);
   useEffect(() => { if (settingsRequest) setSection('credentials'); }, [settingsRequest]);
   const [reviewId, setReviewId] = useState<string | null>(null);
   const [message, setMessage] = useState('');
@@ -279,11 +282,15 @@ export function PrincipalDashboard({ accountId, principalName, principalEmail, o
         {sections.map(({ id, label, icon: Icon, ...entry }) => (
           <button key={id} ref={node => { tabRefs.current[id] = node; }} type="button" aria-current={section === id ? 'page' : undefined}
             data-guide-target={'target' in entry ? entry.target : undefined} onClick={() => navigate(id)}
-            className={`flex min-h-11 items-center justify-center gap-2 rounded-xl px-2 py-2 text-center text-sm font-bold focus-visible:outline-2 focus-visible:outline-sky-600 sm:px-3 ${section === id ? 'bg-[#16384e] text-white' : 'bg-slate-50 text-slate-800 hover:bg-slate-100'}`}>
+            className={`${!showMoreSections && section !== id && (id === 'school-year' || id === 'reports') ? 'hidden sm:flex' : 'flex'} min-h-11 items-center justify-center gap-2 rounded-xl px-2 py-2 text-center text-sm font-bold focus-visible:outline-2 focus-visible:outline-sky-600 sm:px-3 ${section === id ? 'bg-[#16384e] text-white' : 'bg-slate-50 text-slate-800 hover:bg-slate-100'}`}>
             <Icon size={17} className="shrink-0" aria-hidden="true" />{label}
             {id === 'applications' && pendingCount !== null && pendingCount > 0 && <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-950" aria-label={`${pendingCount} pending`}>{pendingCount}</span>}
           </button>
         ))}
+        <button type="button" aria-expanded={showMoreSections} onClick={() => setShowMoreSections(value => !value)}
+          className="col-span-full min-h-11 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-800 sm:hidden">
+          {showMoreSections ? 'Fewer school tools' : 'More school tools'}
+        </button>
       </nav>
 
       <div role="status" className={message ? 'rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-emerald-950' : 'sr-only'}>{message}</div>
@@ -353,11 +360,12 @@ export function PrincipalDashboard({ accountId, principalName, principalEmail, o
         <PrincipalTeacherHistory />
         </>
       )}
+      {section === 'learners' && <StudentLifecycle />}
       {section === 'staff' && <PrincipalTeachingAssignments staff={schoolData.staff} onChanged={onDecisionSaved} />}
       {section === 'credentials' && <div className={card}>{accountSettings}</div>}
       {section === 'school-year' && <SchoolYearRollover onActivated={onDecisionSaved} />}
       {section === 'reports' && <PrincipalMonthlyReports accountId={accountId} schoolName={schoolData.school} />}
-      <DashboardGuide accountId={accountId} role="principal" currentView="ADMIN" onNavigate={() => {}} />
+      <DashboardGuide accountId={accountId} role="principal" currentView="ADMIN" onNavigate={() => {}} onReturnHome={() => setSection('overview')} />
 
       {reviewing && (
         <ReviewTeacherDialog key={reviewing.id} teacher={reviewing} onClose={() => setReviewId(null)}

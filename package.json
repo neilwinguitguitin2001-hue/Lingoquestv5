@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "vite build",
+    "build": "npm run build:crossword && vite build && node scripts/strip-static-quiz-banks.mjs",
+    "build:crossword": "esbuild src/server/connectedCrosswordCurriculum.ts --bundle --platform=node --target=node22 --format=cjs --outfile=src/server/connectedCrosswordCurriculum.cjs",
     "start": "node server.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit",
-    "generate-voice": "tsx scripts/generate-voice.ts"
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",

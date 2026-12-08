@@ -1,4 +1,5 @@
 import type { DifficultyLevel, Module, QuizGameType, QuizQuestion } from '../../types/lingoquest';
+import { completeClozeContext } from '../../utils/quizResponses';
 import type { LearningTarget, ModuleTargets } from './tieredQuestions';
 import { pictureSceneFor } from './pictureIllustrations';
 import targets from './quizLearningTargets.json';
@@ -121,8 +122,11 @@ function buildItem(module: Module, item: EditorialItem, key: string, target: str
  const id = `${module.id}-revised-${key}-${item.mode}`;
  const choices = item.choices;
  if (choices && (new Set(choices.map(normalize)).size !== choices.length || !choices.includes(item.answer))) return undefined;
+ let contextSentence = item.context;
+ if (item.mode === 'missingPiece') contextSentence = completeClozeContext(item.context);
+ if (item.mode === 'typeHunter' || item.mode === 'crosswordGame') contextSentence = orderWordBank(item.context);
  const question: QuizQuestion = {
-  id, type: item.mode, difficulty: item.difficulty, prompt: item.prompt, contextSentence: item.mode === 'typeHunter' || item.mode === 'crosswordGame' ? orderWordBank(item.context) : item.context, sourceGraphic: item.clueGraphic,
+  id, type: item.mode, difficulty: item.difficulty, prompt: item.prompt, contextSentence, sourceGraphic: item.clueGraphic,
   answer: item.answer, explanation: item.explanation, timeLimitSeconds: item.difficulty === 'hard' ? 90 : 60,
   learningTargetId: `${module.id}-${target}`, assessmentKey: id,
   source: {fileId: source.fileId, pdfSha256: source.sha256, page: item.page, quote: item.evidence,

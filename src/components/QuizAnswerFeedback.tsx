@@ -12,7 +12,7 @@ const feedback = {
 
 const hints: Record<QuizGameType, string> = {
   analogyMaster: 'On your next try, check which choice fits every part of the question.',
-  pictureHunt: 'On your next try, match a specific detail in the image to the question.',
+  pictureHunt: 'On your next try, read the question and check the evidence before answering.',
   missingPiece: 'On your next try, read the whole sentence with your choice in the blank.',
   crosswordGame: 'On your next try, check the clue and how many letters the answer needs.',
   typeHunter: 'On your next try, check both the meaning and spelling of the word.',
