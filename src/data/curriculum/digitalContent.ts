@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import payloads from './bundledLessons';
+import { bundledLessonLoaders } from './bundledLessons';
 import {QUIZ_CATALOGUE} from './quizCatalogue';
 import type { QuizQuestion } from '../../types/lingoquest';
 import type { PdfLesson } from './pdfCurriculum';
@@ -35,15 +35,18 @@ export interface DigitalContent {
   assets?: Record<string, string>;
 }
 const cache = new Map<string, DigitalContent>();
-export function loadDigitalContent(lesson: PdfLesson): Promise<DigitalContent> {
- try {
-  // Lesson text and diagrams ship in the verified app build. A protected/missing JSON
-  // request must not disable an otherwise available lesson or its bundled quizzes.
-  const value=(payloads as unknown as Record<string,Omit<DigitalContent,'games'>>)[lesson.id];
-  const catalogue=QUIZ_CATALOGUE[lesson.id];
-  if(!value||!catalogue||value.fileId!==lesson.source.fileId||value.sourceSha256!==lesson.source.sha256||catalogue.fileId!==lesson.source.fileId||catalogue.sha256!==lesson.source.sha256)throw new Error('This lesson package could not be verified. Please reload the app.');
-  const key=`${lesson.id}:${lesson.source.sha256}`;
-  const cached=cache.get(key);if(cached)return Promise.resolve(cached);
+export async function loadDigitalContent(lesson: PdfLesson): Promise<DigitalContent> {
+  const key = `${lesson.id}:${lesson.source.fileId}:${lesson.source.sha256}`;
+  const cached = cache.get(key);
+  if (cached) return cached;
+  const load = bundledLessonLoaders[lesson.id.split('-').slice(0, 2).join('-')];
+  const payloads = (await load?.())?.default as Record<string, Omit<DigitalContent, 'games'>> | undefined;
+  const value = payloads?.[lesson.id];
+  const catalogue = QUIZ_CATALOGUE[lesson.id];
+  if (!value || !catalogue || value.fileId !== lesson.source.fileId || value.sourceSha256 !== lesson.source.sha256 ||
+      catalogue.fileId !== lesson.source.fileId || catalogue.sha256 !== lesson.source.sha256) {
+    throw new Error('This lesson package could not be verified. Please reload the app.');
+  }
   const assets=value.assets||{};
   function resolve(node:unknown):unknown {
    if(typeof node==='string')return assets[node]||node;
@@ -53,8 +56,7 @@ export function loadDigitalContent(lesson: PdfLesson): Promise<DigitalContent> {
   }
   const data={...resolve(value) as Omit<DigitalContent,'games'>,games:catalogue.questions};
   if(cache.size>=12)cache.delete(cache.keys().next().value!);
-  cache.set(key,data);return Promise.resolve(data);
- } catch(error){return Promise.reject(error);}
+  cache.set(key,data);return data;
 }
 export function useDigitalContent(lesson?: PdfLesson) {
   const [state, setState] = useState<{ key?: string; data?: DigitalContent; error?: string }>({});

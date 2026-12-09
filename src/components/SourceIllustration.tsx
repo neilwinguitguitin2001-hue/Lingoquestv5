@@ -6,10 +6,12 @@ export function SourceIllustration({
   block,
   children,
   imageDescription = 'Lesson illustration',
+  expandedMinWidth,
 }: {
   block: DigitalBlock;
   children?: React.ReactNode;
   imageDescription?: string;
+  expandedMinWidth?: number;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -62,7 +64,11 @@ export function SourceIllustration({
               </button>
             </div>
             {expanded && <div className="p-3 sm:p-5">
-              {children || <img src={block.src} alt={imageDescription} className="mx-auto block h-auto max-w-full" />}
+              {expandedMinWidth ? (
+                <div className="overflow-x-auto" role="region" aria-label={`Scrollable ${imageDescription.toLowerCase()}`} tabIndex={0}>
+                  <div style={{minWidth: expandedMinWidth}}>{children}</div>
+                </div>
+              ) : children || <img src={block.src} alt={readableText || imageDescription} className="mx-auto block h-auto max-w-full" />}
             </div>}
           </dialog>
         </>

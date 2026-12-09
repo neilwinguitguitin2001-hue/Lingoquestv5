@@ -1114,7 +1114,7 @@ export const ComprehensiveCurriculumView: React.FC<ComprehensiveCurriculumViewPr
               {detailModalTab !== 'lesson_content' && !publishedAnswers.questions && (
                 <p role={publishedAnswers.error ? 'alert' : 'status'} className="text-sm">
                   {publishedAnswers.error || 'Loading published answers…'}
-                  {publishedAnswers.error && <button type="button" className="ml-2 min-h-11 underline" onClick={publishedAnswers.retry}>Retry</button>}
+                  {publishedAnswers.error && !publishedAnswers.accessDenied && <button type="button" className="ml-2 min-h-11 underline" onClick={publishedAnswers.retry}>Retry</button>}
                 </p>
               )}
               {detailModalTab === 'quiz_answers' && publishedAnswers.questions && (

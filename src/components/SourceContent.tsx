@@ -5,6 +5,7 @@ import { SourceIllustration } from './SourceIllustration';
 import { InabelStrip } from './InabelStrip';
 import { LessonInline, LessonProse } from './LessonProse';
 import { LessonTable } from './LessonTable';
+import { PictureHuntClueCard } from './PictureHuntClueCard';
 
 // Source content inside the existing main-branch cards; no replacement page, CSS or theme.
 function themeInk(colour:string,fill=false) {
@@ -16,8 +17,43 @@ function themeInk(colour:string,fill=false) {
 }
 export type GraphicSelection = { selected: readonly string[]; select: (label: string) => void; targets?: readonly { label: string; shapeIndex?: number }[] };
 
+function enrollmentRows(block: DigitalBlock): string[][] | undefined {
+ // The published quiz stores this table as SVG labels in reading order.
+ if (!block.transcript?.startsWith('Section, Male, Female, Total.') || !block.labels?.length) return;
+ const rows = new Map<number, string[]>();
+ for (const { y, text } of block.labels) {
+  const row = rows.get(y) ?? [];
+  row.push(text);
+  rows.set(y, row);
+ }
+ const grid = [...rows.values()];
+ return grid.length > 1 && grid.every(row => row.length === 4) ? grid : undefined;
+}
+
+function EnrollmentTable({ rows, evidenceLabels }: { rows: string[][]; evidenceLabels?: readonly string[] }) {
+ const [headers, ...body] = rows;
+ const cellStyle = (value: string) => `border border-sky-200 px-1.5 py-2 sm:px-3 ${evidenceLabels?.includes(value) ? 'bg-emerald-100 font-semibold' : ''}`;
+ return <div className="mx-auto w-full max-w-xl overflow-hidden rounded-lg border border-sky-200">
+  <table aria-label="Grade 8 enrollment by section" className="w-full table-fixed border-collapse text-center text-xs tabular-nums text-slate-900 sm:text-sm">
+   <colgroup><col className="w-[40%]" /><col span={3} className="w-[20%]" /></colgroup>
+   <thead className="bg-sky-100 text-sky-950">
+    <tr>{headers.map((header, index) => <th key={header} scope="col" className={`${cellStyle(header)} break-words ${index === 0 ? 'text-left' : ''}`}>{header}</th>)}</tr>
+   </thead>
+   <tbody>{body.map((row, index) => <tr key={index} className="odd:bg-white even:bg-teal-50">
+    <th scope="row" className={`${cellStyle(row[0])} break-words text-left font-medium`}>{row[0]}</th>
+    {row.slice(1).map((value, column) => <td key={column} className={cellStyle(value)}>{value}</td>)}
+   </tr>)}</tbody>
+  </table>
+ </div>;
+}
+
 export function SourceGraphic({block,interactive=false,themed=false,evidenceLabels,selection}:{block:DigitalBlock;interactive?:boolean;themed?:boolean;evidenceLabels?:readonly string[];selection?:GraphicSelection}) {
  const [label,setLabel]=useState('');
+ const tableRows = !interactive && !selection ? enrollmentRows(block) : undefined;
+ if (tableRows) return <EnrollmentTable rows={tableRows} evidenceLabels={evidenceLabels}/>;
+ if (!themed && !interactive && !selection && block.quizVisual?.kind === 'notice') {
+  return <PictureHuntClueCard title={block.quizVisual.title} message={block.quizVisual.message}/>;
+ }
  const width = block.width || 400;
  const height = block.height || 180;
  const minimumLabelSize = Math.min(14, ...(block.labels || []).filter(item => item.size > 0).map(item => item.size));

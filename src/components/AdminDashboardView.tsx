@@ -68,7 +68,7 @@ import {
   UserAccount,
 } from '../types/lingoquest';
 import { InabelHeaderStrip } from './InabelHeaderStrip';
-import { BADGE_DEFINITIONS } from '../data/seedData';
+import { BADGE_DEFINITIONS } from '../data/badgeDefinitions';
 import { soundFX } from '../utils/soundEffects';
 import { AdminFeedbackConsoleView } from './AdminFeedbackConsoleView';
 import { ComprehensiveCurriculumView } from './ComprehensiveCurriculumView';

@@ -1893,6 +1893,7 @@ export default function App() {
 
         {currentView === 'LESSON_QUIZ' && (currentStudent || currentUser) && selectedModule && (
           <LessonAndQuizView
+            onSignInAgain={handleLogOut}
             module={selectedModule}
             nextModule={nextModule || null}
             initialStage={lessonInitialStage}

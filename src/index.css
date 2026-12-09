@@ -1131,15 +1131,15 @@ div.rounded-3xl.border.bg-white {
 
 .lq-launch-harbor {
   position: relative;
-  height: clamp(7.25rem, 24vh, 10rem);
+  aspect-ratio: 720 / 250;
   overflow: hidden;
   isolation: isolate;
   border: 1px solid #3c8796;
   border-radius: 0.875rem;
-  background: linear-gradient(180deg, #235769, #146b83 53%, #105269);
+  background: #084270;
 }
 
-.lq-launch-coast {
+.lq-launch-harbor .lq-quiz-route-art {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1148,14 +1148,14 @@ div.rounded-3xl.border.bg-white {
 
 .lq-launch-boat {
   position: absolute;
-  bottom: 2.2rem;
-  width: clamp(3.4rem, 17%, 4.5rem);
+  bottom: 1.7rem;
+  width: clamp(2.5rem, 14%, 3.5rem);
   transform: translateX(-50%);
 }
 
 .lq-launch-dock {
   position: absolute;
-  inset: auto 0 0.65rem;
+  inset: auto 0 0.35rem;
   height: 1.75rem;
 }
 

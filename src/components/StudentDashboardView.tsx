@@ -32,7 +32,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { BADGE_DEFINITIONS } from '../data/seedData';
+import { BADGE_DEFINITIONS } from '../data/badgeDefinitions';
 import { BadgeDefinition, StudentAccount, TeacherAccount } from '../types/lingoquest';
 import { soundFX } from '../utils/soundEffects';
 import { BadgeIcon } from './BadgeIcon';

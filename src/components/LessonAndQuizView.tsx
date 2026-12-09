@@ -1,3 +1,4 @@
+import { reviewedQuizText, withReviewedQuizCopy } from '../data/curriculum/reviewedQuizCopy';
 import { MasterQuizEvidence, masterEvidenceChoices, masterEvidenceFeedback } from './MasterQuizEvidence';
 import { WordHunterSlots } from './WordHunterSlots';
 import { MissingPieceTiles } from './InteractiveQuestChallenge';
@@ -18,7 +19,6 @@ import { SourceLessonSections } from './SourceLessonSections';
 import { PilotQuizSceneCue } from './LessonPilotGuide';
 import { SourceActivity, SourceExcerpt, SourceGraphic } from './SourceContent';
 import { useDigitalContent } from '../data/curriculum/digitalContent';
-import { buildRevisedQuiz } from '../data/curriculum/revisedQuizQuestions';
 import { createSourceGameSession, getSessionQuestionCount } from '../utils/sourceGameSession';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -53,7 +53,7 @@ import {
 } from 'lucide-react';
 import {
   BADGE_DEFINITIONS,
-} from '../data/seedData';
+} from '../data/badgeDefinitions';
 import {
   DifficultyLevel,
   Module,
@@ -69,7 +69,8 @@ import { supabase } from '../lib/supabase';
 import { QUEST_MARKET_ITEMS } from '../data/questMarket';
 import { PowerUpIcon } from './PowerUpIcon';
 import { PowerUpPurchaseDialog } from './PowerUpPurchaseDialog';
-import { connectedCrosswordGame, loadStaffQuizBank, questGame, type QuestBuyResponse, type QuestGradeResponse, type QuestMarketState, type QuestPowerUp, type QuestPurchaseResponse, type QuestQuestionResponse } from '../services/questGameService';
+import { QuizAccessNotice } from './QuizAccessNotice';
+import { QuizBankAccessError, connectedCrosswordGame, loadStaffQuizBank, questGame, type QuestBuyResponse, type QuestGradeResponse, type QuestMarketState, type QuestPowerUp, type QuestPurchaseResponse, type QuestQuestionResponse } from '../services/questGameService';
 
 export interface QuizCompletionReward {
   totalPointsAwarded: number;
@@ -91,6 +92,7 @@ interface LessonAndQuizViewProps {
   onOpenWritingLabWithPrompt: (module: Module) => void;
   isPreviewMode?: boolean;
   previewRole?: 'teacher' | 'admin' | null;
+  onSignInAgain?: () => void;
   onReturnToDashboard?: () => void;
   onBackToStudentDashboard?: () => void;
 }
@@ -117,17 +119,19 @@ export const LessonAndQuizView: React.FC<LessonAndQuizViewProps> = ({
   onOpenWritingLabWithPrompt,
   isPreviewMode = false,
   previewRole = null,
+  onSignInAgain,
   onReturnToDashboard,
   onBackToStudentDashboard,
 }) => {
-  const sourceContent = useDigitalContent(sourceModule.pdfLesson);
-  const module = React.useMemo(() => ({ ...sourceModule, quizQuestions: sourceContent.data?.games || sourceModule.quizQuestions }), [sourceModule, sourceContent.data]);
+  const module = sourceModule;
   const sourceModuleLabel = module.pdfLesson?.sourceLabel || `Module ${module.moduleNumber}`;
+  const [quizAccessError, setQuizAccessError] = useState<{ moduleId: string; error: QuizBankAccessError }>();
   const [sourceReviewMessage, setSourceReviewMessage] = useState('');
   const [savedStage, setStage] = useState<'LESSON' | 'QUIZ_SETUP' | 'PLAYING_QUIZ' | 'QUIZ_RESULTS' | 'CONNECTED_CROSSWORD'>(
     isPreviewMode || lessonCompleted ? initialStage : 'LESSON'
   );
   const stage = lessonOnly ? 'LESSON' : savedStage;
+  const sourceContent = useDigitalContent(stage === 'LESSON' ? module.pdfLesson : undefined);
   const [completionOpen, setCompletionOpen] = useState(false);
   const [completionBusy, setCompletionBusy] = useState(false);
   const [completionError, setCompletionError] = useState('');
@@ -178,12 +182,27 @@ export const LessonAndQuizView: React.FC<LessonAndQuizViewProps> = ({
   const [gameModeFilter, setGameModeFilter] = useState<QuizGameType | 'all'>('all');
   const [pendingQuizMode, setPendingQuizMode] = useState<QuizGameType | 'all' | null>(null);
   const connectedCrosswordSelected = gameModeFilter === 'crosswordGame';
+  const [crosswordFallback, setCrosswordFallback] = useState<{
+    module: Module; difficulty: DifficultyLevel; questions: QuizQuestion[];
+  }>();
   const crosswordBank = React.useMemo(() => {
-    if (!isPreviewMode || gameModeFilter !== 'crosswordGame') return [];
-    const supplemental = buildCrosswordClues(module,difficulty);
+    if (!isPreviewMode || !connectedCrosswordSelected) return [];
+    const supplemental = buildCrosswordClues(module, difficulty);
     if (supplemental.length) return supplemental;
-    return buildRevisedQuiz(module);
-  },[difficulty,gameModeFilter,isPreviewMode,module]);
+    return crosswordFallback?.module === module && crosswordFallback.difficulty === difficulty
+      ? crosswordFallback.questions : [];
+  }, [difficulty, connectedCrosswordSelected, isPreviewMode, module, crosswordFallback]);
+
+  useEffect(() => {
+    if (!isPreviewMode || !connectedCrosswordSelected || buildCrosswordClues(module, difficulty).length) return;
+    let cancelled = false;
+    import('../data/curriculum/revisedQuizQuestions').then(({ buildRevisedQuiz }) => {
+      if (!cancelled) setCrosswordFallback({ module, difficulty, questions: buildRevisedQuiz(module) });
+    }).catch(() => {
+      if (!cancelled) setSourceReviewMessage('The crossword could not be loaded. Choose another mode and try again.');
+    });
+    return () => { cancelled = true; };
+  }, [connectedCrosswordSelected, difficulty, isPreviewMode, module]);
   const hasConnectedGrid = React.useMemo(() =>
     Boolean(createConnectedCrossword(crosswordBank,difficulty,()=>0.5)),[crosswordBank,difficulty]);
 
@@ -374,7 +393,10 @@ export const LessonAndQuizView: React.FC<LessonAndQuizViewProps> = ({
     try {
       finalPool = createSourceGameSession(module, await loadStaffQuizBank(module.id, request.signal), requestedMode, difficulty, Math.random, previousIds, true);
     } catch (error) {
-      if (!request.signal.aborted) setSourceReviewMessage(error instanceof Error ? error.message : 'The student question bank is unavailable.');
+      if (!request.signal.aborted) {
+        if (error instanceof QuizBankAccessError) setQuizAccessError({ moduleId: module.id, error });
+        else setSourceReviewMessage(error instanceof Error ? error.message : 'The student question bank is unavailable.');
+      }
       return;
     } finally {
       if (!request.signal.aborted) setQuestBusy(false);
@@ -625,13 +647,22 @@ export const LessonAndQuizView: React.FC<LessonAndQuizViewProps> = ({
   };
 
   const countdown = pendingQuizMode !== null && (
-    <QuizStartCountdown gameName={pendingQuizMode === 'all' ? 'Full Quest Mix' : getGameTypeLabel(pendingQuizMode).name}
+    <QuizStartCountdown quarter={module.quarter} gameName={pendingQuizMode === 'all' ? 'Full Quest Mix' : getGameTypeLabel(pendingQuizMode).name}
       onCancel={() => setPendingQuizMode(null)}
-      onStart={() => {
-        setPendingQuizMode(null);
-        void startQuizSession(pendingQuizMode);
+      onStart={async () => {
+        try {
+          await startQuizSession(pendingQuizMode);
+        } finally {
+          setPendingQuizMode(null);
+        }
       }} />
   );
+
+  if (quizAccessError?.moduleId === module.id && onReturnToDashboard && onSignInAgain) {
+    const { status, message } = quizAccessError.error;
+    return <QuizAccessNotice status={status} message={message}
+      onBack={onReturnToDashboard} onSignIn={onSignInAgain} />;
+  }
 
   if (stage === 'LESSON') {
     const { lessonContent } = module;
@@ -725,7 +756,7 @@ export const LessonAndQuizView: React.FC<LessonAndQuizViewProps> = ({
           </div>
         </header>
 
-        {module.pdfLesson ? <SourceLessonSections key={module.id} module={module} content={sourceContent.data} error={sourceContent.error} retry={sourceContent.retry} dataSaver={dataSaver}/> : <p role="status">Lesson content is currently unavailable for this module.</p>}
+        {module.pdfLesson ? <SourceLessonSections key={module.id} module={module} content={sourceContent.data} error={sourceContent.error} retry={sourceContent.retry} dataSaver={dataSaver} staffPreview={isPreviewMode}/> : <p role="status">Lesson content is currently unavailable for this module.</p>}
 
         {lessonOnly ? <p className="rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-950">Quiz previews are available for your assigned grades.</p> :
         <section className="mt-6 bg-white border-2 border-[#231F20] linocut-card rounded-xl p-6 sm:p-8" aria-labelledby="lesson-finish-title">
@@ -1079,14 +1110,16 @@ export const LessonAndQuizView: React.FC<LessonAndQuizViewProps> = ({
 
   if (stage === 'PLAYING_QUIZ') {
     if (!activeQuestions.length) return <p role="status">Question bank unavailable. Please return to setup and retry.</p>;
-    const roundQuestion = activeQuestions[currentQIndex];
-    if (!roundQuestion) return null;
+    const storedQuestion = activeQuestions[currentQIndex];
+    if (!storedQuestion) return null;
+    const roundQuestion = withReviewedQuizCopy(storedQuestion);
     const currentQ = isPreviewMode ? maskQuizQuestionForPlay(roundQuestion) : roundQuestion;
 
+    const feedbackExplanation = reviewedQuizText(currentQ.id, gradingExplanation || roundQuestion.explanation || '');
     const gameInfo = getGameTypeLabel(currentQ.type);
     const reasoningChoices = currentQ.type === 'analogyMaster' ? masterEvidenceChoices(currentQ) : [];
     const reasoningFeedback = questionLocked && !answerLogs.at(-1)?.timedOut
-      ? masterEvidenceFeedback(reasoningChoices, masterClue, roundQuestion, gradingExplanation || roundQuestion.explanation)
+      ? masterEvidenceFeedback(reasoningChoices, masterClue, roundQuestion, feedbackExplanation)
       : undefined;
     const latestLog = questionLocked ? answerLogs[answerLogs.length - 1] : null;
     const outcome = latestLog ? latestLog.timedOut ? 'timeout' : latestLog.isCorrect ? 'correct' : 'incorrect' : undefined;
@@ -1307,7 +1340,7 @@ export const LessonAndQuizView: React.FC<LessonAndQuizViewProps> = ({
               {currentQ.type === 'missingPiece' ? currentQ.prompt.replace(/; separate your answers with [“"] \/ [”"]\./i, '.') : currentQ.prompt}
             </h2>
             {serverSessionId&&!questionLocked&&<button type="button" disabled={questBusy||usedPowerUps.includes('smart_hint')} onClick={()=>questInventory.smart_hint?activatePowerUp('smart_hint'):setShowPowerShop(true)} className="group inline-flex min-h-11 items-center gap-2 rounded-lg border border-sky-300 bg-sky-50 px-3 py-2 text-xs font-bold text-sky-900 hover:bg-sky-100 disabled:opacity-50"><PowerUpIcon kind="smart_hint" size="small"/>{questInventory.smart_hint ? 'Use Smart Hint · 1 item' : 'Smart Hint · 30 Quest Coins'}</button>}
-            {purchasedClue&&<p role="status" className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm text-sky-950">{purchasedClue}</p>}
+            {purchasedClue&&<p role="status" className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm text-sky-950">{reviewedQuizText(currentQ.id, purchasedClue)}</p>}
           </div>
 
           {currentQ.sourceGraphic && currentQ.type !== 'pictureHunt' && currentQ.type !== 'analogyMaster' && <SourceGraphic block={currentQ.sourceGraphic}/> }
@@ -1438,7 +1471,7 @@ export const LessonAndQuizView: React.FC<LessonAndQuizViewProps> = ({
                               : 'border-slate-200 hover:border-sky-500 bg-white text-slate-900'
                         }`}
                       >
-                        <span>{opt}</span>
+                        <span>{reviewedQuizText(currentQ.id, opt)}</span>
                         {!questionLocked && selectedOption === opt && <Check size={16} className="shrink-0 text-sky-800" aria-hidden="true"/>}
                         {hit === 'incorrect' && <XCircle className="size-4 shrink-0" aria-hidden="true" />}
                         {questionLocked && isRight && (
@@ -1581,8 +1614,8 @@ export const LessonAndQuizView: React.FC<LessonAndQuizViewProps> = ({
 
           <QuizAnswerFeedback
             outcome={outcome}
-            previewExplanation={currentQ.type === 'pictureHunt' && outcome && outcome !== 'timeout'
-              ? gradingExplanation || roundQuestion.explanation || undefined
+            previewExplanation={(currentQ.type === 'pictureHunt' || roundQuestion !== storedQuestion) && outcome && outcome !== 'timeout'
+              ? feedbackExplanation || reasoningFeedback
               : reasoningFeedback}
             questionType={currentQ.type}
             isLastQuestion={currentQIndex + 1 === activeQuestions.length}

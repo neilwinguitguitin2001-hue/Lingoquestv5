@@ -4,7 +4,7 @@ import type { GradeLevel } from '../types/lingoquest';
 export type YearClass = { teacherId: string; grade: GradeLevel; section: string };
 export type YearLearner = { id: string; name: string; grade: GradeLevel; section: string; teacher_id: string };
 export type YearPlacement = { studentId: string; status: 'placed' | 'complete' | 'transfer' | 'unplaced'; teacherId?: string; grade?: GradeLevel; section?: string };
-export type YearDraft = { start_year: number; effective_date: string; revision: number; classes: YearClass[]; placements: YearPlacement[] };
+export type YearDraft = { id?: string; start_year: number; effective_date: string; revision: number; classes: YearClass[]; placements: YearPlacement[] };
 export type YearHistory = { year: number; effective: string; activated: string; previousClasses: YearClass[]; placements: number };
 export type SchoolYearData = {
   teachers: { id: string; name: string }[];
@@ -40,5 +40,8 @@ export function saveSchoolYear(draft: YearDraft) {
 }
 export function activateSchoolYear(revision: number) {
   return request<void>('activate_school_year', { p_revision: revision });
+}
+export function discardSchoolYearDraft(id: string, revision: number) {
+  return request<void>('discard_school_year_draft', { p_draft: id, p_revision: revision });
 }
 export function yearLabel(year: number) { return `${year}–${year + 1}`; }

@@ -8,6 +8,8 @@ import loginHandler from '../../api/account-login';
 const port=5642,origin=`http://127.0.0.1:${port}`;
 Object.assign(process.env,{VITE_SUPABASE_URL:origin,NEXT_PUBLIC_SUPABASE_URL:origin,SUPABASE_URL:origin,VITE_SUPABASE_ANON_KEY:'local-test-public',SUPABASE_ANON_KEY:'local-test-public',SUPABASE_SERVICE_ROLE_KEY:'local-test-service'});
 const db=await database();
+const { readFile } = await import('node:fs/promises');
+await db.exec(await readFile(new URL('../../supabase/migrations/20261203160000_shared_request_limits.sql', import.meta.url), 'utf8'));
 const group=uid(100);
 for(let n=1;n<=6;n++)await db.query('insert into lq_private.participating_students(student_id,group_id,grade) values($1,$2,$3)',[uid(n),n===3?uid(101):group,n<=3?7:n===4?8:n===5?9:10]);
 await db.query('insert into lq_private.teacher_assignments values($1,$2)',[uid(1),uid(7)]);
@@ -33,6 +35,17 @@ app.get('/rest/v1/profiles',async(req,res)=>{
 });
 // Serialize SET ROLE/claim scopes: PGlite is a single PostgreSQL connection.
 let queue=Promise.resolve();function serial<T>(fn:()=>Promise<T>):Promise<T>{const next=queue.then(fn,fn);queue=next.then(()=>{},()=>{});return next;}
+app.post('/rest/v1/rpc/consume_request_limit', async (req, res) => {
+ if (req.headers.authorization !== 'Bearer local-test-service') return res.status(403).json({message:'Not available'});
+ try {
+  const result = await serial(() => db.query<{ wait: number }>(
+   'select public.consume_request_limit($1) as wait', [req.body.p_bucket],
+  ));
+  res.json(result.rows[0].wait);
+ } catch {
+  res.status(400).json({message:'Request limit unavailable'});
+ }
+});
 app.post('/rest/v1/rpc/:name',async(req,res)=>{
  const id=tokens.get(req.headers.authorization?.slice(7)||'');if(!id)return res.status(401).json({message:'Sign in'});
  const names=['privacy_grade_board','privacy_set_board_visibility','privacy_individual_report','privacy_admin_summary','privacy_bootstrap','privacy_notice_status','privacy_acknowledge_notice'];if(!names.includes(req.params.name))return res.status(403).json({message:'Not available'});
@@ -44,7 +57,7 @@ app.get('/rest/v1/student_progress',async(req,res)=>{
  const id=tokens.get(req.headers.authorization?.slice(7)||'');if(!id)return res.status(401).json({message:'Sign in'});
  try{const r=await serial(()=>asUser(db,id,()=>db.query('select user_id,xp,badges,completed_quests,progress_by_module from student_progress where user_id=$1',[id])));res.json(r.rows);}catch{res.status(403).json({message:'Not available'});}
 });
-app.post('/api/privacy',(req,res)=>void privacyHandler(req,res));app.post('/api/account-login',(req,res)=>void loginHandler(req,res));
+app.all('/api/privacy',(req,res)=>void privacyHandler(req,res));app.post('/api/account-login',(req,res)=>void loginHandler(req,res));
 app.use('/api',(_req,res)=>res.status(410).json({error:'Legacy endpoint retired in privacy review.'}));
 const vite=await createServer({server:{middlewareMode:true,hmr:false},appType:'spa'});app.use(vite.middlewares);
 app.listen(port,'127.0.0.1',()=>console.log(`Local privacy review: ${origin}. Synthetic fixtures only; no production connection.`));

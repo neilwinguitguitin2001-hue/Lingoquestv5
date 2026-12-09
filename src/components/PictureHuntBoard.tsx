@@ -6,7 +6,7 @@ import type { QuizQuestion } from '../types/lingoquest';
 import { PictureHuntOptionVisual, PictureHuntVisual } from './PictureHuntVisual';
 import { PictureHuntQuestionImage } from './PictureHuntQuestionImage';
 import { PictureHuntClueCard } from './PictureHuntClueCard';
-import { pictureHuntChoiceArt } from '../data/curriculum/pictureHuntEvidence';
+import { pictureHuntChoiceArt, pictureHuntNoticeEvidence } from '../data/curriculum/pictureHuntEvidence';
 import { QuizPictureInspector } from './QuizPictureInspector';
 
 type Props = {
@@ -38,20 +38,27 @@ export function PictureHuntBoard({question,selectedId,removedIds,locked,showAnsw
  const clueNotice = question.sourceGraphic?.quizVisual;
  const noticeCopy = clueNotice?.kind === 'notice' ? `${clueNotice.title}. ${clueNotice.message}` : '';
  const context = question.contextSentence?.trim();
+ const graphic = question.sourceGraphic;
+ const hasSourceVisual = clueNotice?.kind === 'notice'
+  ? Boolean(pictureHuntNoticeEvidence(clueNotice.title, clueNotice.message))
+  : Boolean(sourceImage || graphic?.src || graphic?.shapes?.length || graphic?.images?.length
+    || graphic?.labels?.length || clueNotice?.kind === 'pair' || clueNotice?.kind === 'panels');
+ const evidenceHeading = direct ? 'Tap the detail on the diagram'
+  : hasSourceVisual ? 'Study the visual'
+  : graphic || context ? 'Read the clue' : undefined;
  const repeatsNotice = clueNotice?.kind === 'notice' && (context === noticeCopy.trim() || context === clueNotice.message.trim());
- return <form className={`lq-hunt-board grid items-start gap-5 ${direct ? 'max-w-3xl mx-auto' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]'}`}
+ return <form className={`lq-hunt-board grid items-start gap-5 ${direct ? 'max-w-3xl mx-auto' : evidenceHeading ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]' : 'max-w-3xl mx-auto'}`}
   onSubmit={event=>{
    event.preventDefault();
    if (selected && !busy && !locked) onSubmit(selected.option.id);
   }}>
-  <section className="lq-hunt-evidence min-w-0 overflow-hidden rounded-2xl" aria-label="Question evidence">
-   <h3 className="flex items-center gap-2 border-b border-teal-400 bg-[#0e324c] px-4 py-3 text-sm font-bold text-white"><ScanEye size={18} aria-hidden="true"/> Study the evidence</h3>
+  {evidenceHeading && <section className="lq-hunt-evidence min-w-0 overflow-hidden rounded-2xl" aria-label="Question evidence">
+   <h3 className="flex items-center gap-2 border-b border-teal-400 bg-[#0e324c] px-4 py-3 text-sm font-bold text-white"><ScanEye size={18} aria-hidden="true"/> {evidenceHeading}</h3>
    <div className="space-y-3 p-3 pb-4 pr-4 sm:p-4 sm:pb-5 sm:pr-5">
     {(question.sourceGraphic || sourceImage) && <HuntEvidence question={question} locked={locked || busy} reveal={reveal} onSelect={onSelect} targets={direct ? targets : undefined} selectedId={selectedId}/>}
     {context && !repeatsNotice && <PictureHuntClueCard title="Clue text" message={context}/>}
-    {!question.sourceGraphic && !sourceImage && !context && <p className="text-sm text-slate-700">Use the question and answer choices to find the best match.</p>}
    </div>
-  </section>
+  </section>}
   {direct ? <div className="flex flex-wrap items-center justify-between gap-3" data-hunt-direct-answer>
    <p role="status" className="text-sm font-semibold text-sky-950">
     {selected ? `Selected: ${selected.option.label}` : locked ? 'No detail selected.' : 'Select a detail on the diagram.'}

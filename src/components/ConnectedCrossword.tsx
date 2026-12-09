@@ -57,7 +57,6 @@ export function ConnectedCrossword({questions,quarter,title,difficulty,passPerce
  };
 
  const startTimed=async()=>{
-  setCountdown(false);
   setStarting(true);
   try {
    if (scoredGame) {
@@ -74,6 +73,7 @@ export function ConnectedCrossword({questions,quarter,title,difficulty,passPerce
    setError(error instanceof Error ? error.message : 'The crossword could not be started.');
   } finally {
    setStarting(false);
+   setCountdown(false);
   }
  };
 
@@ -81,7 +81,7 @@ export function ConnectedCrossword({questions,quarter,title,difficulty,passPerce
   passPercentage={passPercentage} hideReviewAnswers={hideReviewAnswers} scoredGame={scoredGame} onExit={()=>setRound(null)}/>;
 
  return <div className="lq-view max-w-5xl rounded-2xl bg-[#f7f5ef] text-[#142b42]">
-  {countdown && <QuizStartCountdown gameName="Crossword Game" onCancel={()=>setCountdown(false)} onStart={startTimed}/>}
+  {countdown && <QuizStartCountdown quarter={quarter} gameName="Crossword Game" onCancel={()=>setCountdown(false)} onStart={startTimed}/>}
   <CrosswordHeading title={title} subtitle={difficulty[0].toUpperCase()+difficulty.slice(1)}
    heading="Crossword Game" backLabel="Quiz setup" onExit={onExit}/>
   <section className="linocut-card overflow-hidden rounded-xl bg-white">

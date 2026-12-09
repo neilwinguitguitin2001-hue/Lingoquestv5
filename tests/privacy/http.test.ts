@@ -25,6 +25,6 @@ test('authenticated HTTP flow returns only authorized records',async()=>{
  assert.doesNotMatch(JSON.stringify(peer.entries),/Private Fixture|student_id|grade_level|score|email|photo|id|badge/);
  const hide=await request(a,{action:'visibility',visible:false});assert.equal(hide.status,200);assert.equal((await request(b,{action:'board'})).data.entries.length,1);
  assert.equal((await request(a+'.forged',{action:'board'})).status,401);
- assert.equal((await fetch(base+'/api/privacy')).status,410);
+ assert.equal((await fetch(base+'/api/privacy')).status,405);
  for(const path of ['/api/users','/api/users/'+uid(2),'/api/progress','/api/auth/session'])assert.equal((await fetch(base+path,{method:'POST'})).status,410);
 });

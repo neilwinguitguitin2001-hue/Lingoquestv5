@@ -64,6 +64,49 @@ export const discussionListRepairs: Record<string, Record<string, string>> = {
 type DiscussionBlock = DigitalBlock & {id: string};
 type ReviewedText = {headings?: string[]; text?: Record<string, string>};
 const repairs: Record<string, ReviewedText> = reviewed;
+// Source labels embedded in extracted teaching paragraphs. Keep the surrounding lesson text.
+const embeddedCredits: Record<string, RegExp> = {
+  'fa90c434236fd32b284e': /Photo was\s+taken from DOH website\.\s*Source:[\s\S]*$/,
+  'a3fb04448a1a0e1af4ee': /\(Source:\s*"Mine Boy Quizzes"[^)]*\)/g,
+  '1308e9fff43a123236c8': /(?:Source:\s*https:\/\/\S+|Source:\s*Eastwood, John\.[\s\S]*$)/g,
+  '67c693e6a5188a30f655': /\(source:[^)]*\)/i,
+  'a671943f9e7e1dc733d8': /Source:[\s\S]*$/,
+  'a170879ec5f96a31eece': /\(Source:[^)]*\)/i,
+  '120ed7bad707f577cf1d': /\(Source:[^)]*\)/i,
+  'a84fd28ebc12238090de': /\(Source:[^)]*\)/i,
+  '62219de2ea740a01f14a': /[\s\S]+/,
+  'fbbd413d0cfcefa93439': /[\s\S]+/,
+  '755ccd311f8fedea3260': /\(\s*Source:[^)]*\)/,
+  'd50cd85f7514aafea788': /\(Source:[^)]*\)/,
+  '8521676a25f60efff736': /\(Source:[^)]*\)/,
+  'c3a316a33c5bea8114c7': /Source:[\s\S]*$/,
+};
+
+const figureCredits: Partial<Record<string, readonly string[]>> = {
+  'g7-q1-m6': ['Reported speech handout, Ingles Carmelitas.', 'Eastwood, John. Oxford Guide to English Grammar.'],
+  'g7-q1-m7': ['Softschools. “Phrases Examples.”'],
+  'g7-q4-m1': ['Scribbr. “What Is Academic Writing? | Dos and Don’ts for Students.”', 'Abstract examples, npsri.net.'],
+  'g8-q3-m3': ['Maps of India, “Drug Abuse: Causes and Solutions.”', 'TES, lesson cited in the module.', 'Richmond Vale Academy, “6 Main Causes of Poverty in the World.”'],
+  'g9-q1-w2': ['EF English Resources. “Zero Conditional.”'],
+  'g9-q1-w3': ['EF English Resources. “Type 1 Conditional.”'],
+  'g9-q3-w7': ['PubMed Central, PMC3026599.', 'Speech excerpt cited in the module, 2:51–4:14.'],
+  'g9-q3-w8': ['Emma Watson, HeForShe speech. The module cites the excerpt at 5:12–7:21 in its linked recording.'],
+  'g10-q1-m2': ['SkillsYouNeed.com. Pie graph explanation, 2020.', 'Google Sites. Pictograph definition cited in the module.'],
+  'g10-q1-m4': ['My Reading Desk. “Summary: The Gorgon’s Head.” 2016.'],
+  'g10-q4-m1': ['GradeSaver. “Mine Boy Quizzes.” 2021.'],
+  'g8-q1-m2': ['DepEd Caraga, caraga.deped.gov.ph.', 'Philippine Journal of Science, philjournalsci.dost.gov.ph.'],
+  'g8-q4-m2': [
+    'UNSW Sydney Library. “Primary and Secondary Sources.”',
+    'World Health Organization. “COVID-19 Emergency Committee Highlights Need for Response Efforts Over Long Term.”',
+    'Banerjee, D. “The COVID-19 Outbreak: The Crucial Role Psychiatrists Can Play.” Asian Journal of Psychiatry, 2020.',
+  ],
+  'g10-q1-m5': ['Philippines Department of Health, www.doh.gov.ph.', 'World Health Organization, covid19.who.int.', 'ClipartMax, www.clipartmax.com.'],
+};
+
+export function getLessonFigureCredits(moduleId: string) {
+  return figureCredits[moduleId];
+}
+
 const standaloneMarker = /^(?:[•●▪◦‣–—-]+|(?:\d{1,2}|[A-Z])[.)])$/;
 const activityHeading = /^(?:activity(?:\s+\d+)?|answer key|assessment|what i (?:know|have learned|can do))\s*[.:]?$/i;
 const wrappedWords = [
@@ -73,8 +116,15 @@ const wrappedWords = [
 const wordJoin = new RegExp(`\\b(${wrappedWords.map(word => word.replace('-', '-\\s*')).join('|')})\\b`, 'gi');
 const printOnly = /^(?:sample comic strip\s*:?|see the illustrations alongside\.?|(?:see|study|refer to) the (?:illustration|figure|picture|diagram) (?:above|below)(?: to [^.?!]*)?[.!]?|take a look at the pictures below[.!]?)$/i;
 
-function cleanExtractedText(text: string) {
+export function normalizeLessonMarkers(text: string) {
   return text
+    .replace(/[\uf0b7\uf0a7\uf076\uf0d8]/g, '•')
+    .replace(/\uf0fc/g, '• ✓ ')
+    .replace(/\uf0b4/g, '• ✗ ');
+}
+
+function cleanExtractedText(text: string) {
+  return normalizeLessonMarkers(text)
     .replace(/\u00ad/g, '')
     .replace(wordJoin, word => word.replace(/-\s*/, ''))
     .replace(/\b(non|well|peer|real|off|paper|research|prejudice|turn|sure|all)-\s+(?=(?:fictional|verbal|developed|known|reviewed|life|topic|based|free|taking|fire|knowing)\b)/gi, '$1-')
@@ -120,7 +170,9 @@ export function getDiscussionEntries(
         if (block.rows?.some(row => row.some(cell => cell.trim()))) reading.push({...block, id});
         continue;
       }
-      const text = cleanExtractedText(editorialText ?? discussionListRepairs[moduleId]?.[id] ?? block.text ?? '');
+      const sourceText = editorialText ?? discussionListRepairs[moduleId]?.[id] ?? block.text ?? '';
+      const credit = embeddedCredits[id];
+      const text = cleanExtractedText(credit ? sourceText.replace(credit, '') : sourceText);
       if (activityHeading.test(text)) {
         activityPage = block.page;
         continue;

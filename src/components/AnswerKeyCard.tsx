@@ -1,7 +1,9 @@
+import { reviewedQuizText, withReviewedQuizCopy } from '../data/curriculum/reviewedQuizCopy';
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { QuizConceptCard } from './QuizConceptCard';
-import { PictureHuntArtwork } from './PictureHuntArtwork';
+import { PictureHuntOptionVisual, PictureHuntVisual } from './PictureHuntVisual';
+import { PictureHuntQuestionImage } from './PictureHuntQuestionImage';
+import { pictureHuntChoiceArt } from '../data/curriculum/pictureHuntEvidence';
 import { SourceGraphic } from './SourceContent';
 import type { QuizQuestion } from '../types/lingoquest';
 
@@ -10,15 +12,18 @@ export const answerModeLabels: Record<QuizQuestion['type'], string> = {
     pictureHunt: 'Picture & Concept Hunt', typeHunter: 'Word Hunter',
   };
 
-function AnswerKeyCard({ question, number, moduleTitle, actions }: {
+function AnswerKeyCard({ question: storedQuestion, number, moduleTitle, actions }: {
   question: QuizQuestion;
   number: number;
   moduleTitle: string;
   actions?: ReactNode;
 
 }) {
-  const { analogyPair, answer, contextSentence, difficulty, explanation, hint, options, prompt, timeLimitSeconds } = question;
+  const question = withReviewedQuizCopy(storedQuestion);
+  const { analogyPair, answer, contextSentence, difficulty, explanation, options, prompt, timeLimitSeconds } = question;
+  const hint = question.hint && reviewedQuizText(question.id, question.hint);
   const pictures = question.pictureOptions ?? [];
+  const choiceArt = pictureHuntChoiceArt(pictures);
   const context = contextSentence || hint;
   const normalize = (value: string) => value.trim().toLowerCase();
   const displayAnswer = question.pictureOptions?.find(option => option.id === answer)?.label ?? answer;
@@ -41,17 +46,15 @@ function AnswerKeyCard({ question, number, moduleTitle, actions }: {
         {analogyPair.firstA} : {analogyPair.firstB} :: {analogyPair.secondC} : [?]
         {analogyPair.relationshipType && <span className="block text-sm">{analogyPair.relationshipType}</span>}
       </p>}
-      {question.sourceGraphic && <SourceGraphic block={question.sourceGraphic} />}
+      {question.sourceGraphic ? (question.type === 'pictureHunt'
+        ? <PictureHuntVisual block={question.sourceGraphic} questionClue />
+        : <SourceGraphic block={question.sourceGraphic} />)
+        : question.sourceImageUrl && <PictureHuntQuestionImage src={question.sourceImageUrl} description="Question illustration" />}
       {!!pictures.length && <ul aria-label="Picture choices" className="grid gap-3 min-[480px]:grid-cols-2">
         {pictures.map(option => {
           const correct = option.id === answer || normalize(option.label) === normalize(displayAnswer);
           return <li key={option.id} className={`min-w-0 space-y-2 rounded-lg border p-3 ${correct ? 'border-emerald-300 bg-emerald-50' : 'border-slate-200'}`}>
-            <div className="min-w-0 overflow-hidden rounded-md">
-              {option.conceptVisual ? <QuizConceptCard {...option.conceptVisual} topic={moduleTitle} compact />
-                : option.sourceGraphic ? <SourceGraphic block={option.sourceGraphic} />
-                  : option.sourceImageUrl ? <img loading="lazy" src={option.sourceImageUrl} alt={option.caption} className="h-auto max-w-full" />
-                    : <PictureHuntArtwork sceneId={option.sceneId} />}
-            </div>
+            <PictureHuntOptionVisual option={option} art={choiceArt?.get(option.id)} />
             <p className="text-base font-semibold">{option.label}</p>
             {option.caption && <p className="text-sm leading-relaxed text-slate-700">{option.caption}</p>}
             {correct && <p className="text-sm font-semibold text-emerald-900">Correct choice</p>}
@@ -65,7 +68,7 @@ function AnswerKeyCard({ question, number, moduleTitle, actions }: {
             return (
               <li key={index} className={`flex min-w-0 items-start gap-2 rounded-lg border px-3 py-2 text-base leading-relaxed ${correct ? 'border-emerald-300 bg-emerald-50 text-emerald-950' : 'border-slate-200 text-slate-700'}`}>
                 <span className="shrink-0 font-semibold">{String.fromCharCode(65 + index)}.</span>
-                <span className="min-w-0">{option}{correct && <strong className="block text-sm">Correct choice</strong>}</span>
+                <span className="min-w-0">{reviewedQuizText(question.id, option)}{correct && <strong className="block text-sm">Correct choice</strong>}</span>
               </li>
             );
           })}
@@ -73,7 +76,7 @@ function AnswerKeyCard({ question, number, moduleTitle, actions }: {
       )}
       <div className="space-y-1 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-3">
         <p className="text-sm font-semibold text-emerald-900">Correct answer</p>
-        <p className="whitespace-pre-line text-base font-bold leading-relaxed text-emerald-950">{displayAnswer}</p>
+        <p className="whitespace-pre-line text-base font-bold leading-relaxed text-emerald-950">{reviewedQuizText(question.id, displayAnswer)}</p>
       </div>
       {explanation && <div className="space-y-1 text-base leading-relaxed text-slate-800">
         <p className="text-sm font-semibold text-slate-950">Explanation</p>

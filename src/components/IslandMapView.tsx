@@ -841,7 +841,7 @@ export const IslandMapView: React.FC<IslandMapViewProps> = ({
               </div>
             </div>
           </div>
-          {publishedAnswers.error ? <p role="alert" className="text-sm text-rose-800">{publishedAnswers.error} <button type="button" onClick={publishedAnswers.retry} className="min-h-11 underline">Retry</button></p>
+          {publishedAnswers.error ? <p role="alert" className="text-sm text-rose-800">{publishedAnswers.error} {!publishedAnswers.accessDenied && <button type="button" onClick={publishedAnswers.retry} className="min-h-11 underline">Retry</button>}</p>
             : publishedAnswers.questions ? <AnswerKeyList key={inspectingGameFilter} moduleTitle={inspectingModule.title}
                 questions={publishedAnswers.questions.filter(question => inspectingGameFilter === 'all' || question.type === inspectingGameFilter)} />
               : <p role="status">Loading published answers…</p>}

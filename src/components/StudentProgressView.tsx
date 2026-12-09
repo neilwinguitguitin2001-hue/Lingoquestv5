@@ -17,7 +17,7 @@ import {
   Trophy,
   User,
 } from 'lucide-react';
-import { BADGE_DEFINITIONS } from '../data/seedData';
+import { BADGE_DEFINITIONS } from '../data/badgeDefinitions';
 import {
   DifficultyLevel,
   GradeLevel,

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { loadStaffQuizBank } from '../services/questGameService';
+import { loadStaffQuizBank, QuizBankAccessError } from '../services/questGameService';
 import type { QuizQuestion } from '../types/lingoquest';
 
 export function useStaffQuizBank(moduleId?: string) {
-  const [result, setResult] = useState<{ moduleId: string; questions?: QuizQuestion[]; error?: string }>();
+  const [result, setResult] = useState<{ moduleId: string; questions?: QuizQuestion[]; error?: string; accessDenied?: boolean }>();
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -13,7 +13,7 @@ export function useStaffQuizBank(moduleId?: string) {
       if (!controller.signal.aborted) setResult({ moduleId, questions });
     }).catch((error: unknown) => {
       if (!controller.signal.aborted) setResult({
-        moduleId, error: error instanceof Error ? error.message : 'The published answers could not be loaded.',
+        moduleId, accessDenied: error instanceof QuizBankAccessError, error: error instanceof Error ? error.message : 'The published answers could not be loaded.',
       });
     });
     return () => controller.abort();
@@ -23,6 +23,7 @@ export function useStaffQuizBank(moduleId?: string) {
   return {
     questions: state?.questions,
     error: state?.error,
+    accessDenied: state?.accessDenied,
     retry: () => { setResult(undefined); setAttempt(current => current + 1); },
   };
 }

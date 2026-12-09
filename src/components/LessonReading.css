@@ -61,7 +61,7 @@
 .pdf-source-module .lq-lesson-reading :where(ul,ol) {
   margin-block: 1rem;
 }
-.pdf-source-module .lq-lesson-reading :where(td,th) {
+.pdf-source-module .lq-lesson-reading .lq-lesson-table :where(td,th) {
   padding: .8rem 1rem;
   font-size: .9375rem;
   line-height: 1.65;
@@ -144,4 +144,60 @@
   outline: 2px solid #0369a1;
   outline-offset: 4px;
   border-radius: .5rem;
+}
+
+@media (max-width: 639px) {
+  .pdf-source-module[data-inline-visuals] .lq-lesson-discussion-card {
+    border-inline: 0;
+    box-shadow: none;
+  }
+
+  .pdf-source-module[data-inline-visuals] .lq-lesson-reading {
+    padding: 1rem;
+  }
+
+  .pdf-source-module[data-inline-visuals] .lq-inline-visual-lesson,
+  .pdf-source-module[data-inline-visuals] .lq-inline-visual-types {
+    padding: 0;
+  }
+
+  .pdf-source-module[data-inline-visuals] .lq-inline-visual-lesson {
+    border: 0;
+    background: none;
+  }
+
+  .pdf-source-module[data-inline-visuals] .lq-inline-visual-example {
+    border: 0;
+    border-block-start: 1px solid #dce8ef;
+    border-radius: 0;
+    padding: 1.25rem 0 0;
+  }
+
+  .pdf-source-module[data-inline-visuals] .lq-inline-visual-lesson :where(p, li) {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .pdf-source-module[data-inline-visuals] .lq-inline-visual-example .pdf-source-visual-stage {
+    padding: 0;
+  }
+
+  .pdf-source-module[data-inline-visuals] .lq-inline-visual-example .pdf-source-visual-stage > img {
+    width: 100%;
+  }
+}
+
+.lq-inline-discussion-figure {
+  max-inline-size: 48rem;
+}
+
+@media (max-width: 639px) {
+  .pdf-source-module[data-inline-visuals] .lq-lesson-reading :where(p, li) {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .pdf-source-module[data-inline-visuals] .lq-inline-discussion-figure .pdf-source-visual-stage {
+    padding: 0;
+  }
 }

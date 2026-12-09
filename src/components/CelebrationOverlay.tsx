@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Award, CheckCircle2, Sparkles, X } from 'lucide-react';
-import { BADGE_DEFINITIONS } from '../data/seedData';
+import { BADGE_DEFINITIONS } from '../data/badgeDefinitions';
 import type { BadgeDefinition } from '../types/lingoquest';
 import { BadgeIcon } from './BadgeIcon';
 import {

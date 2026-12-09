@@ -12,7 +12,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { BADGE_DEFINITIONS } from '../data/seedData';
+import { BADGE_DEFINITIONS } from '../data/badgeDefinitions';
 import { BadgeDefinition, StudentAccount } from '../types/lingoquest';
 import { soundFX } from '../utils/soundEffects';
 import { BadgeIcon } from './BadgeIcon';

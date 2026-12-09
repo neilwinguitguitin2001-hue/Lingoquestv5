@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { AnswerKeyList } from '../src/components/AnswerKeyCard';
 import { PictureHuntBoard } from '../src/components/PictureHuntBoard';
 import { pictureHuntChoiceArt, pictureHuntNoticeEvidence, pictureHuntPassageScene, pictureHuntScenario } from '../src/data/curriculum/pictureHuntEvidence';
 import { pictureHuntScene, pictureHuntSetting } from '../src/data/curriculum/pictureHuntScenes';
+import { pictureHuntPrompt } from '../src/data/curriculum/pictureHuntPrompt';
 import { PDF_MODULES } from '../src/data/curriculum/pdfCurriculum';
 import { buildRevisedQuiz } from '../src/data/curriculum/revisedQuizQuestions';
 import { createSourceGameSession } from '../src/utils/sourceGameSession';
@@ -240,19 +242,55 @@ test('a question image takes priority over fallback artwork and keeps the clue t
  assert.doesNotMatch(html,/data-hunt-question-art="format"/);
 });
 
-test('numeric chart questions use answer choices and location tasks use diagram targets', () => {
+test('numeric chart answers use choices and location questions use diagram targets', () => {
  const module = PDF_MODULES.find(item => item.id === 'g8-q2-m1')!;
  const questions = buildRevisedQuiz(module).filter(item => item.type === 'pictureHunt');
- const adventure = questions.find(item => item.prompt.startsWith('How many Adventure books'));
- assert.ok(adventure);
- const chart = renderToStaticMarkup(<PictureHuntBoard {...props} question={adventure}/>);
- assert.match(chart, /type="radio" aria-label="12"/);
- assert.doesNotMatch(chart, /data-hunt-direct-answer|aria-label="Adventure"/);
-
+ const chart = questions.find(item => item.prompt.startsWith('How many Adventure books'));
+ assert.ok(chart);
+ const chartMarkup = renderToStaticMarkup(<PictureHuntBoard {...props} question={chart}/>);
+ assert.match(chartMarkup, /type="radio" aria-label="12"/);
+ assert.doesNotMatch(chartMarkup, /data-hunt-direct-answer|aria-label="Adventure"/);
  const location = questions.find(item => item.prompt.startsWith('Select the place directly above'));
  assert.ok(location);
- const map = renderToStaticMarkup(<PictureHuntBoard {...props} question={location}/>);
- assert.match(map, /data-hunt-direct-answer/);
- assert.match(map, /aria-label="Library"/);
- assert.doesNotMatch(map, /type="radio"/);
+ const mapMarkup = renderToStaticMarkup(<PictureHuntBoard {...props} question={location}/>);
+ assert.match(mapMarkup, /data-hunt-direct-answer/);
+ assert.match(mapMarkup, /aria-label="Library"/);
+ assert.doesNotMatch(mapMarkup, /type="radio"/);
+});
+
+test('the published text-only Picture Hunt prompts describe the evidence students receive', () => {
+ const corrected = PDF_MODULES.flatMap(module => buildRevisedQuiz(module))
+  .filter(item => pictureHuntPrompt(item) !== item.prompt);
+ assert.equal(corrected.filter(item => item.id.startsWith('g7-q3-m6-')).length, 12);
+ assert.equal(corrected.filter(item => item.id.startsWith('g8-q2-m3-')).length, 20);
+ for (const item of corrected) {
+  assert.equal(item.sourceGraphic?.quizVisual?.kind, 'notice');
+  assert.doesNotMatch(pictureHuntPrompt(item), /pictured|is shown/i);
+  const masked = { ...item, answer: '•••', explanation: '' };
+  assert.equal(pictureHuntPrompt(masked), pictureHuntPrompt(item));
+  const html = renderToStaticMarkup(<PictureHuntBoard {...props} question={masked}/>);
+  assert.match(html, /Read the clue/);
+  assert.equal((html.match(/type="radio"/g) ?? []).length, item.pictureOptions?.length);
+ }
+});
+
+test('answer-only concepts have no empty evidence panel', () => {
+ const html = renderToStaticMarkup(<PictureHuntBoard {...props} question={{
+  ...question, sourceGraphic: undefined, contextSentence: undefined, sourceImageUrl: undefined,
+ }}/>);
+ assert.doesNotMatch(html, /aria-label="Question evidence"/);
+ assert.match(html, /Choose a picture/);
+});
+
+test('published enrollment evidence uses real column headings and retains every value', () => {
+ const module = PDF_MODULES.find(item => item.id === 'g8-q2-m1')!;
+ const question = buildRevisedQuiz(module).find(item => item.id.endsWith('edited-10-pictureHunt'))!;
+ const student = renderToStaticMarkup(<PictureHuntBoard {...props} question={question}/>);
+ const staff = renderToStaticMarkup(<AnswerKeyList moduleTitle={module.title} questions={[question]}/>);
+ for (const markup of [student, staff]) {
+  assert.match(markup, /<table aria-label="Grade 8 enrollment by section"/);
+  assert.equal((markup.match(/scope="col"/g) ?? []).length, 4);
+  assert.equal((markup.match(/scope="row"/g) ?? []).length, 3);
+  assert.match(markup, /Rose<\/th><td[^>]*>25<\/td><td[^>]*>20<\/td><td[^>]*>45<\/td>/);
+ }
 });

@@ -65,14 +65,23 @@ export async function connectedCrosswordGame<T>(body: Record<string, unknown>): 
   return data as T;
 }
 
+export class QuizBankAccessError extends Error {
+  constructor(readonly status: 401 | 403, message: string) {
+    super(message);
+  }
+}
+
 export async function loadStaffQuizBank(moduleId: string, signal?: AbortSignal): Promise<QuizQuestion[]> {
   const session = (await supabase?.auth.getSession())?.data.session;
-  if (!session) throw new Error('Sign in again to open the quiz preview.');
+  if (!session) throw new QuizBankAccessError(401, 'Sign in again to open the quiz preview.');
   const response = await fetch(`/api/staff-quiz-bank?module=${encodeURIComponent(moduleId)}`, {
     headers: { Authorization: `Bearer ${session.access_token}` },
     signal,
   });
   const data = await response.json().catch(() => null);
+  if (response.status === 401) throw new QuizBankAccessError(401, 'Sign in again to open the quiz preview.');
+  if (response.status === 403) throw new QuizBankAccessError(403,
+    typeof data?.error === 'string' ? data.error : 'Your account cannot open this quiz preview.');
   if (!response.ok || !Array.isArray(data?.questions)) {
     throw new Error(data?.error || 'The student question bank is temporarily unavailable.');
   }

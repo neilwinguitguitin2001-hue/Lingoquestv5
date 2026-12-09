@@ -17,26 +17,28 @@ export function PilotQuizSceneCue({ moduleId }: { moduleId: string }) {
   return Icon ? <Icon aria-hidden="true" className="mb-2 h-7 w-7 text-sky-700" /> : null;
 }
 
+export function LibraryLoansChart() {
+  const loans = [['Monday', 12], ['Tuesday', 18], ['Wednesday', 15]] as const;
+  return (
+    <figure className="rounded-xl border border-sky-200 bg-sky-50 p-4">
+      <figcaption className="mb-3 font-semibold text-sky-950">Library book loans</figcaption>
+      <ul className="grid grid-cols-[max-content_minmax(0,1fr)_max-content] gap-x-3 gap-y-2">
+        {loans.map(([day, count]) => (
+          <li key={day} className="col-span-full grid grid-cols-subgrid items-center text-sm">
+            <span className="whitespace-nowrap">{day}</span>
+            <div aria-hidden="true" className="h-4 rounded-sm border-l-2 border-slate-600 bg-white">
+              <div style={{ width: `${count / 20 * 100}%` }} className="h-full rounded-sm bg-sky-700" />
+            </div>
+            <span className="text-right font-bold tabular-nums">{count}</span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  );
+}
+
 function TeachingVisual({ moduleId }: { moduleId: string }) {
-  if (moduleId === 'g8-q2-m1') {
-    const loans = [['Monday', 12], ['Tuesday', 18], ['Wednesday', 15]] as const;
-    return (
-      <figure className="rounded-xl border border-sky-200 bg-sky-50 p-4">
-        <figcaption className="mb-3 font-semibold text-sky-950">Library book loans</figcaption>
-        <ul className="space-y-2">
-          {loans.map(([day, count]) => (
-            <li key={day} className="grid grid-cols-[6rem_minmax(0,1fr)_1.5rem] items-center gap-2 text-sm">
-              <span>{day}</span>
-              <div aria-hidden="true" className="h-4 rounded-sm border-l-2 border-slate-600 bg-white">
-                <div style={{ width: `${count / 20 * 100}%` }} className="h-full rounded-sm bg-sky-700" />
-              </div>
-              <span className="text-right font-bold tabular-nums">{count}</span>
-            </li>
-          ))}
-        </ul>
-      </figure>
-    );
-  }
+  if (moduleId === 'g8-q2-m1') return <LibraryLoansChart />;
 
   const isTimeline = moduleId === 'g7-q1-m5';
   const isConditional = moduleId === 'g9-q1-w5';
@@ -60,10 +62,10 @@ function TeachingVisual({ moduleId }: { moduleId: string }) {
       <figcaption className="mb-3 font-semibold text-sky-950">
         {isTimeline ? 'Past events in order' : isConditional ? 'Two versions of the past' : 'The same moment in two media'}
       </figcaption>
-      <ol className="grid gap-3 sm:grid-cols-2">
+      <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] gap-3">
         {panels.map(({ label, text, Icon }) => (
           <li key={label} className="rounded-lg border border-sky-100 border-l-4 border-l-emerald-600 bg-white p-3">
-            <p className="flex items-center gap-2 font-semibold text-sky-900"><Icon size={21} aria-hidden="true" /> {label}</p>
+            <p className="flex items-center gap-2 font-semibold text-sky-900"><Icon size={21} className="shrink-0" aria-hidden="true" /> {label}</p>
             <p className="mt-1 text-sm leading-relaxed text-slate-700">{text}</p>
           </li>
         ))}
@@ -72,10 +74,11 @@ function TeachingVisual({ moduleId }: { moduleId: string }) {
   );
 }
 
-export function LessonDiscussionGuide({ moduleId, discussion, pilot }: {
+export function LessonDiscussionGuide({ moduleId, discussion, pilot, workedExample }: {
   moduleId: string;
   discussion: LessonDiscussion;
   pilot?: LessonPilot;
+  workedExample?: React.ReactNode;
 }) {
   return (
     <div className="space-y-4">
@@ -91,6 +94,7 @@ export function LessonDiscussionGuide({ moduleId, discussion, pilot }: {
             {index === 2 && <p className="text-xs font-semibold text-emerald-800">{discussion.exampleLabel}</p>}
             <LessonProse text={discussion.steps[index]} className="text-sm leading-relaxed text-slate-700" />
             {index === 2 && pilot && <TeachingVisual moduleId={moduleId} />}
+            {index === 2 && workedExample && <div id="lesson-worked-example" className="lq-lesson-jump-target lq-inline-discussion-figure min-w-0">{workedExample}</div>}
           </section>
         ))}
       </div>

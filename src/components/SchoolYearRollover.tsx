@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  activateSchoolYear, loadArchivedRoster, loadDivisionYears, loadSchoolYear, loadTeacherYear, saveSchoolYear, yearLabel,
+  activateSchoolYear, discardSchoolYearDraft, loadArchivedRoster, loadDivisionYears, loadSchoolYear, loadTeacherYear, saveSchoolYear, yearLabel,
   type ArchivedLearner, type SchoolYearData, type YearClass, type YearDraft, type YearLearner, type YearPlacement,
 } from '../services/schoolYearService';
 import { classGrades, classLabel } from './TeachingClassFields';
@@ -27,6 +27,7 @@ export function SchoolYearRollover({ onActivated }: { onActivated: () => Promise
   const [dirty, setDirty] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [query, setQuery] = useState('');
   const [onlyUnplaced, setOnlyUnplaced] = useState(false);
@@ -35,6 +36,7 @@ export function SchoolYearRollover({ onActivated }: { onActivated: () => Promise
 
   function open(result: SchoolYearData) {
     setData(result);
+    setConfirmDiscard(false);
     setDirty(false);
     setConfirm(false);
     if (!result.draft) {
@@ -96,17 +98,35 @@ export function SchoolYearRollover({ onActivated }: { onActivated: () => Promise
 
   async function save() {
     if (!draft || busy) return;
+    setConfirmDiscard(false);
     setBusy(true);
     setError('');
     setNotice('');
     try {
       const revision = await saveSchoolYear(draft);
       setDraft({ ...draft, revision });
-      setData(previous => previous ? { ...previous, draft_requires_review: false } : previous);
+      open(await loadSchoolYear());
       setDirty(false);
       setNotice('Draft saved. Teachers can review their proposed classes.');
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : 'Could not save the draft.');
+    } finally { setBusy(false); }
+  }
+
+  async function discard() {
+    const saved = data?.draft;
+    if (!saved?.id || busy) return;
+    setBusy(true);
+    setError('');
+    try {
+      await discardSchoolYearDraft(saved.id, saved.revision);
+      setDraft(undefined);
+      setData(previous => previous ? { ...previous, draft: null, draft_requires_review: false } : previous);
+      setConfirmDiscard(false);
+      setDirty(false);
+      setNotice(`Draft for ${yearLabel(saved.start_year)} discarded.`);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : 'Could not discard the draft.');
     } finally { setBusy(false); }
   }
 
@@ -239,6 +259,23 @@ export function SchoolYearRollover({ onActivated }: { onActivated: () => Promise
             </button>
             <button type="button" className={`${button} ml-2`} disabled={busy || dirty}
               onClick={() => { setError(''); setLoadAttempt(value => value + 1); }}>Refresh roster</button>
+            {data.draft?.id && (
+              <div>
+                <button type="button" className={button} disabled={busy} onClick={() => setConfirmDiscard(true)}>
+                  Discard draft
+                </button>
+                {confirmDiscard && (
+                  <div className="mt-3 space-y-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-950">
+                    <p>Discard the saved {yearLabel(data.draft.start_year)} draft with {data.draft.classes.length} proposed classes and {data.draft.placements.length} placements? This is permanent. The active roster and learner progress will be kept.</p>
+                    <div className="flex flex-wrap gap-2">
+                      <button type="button" autoFocus className={button} disabled={busy} onClick={() => setConfirmDiscard(false)}>Keep draft</button>
+                      <button type="button" className="min-h-11 rounded-xl bg-rose-800 px-4 font-bold text-white disabled:opacity-50"
+                        disabled={busy} onClick={() => void discard()}>Confirm discard</button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
             <label className="flex items-start gap-2 text-sm">
               <input type="checkbox" checked={confirm} disabled={busy || !canActivate} onChange={event => setConfirm(event.target.checked)} />
               I reviewed the roster and want to activate these classes. Learners keep their accounts and progress.

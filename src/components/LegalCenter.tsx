@@ -73,11 +73,6 @@ export function LegalCenter({user}:{user?:{id:string;role:string;status:string}|
        {content ? (
          <>
            <p className="text-pretty text-slate-700">{content.intro}</p>
-           <aside className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
-             <p><strong>UREB approved the study.</strong> For research participation, use the approved information and consent or assent forms from the study coordinator.</p>
-             <p>Institutional responsibility, official privacy and research contacts, lawful processing grounds, and retention and disposal periods still require confirmation.</p>
-           </aside>
-
            <nav aria-label="On this page" className="rounded-xl border border-sky-200 bg-sky-50/70 p-4">
              <h3 className="mb-2 text-sm font-bold text-[#123B63]">On this page</h3>
              <ul className="grid gap-x-6 gap-y-2 text-sm leading-relaxed sm:grid-cols-2">
